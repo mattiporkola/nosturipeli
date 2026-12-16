@@ -13,7 +13,7 @@ CDN:stä, joten käynnistys vaatii nettiyhteyden. Toimii tietokoneella ja puheli
    - **Raahe – Lapaluodon satama- ja teollisuusalue**: Lapaluodon satama, Raahen terästehdas, Pikiruukin- ja Thompsoninlaiturit,
      Lapaluoto, Pitkäkari ja saaristo.
    - **Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue**: Kilpilahden (Sköldvik) jalostamo, säiliöalue (n. 190 säiliötä),
-     öljysatama, petrokemian tehtaat ja muovitehtaat, voimalaitos sekä Kulloo–Ölsten.
+     öljysatama, petrokemian tehtaat ja muovitehtaat, voimalaitos sekä Kulloo–Ölsten. Alueen oma keikka: lämmönvaihdinnipun veto jalostamolla.
    Alueen vaihto lataa sivun uudelleen ja hakee valitun alueen karttatiedoston.
 2. **Nosturi**: LTM 1060-3.1, LTM 1095-5.1 ”Syömähammas” ja uutena **LTM 1750-9.1**.
 3. Vuorokaudenaika, sää (myös tuuli: korkeat kuormat heiluvat), muu liikenne, grafiikka ja huoltoviat (letkurikko, AdBlue/ureasuutin,
@@ -61,7 +61,10 @@ Pelin kuormitustaulukko 1750:lle: noin 215 t / 12 m täydellä vastapainolla, sk
 Kontti, huoltokatos, siilo, ontelolaatat, kattoristikot, kiuas ja palju (sokkonosto), rekka ojasta, joulukuusi, työveneen
 vesillelasku rannalla (tukilevyt), **laivan lastaus Lapaluodon satamassa** (vain Raahe: projektikolli nostetaan laiturilta rahtilaivan
 ruumankannelle merkittyyn kohtaan; kolli mitoitetaan valitun nosturin kuormitustaulukosta ~18 m säteelle, kuormitus noin 55–80 %,
-kannella lastausmiehet sitovat kollin ketjuilla), megakeikka LR 1200 + reaktori (vain Syömähammas) ja tuulivoimala LR 1800:lla.
+kannella lastausmiehet sitovat kollin ketjuilla), **lämmönvaihdinnipun veto Kilpilahdessa** (vain Porvoo: jalostamoalueen tiellä seisoo vaakasuuntainen putkilämmönvaihdin (shell & tube)
+telineillään ja sen vieressä on putkisilta. Vetolaite vetää 12–15 m pitkän putkinipun (tube bundle) ulos vaipasta väliaikaisille teline-jaloille, minkä jälkeen pelaaja nostaa
+nipun kahdesta nostoliinasta viereiselle telinealustalle merkittyyn kohtaan. Nippu mitoitetaan valitun nosturin kuormitustaulukosta (noin 3–14 t, kuormitus noin 55–80 %);
+asentajat tukevat nipun kiiloilla, kiristysliinoilla ja suojakansilla. Ei LTM 1750:lle), megakeikka LR 1200 + reaktori (vain Syömähammas) ja tuulivoimala LR 1800:lla.
 Työmaat haetaan oikeilta alueilta (OpenStreetMapin nimetyt teollisuusalueet, laiturit ja kadut).
 
 ## Grafiikka ja tietolähteet
@@ -97,5 +100,6 @@ yhteiseen tauluun. Tietokannan säännöt: `data/firebase_rules.json` (ei julkai
 - `node data/fetch_osm.mjs` – hae OSM-data (vain kun data päivitetään)
 - `node build.mjs` – rakenna `data/*.json` ja `index.html`
 - `serve.ps1` – paikallinen testipalvelin (portti 8772), `publish.ps1` – julkaisu
+- Savutestit (kerran keikkaa kohti, nopeat): `test/laiva_smoke.js` (laivan lastaus, Raahe), `test/lampo_smoke.js` (lämmönvaihdinnipun veto, Porvoo), `test/smoke.js` (alue × nosturi, kaikki keikat).
 - Testit: `test/k17test.js` (LTM 1750 -keikka alusta loppuun oikealla fysiikalla), `test/svtest.js` (huoltoviat),
   `test/tvtest.js` (tuulivoimala). Debug: `TA.k17Phase(n)`, `TA.k17Auto(k)`, `TA.k17`.
