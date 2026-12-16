@@ -1,0 +1,84 @@
+# Nosturisimulaattori
+
+Selaimessa toimiva 3D-nosturipeli: Liebherrin ajoneuvonosturit oikeilla teollisuusalueilla.
+
+**Pelaa:** https://mattiporkola.github.io/nosturipeli/
+
+Peli on `index.html` ja kaksi erillistä karttatiedostoa (`data/raahe.json`, `data/porvoo.json`). Vain three.js ladataan
+CDN:stä, joten käynnistys vaatii nettiyhteyden. Toimii tietokoneella ja puhelimessa (kosketusohjaimet).
+
+## Valikko
+
+1. **Kaupunki ja alue**
+   - **Raahe – Lapaluodon satama- ja teollisuusalue**: Lapaluodon satama, Raahen terästehdas, Pikiruukin- ja Thompsoninlaiturit,
+     Lapaluoto, Pitkäkari ja saaristo.
+   - **Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue**: Kilpilahden (Sköldvik) jalostamo, säiliöalue (n. 190 säiliötä),
+     öljysatama, petrokemian tehtaat ja muovitehtaat, voimalaitos sekä Kulloo–Ölsten.
+   Alueen vaihto lataa sivun uudelleen ja hakee valitun alueen karttatiedoston.
+2. **Nosturi**: LTM 1060-3.1, LTM 1095-5.1 ”Syömähammas” ja uutena **LTM 1750-9.1**.
+3. Vuorokaudenaika, sää (myös tuuli: korkeat kuormat heiluvat), muu liikenne, grafiikka ja huoltoviat (letkurikko, AdBlue/ureasuutin,
+   huoltoauto, kaivinkone ja maanvaihto) kuten Tupos tutuksi vol 2:ssa.
+4. Ulkoasu ja ääni.
+
+## Ohjaus (kuten oikeissa Liebherrin ohjaimissa)
+
+- Ajo: nuolet tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus.
+- **T** tukijalat (ja vastapainot). **Vasen ohjain = WASD**: A/D kääntö, W teleskooppi ulos, S sisään.
+- **Oikea ohjain = nuolet**: ↓ vinssi ylös (nosto), ↑ vinssi alas (lasku), ← puomi ylös, → puomi alas.
+- G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta,
+  C kamera, M kartta, +/− zoom. Kosketusnäytöllä kaksi virtuaalista ohjainta.
+- LICCON-näyttö: säde (nimellinen ja todellinen), taipuma, kuorma, sallittu kuorma, käyttöaste. Ylikuorma 100 %:ssa,
+  nosturi kaatuu yli 115 %:ssa.
+
+## LTM 1750-9.1 ja kokoaminen apunosturilla
+
+LTM 1750 (max 750 t, 52 m teleskooppipuomi, 9 akselia, vastapaino max 204 t) ajetaan työmaalle kuljetuskunnossa ilman
+tukijalkalaatikoita, powerpackia ja vastapainoja. **Jokainen 1750-keikka alkaa kokoamisella**:
+
+1. 1750 rullaa merkitylle pystytyspaikalle. Sen vieressä odottaa valmiiksi tuettu **apunosturi** (LTM 1060-3.1 tai
+   LTM 1095-5.1 ”Syömähammas”), ja pelaaja siirtyy apunosturin ohjaamoon.
+2. Rekat tuovat osat yksi kerrallaan asennusjärjestyksessä, ja ne nostetaan merkittyihin kohtiin:
+   etummainen ja takimmainen tukijalkalaatikko (9,5 t), powerpack (4,8 t), koukkupylpyrä 250 t (6,5 t, maahan 1750:n eteen
+   köysitystä varten), vastapainon pohjalaatta (10 t) ja viisi vastapainolevyä (10 t) – yhteensä 60 t vastapainoa.
+3. Jokaisen osan jälkeen kaksi asentajaa kävelee osalle ja tapittaa, kytkee tai lukitsee sen (H nopeuttaa). Väärää osaa ei voi
+   nostaa – merkinantaja kertoo seuraavan vaiheen.
+4. Kun kaikki on paikallaan, apunosturi pakkaa ja ajaa pois, ja pelaaja on taas 1750:n ohjaamossa: T laskee tukijalat
+   (vastapainot ovat jo ylävaunussa).
+5. Erikoiskuljetus tuo keikan pääkuorman (esim. Kilpilahdessa reaktori 95 t, lämmönvaihdin tai kolonnin alaosa;
+   Raahessa 110 kV muuntaja, valssituoli tai kaasunpuhdistimen osa), joka nostetaan 1750:llä perustukselle.
+
+Pelin kuormitustaulukko 1750:lle: noin 215 t / 12 m täydellä vastapainolla, skaalattuna asennetun vastapainon mukaan
+(60 t → noin 130 t / 12 m). Taulukko on yksinkertaistettu pelimalli, ei valmistajan virallinen taulukko.
+
+## Muut keikat
+
+Kontti, huoltokatos, siilo, ontelolaatat, kattoristikot, kiuas ja palju (sokkonosto), rekka ojasta, joulukuusi, työveneen
+vesillelasku rannalla (tukilevyt), megakeikka LR 1200 + reaktori (vain Syömähammas) ja tuulivoimala LR 1800:lla.
+Työmaat haetaan oikeilta alueilta (OpenStreetMapin nimetyt teollisuusalueet, laiturit ja kadut).
+
+## Grafiikka ja tietolähteet
+
+- **Kartta-aineisto: © OpenStreetMap-tekijät**, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/)
+  ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)). Data haettiin kerran Overpass API:lla
+  (`data/fetch_osm.mjs`) ja muunnettiin peliin (`build.mjs`); peli ei kutsu Overpassia ajon aikana.
+- Rakennukset: OSM-pohjamuodot puristettu korkeuden mukaan (`height`, `building:levels` tai tyypin mukainen arvio),
+  värit `building:colour` / `roof:colour` tai tyypin mukaiset oletusvärit, harja- ja aumakatot (`roof:shape` tai pienet talot).
+- Säiliöt (`man_made=storage_tank`), piiput, kolonnit ja soihdut, satamanosturit, laiturit ja aallonmurtajat, raiteet,
+  tiet, vesialueet (meri rakennettu rantaviivasta `natural=coastline`, saaret mukaan lukien), metsät ja muu maankäyttö
+  (25 m ruudukko).
+- Maasto on tasainen (satama- ja teollisuusalueet ovat lähes tasaisia). Korkeusmallia ei käytetty.
+- 3D-kirjasto: [three.js](https://threejs.org/) (MIT). Ajoneuvo- ja nosturimallit on tehty koodissa itse.
+
+## Pistetaulu
+
+Yhteinen pistetaulu on Firebase Realtime Databasen polussa `/nosturisim/v1` (erillään Tupos tutuksi vol 2:n `/v1`-polusta),
+alueittain (Raahe, Porvoo). Jos yhteys ei toimi, tulokset tallentuvat selaimeen. Testitilassa (`?auto=1`) peli ei kirjoita
+yhteiseen tauluun. Tietokannan säännöt: `data/firebase_rules.json` (ei julkaista).
+
+## Kehitys
+
+- `node data/fetch_osm.mjs` – hae OSM-data (vain kun data päivitetään)
+- `node build.mjs` – rakenna `data/*.json` ja `index.html`
+- `serve.ps1` – paikallinen testipalvelin (portti 8772), `publish.ps1` – julkaisu
+- Testit: `test/k17test.js` (LTM 1750 -keikka alusta loppuun oikealla fysiikalla), `test/svtest.js` (huoltoviat),
+  `test/tvtest.js` (tuulivoimala). Debug: `TA.k17Phase(n)`, `TA.k17Auto(k)`, `TA.k17`.
