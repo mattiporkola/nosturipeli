@@ -83,7 +83,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading">Ladataan karttaa…</div><div id="osmattr">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-16 16:46 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
+<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-16 17:46 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
 <p>Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas sekä Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera, M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> jokainen 1750-keikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1060 tai Syömähammas): ohjaat sitä ja nostat 1750:n tukijalkalaatikot, powerpackin, vastapainot ja koukkupylpyrän paikalleen rekoista. Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %!</p>
@@ -112,7 +112,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue"};
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent='Ladataan karttaa: '+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-16 16:46')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-16 17:46')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -3980,13 +3980,39 @@ buildMenu();
 const home=(MAP.start||[0,0]);let lastGfx=CFG.gfx;
 function startGame(){document.getElementById('menu').style.display='none';if(!isCrane(vk)){vk='ltm';}mode='nosturi';joyLabels();initSnd();V=VEH[vk];CFG.vk=vk;CFG.mode=mode;saveCFG();
  applyGfx();applyTreeDensity();if(lastGfx!==CFG.gfx){buildPrecip();lastGfx=CFG.gfx;}applyEnv();
- const nr=nodeNear(home[0],home[1],allowedFor(vk));const q=nr>=0?nodes[nr]:home;let h=0;if(nr>=0&&adj[nr].length){const o=nodes[adj[nr][0][0]];h=Math.atan2(o[1]-q[1],o[0]-q[0]);}
+ const DPT=MAP.depot;const nr=DPT?-1:nodeNear(home[0],home[1],allowedFor(vk));const q=DPT?[DPT.start[0],DPT.start[1]]:(nr>=0?nodes[nr]:home);let h=DPT?DPT.start[2]:0;if(nr>=0&&adj[nr].length){const o=nodes[adj[nr][0][0]];h=Math.atan2(o[1]-q[1],o[0]-q[0]);}
  car={x:q[0],y:q[1],h,v:0,steer:0,slip:0,th:h};spec={t:0,cd:0,stam:1,fly:0,plow:false,overT:0,prevS:0};score=0;gold=silver=bronze=misses=crashes=0;TR.hits=0;recent=[];target=null;visited=new Set();tourT0=performance.now();
  document.getElementById('splbl').textContent=SPNAME[vk];craneReset();endJob();svReset();k17Reset();JOB.n=0;JOB.ok=0;JOB.fails=0;JOB.last='';document.getElementById('end').style.display='none';PLOW.m=0;
  modelKey='';zoom=Z0[vk]*(innerWidth<innerHeight?0.62:1);running=true;initTraffic();
  pizzaReset();if(mode==='pizza'){pizzaStart();return;}
  mode='nosturi';if(!isCrane(vk))vk='ltm';newJob();}
 document.getElementById('go').onclick=startGame;
+
+// ==== 71-varikko.js ====
+// ---------- VARIKKO: peli alkaa aina varikolta (piha, halli, kyltit, pysäköidyt nosturit) ----------
+// Data (MAP.depot) tehdään build.mjs:ssä: Raahe = Ristikarinkatu 83 (Varvinranta), Porvoo = E. Helaakoski Oy, Nybyntie 3 (Kulloo).
+const DEPOT=MAP.depot||null;window.DEPOT=DEPOT;
+if(DEPOT){
+ // piha-asfaltti
+ {const pts=DEPOT.yard.slice();const tris=THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],q[1])),[]);const arr=[];for(const t of tris)for(const i of t)arr.push(pts[i][0],0.1,pts[i][1]);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x5b5b60,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));m.receiveShadow=true;m.userData.noCollide=true;scene.add(m);DEPOT.yardMesh=m;}
+ // hallin ovet
+ {const dm=new THREE.MeshStandardMaterial({color:0x56606a,roughness:0.6,metalness:0.2}),fm=new THREE.MeshStandardMaterial({color:0xe8e8e4,roughness:0.7});
+  for(const [x,y,nx,ny] of (DEPOT.doors||[])){const gg=new THREE.Group();gg.position.set(x,0,y);gg.rotation.y=Math.atan2(nx,ny);
+   const fr=new THREE.Mesh(new THREE.PlaneGeometry(5.0,5.0),fm);fr.position.set(0,2.5,0);gg.add(fr);const d=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),dm);d.position.set(0,2.4,0.01);gg.add(d);
+   for(let i=1;i<6;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(4.6,0.05),fm);l.position.set(0,0.1+i*0.75,0.02);gg.add(l);}
+   gg.traverse(o=>{o.userData.noCollide=true;});scene.add(gg);}}
+ // kyltit (VARIKKO / E. HELAAKOSKI)
+ for(const s of DEPOT.signs){const bt=boardTex(s.text,null,s.bg,s.fg);const ph=s.w/bt.aspect;const gg=new THREE.Group();gg.position.set(s.x,0,s.y);gg.rotation.y=Math.atan2(s.nx,s.ny);
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(s.w,ph),new THREE.MeshBasicMaterial({map:bt.t,side:THREE.DoubleSide}));pl.position.y=s.e;gg.add(pl);
+  if(s.posts)for(const sx of [-1,1]){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,s.e+ph/2,8),new THREE.MeshLambertMaterial({color:0x555b60}));p.position.set(sx*(s.w/2-0.4),(s.e+ph/2)/2,-0.08);gg.add(p);}
+  gg.traverse(o=>{o.userData.noCollide=true;});scene.add(gg);}
+ // kontit
+ for(const [x,y,h,t,col] of DEPOT.props){if(t!=='cont')continue;const m=new THREE.Mesh(new THREE.BoxGeometry(6.06,2.59,2.44),new THREE.MeshStandardMaterial({color:col,roughness:0.6,metalness:0.2}));m.position.set(x,1.3,y);m.rotation.y=-h;m.castShadow=true;m.receiveShadow=true;scene.add(m);}
+ // muut nosturit parkissa (koriste)
+ DEPOT.cranes=[];for(const [x,y,h,k] of DEPOT.park){try{const m=makeModel(k);m.position.set(x,0,y);m.rotation.set(0,-h,0);scene.add(m);DEPOT.cranes.push(m);}catch(e){console.warn('varikko-nosturi',k,e);}}
+}
 
 // ==== 75-pizza.js ====
 // ---------- Pizzalähetti: Limingan Pizza & Kebab -> Tupos ----------
