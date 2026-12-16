@@ -69,6 +69,15 @@ Työmaat haetaan oikeilta alueilta (OpenStreetMapin nimetyt teollisuusalueet, la
 - Maasto on tasainen (satama- ja teollisuusalueet ovat lähes tasaisia). Korkeusmallia ei käytetty.
 - 3D-kirjasto: [three.js](https://threejs.org/) (MIT). Ajoneuvo- ja nosturimallit on tehty koodissa itse.
 
+## Varikko
+
+Peli alkaa aina varikolta: nosturi on pysäköitynä pihalla tien suuntaan, ja pihalla seisoo muita nosturikalustoa (koriste).
+
+- **Raahe**: Ristikarinkatu 83, Varvinranta – lisätty varikkohalli, piha-asfaltti, pihatie ja "VARIKKO"-kyltit (OSM:ssä ei talonumeroita, joten piha on valittu kadun varrelta).
+- **Porvoo**: E. Helaakoski Oy, Nybyntie 3, Kulloo – hallina OSM-rakennus, jonka seinässä on "E. HELAAKOSKI" -kyltti, sekä piha ja pihatie.
+
+Varikon data tehdään `build.mjs`:ssä (`AREAS.<alue>.depot` → `MAP.depot`), piirto on tiedostossa `src/71-varikko.js`.
+
 ## Pistetaulu
 
 Yhteinen pistetaulu on Firebase Realtime Databasen polussa `/nosturisim/v1` (erillään Tupos tutuksi vol 2:n `/v1`-polusta),
