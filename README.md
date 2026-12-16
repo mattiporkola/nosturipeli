@@ -39,7 +39,7 @@ tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Jokainen 1750-ke
    tai LTM 1160-5.1 – ei koskaan LTM 1060), ja pelaaja siirtyy apunosturin ohjaamoon. Apunosturi seisoo valitulle nosturille sopivalla paikalla: powerpackin (23,6 t) nosto on noin 85-90 % kuormitus (1095: ~12,7 m säde, 1160: ~20,5 m).
 2. Rekat tuovat osat yksi kerrallaan asennusjärjestyksessä, ja ne nostetaan merkittyihin kohtiin:
    Osapainot ovat Liebherrin LTM 1750-9.1 -esitteen (s. 10) mukaiset:
-   - neljä **tukijalkapalkkia** (Klappholme, tähtimäinen VarioBase-tuenta), kukin nostetaan erikseen alavaunun kylkeen:
+   - neljä **tukijalkapalkkia** (Klappholme, tähtimäinen VarioBase-tuenta), kukin nostetaan erikseen alavaunun kylkeen ja käännetään (K/L) n. 45° ulospäin (kapeneva kotelopalkki, teleskooppiosa, kärjessä pystysylinteri ja pyöreä tukilevy):
      etummaiset 2 × 4,9 t ja takimmaiset 2 × 4,6 t;
    - vastapainon **pohjalaatta** (Aufnahmeplatte, 11 t) ylävaunun perään;
    - **powerpack** (vastapainorunko vinsseineen ja moottoreineen, 23,6 t) pohjalaatalle – raskain nosto;
