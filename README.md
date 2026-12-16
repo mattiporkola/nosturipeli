@@ -59,7 +59,9 @@ Pelin kuormitustaulukko 1750:lle: noin 215 t / 12 m täydellä vastapainolla, sk
 ## Muut keikat
 
 Kontti, huoltokatos, siilo, ontelolaatat, kattoristikot, kiuas ja palju (sokkonosto), rekka ojasta, joulukuusi, työveneen
-vesillelasku rannalla (tukilevyt), megakeikka LR 1200 + reaktori (vain Syömähammas) ja tuulivoimala LR 1800:lla.
+vesillelasku rannalla (tukilevyt), **laivan lastaus Lapaluodon satamassa** (vain Raahe: projektikolli nostetaan laiturilta rahtilaivan
+ruumankannelle merkittyyn kohtaan; kolli mitoitetaan valitun nosturin kuormitustaulukosta ~18 m säteelle, kuormitus noin 55–80 %,
+kannella lastausmiehet sitovat kollin ketjuilla), megakeikka LR 1200 + reaktori (vain Syömähammas) ja tuulivoimala LR 1800:lla.
 Työmaat haetaan oikeilta alueilta (OpenStreetMapin nimetyt teollisuusalueet, laiturit ja kadut).
 
 ## Grafiikka ja tietolähteet
