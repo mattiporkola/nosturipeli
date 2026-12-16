@@ -83,7 +83,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading">Ladataan karttaa…</div><div id="osmattr">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-16 22:36 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
+<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-16 23:38 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
 <p>Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas sekä Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera, M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> jokainen 1750-keikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1095 Syömähammas tai LTM 1160): ohjaat sitä ja nostat 1750:n neljä tukijalkapalkkia (2 × 4,9 t ja 2 × 4,6 t) kylkiin, pohjalaatan (11 t), powerpackin (23,6 t), vastapainolevyt (10 t, pinotaan powerpackiin) ja koukkupylpyrän (5,35 t) paikalleen rekoista. T kääntää tukijalkapalkit tähdeksi (12 × 12 m). Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %!</p>
@@ -112,7 +112,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue"};
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent='Ladataan karttaa: '+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-16 22:36')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-16 23:38')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -2023,7 +2023,7 @@ function finishJob(msg){const el=(performance.now()-JOB.t0)/1000;const m=JOBMUL[
  if(el<=JOB.T*0.8){medal='KULTA';pts=400;gold++;}else if(el<=JOB.T){medal='HOPEA';pts=300;silver++;}else if(el<=JOB.T*1.3){medal='PRONSSI';pts=200;bronze++;}else{medal='Valmis';pts=100;}
  pts=Math.round(pts*m);const rb=radioBonus();pts+=rb.pts;score+=pts;JOB.ok++;JOB.phase='done';target=null;jobFinishHook();say(medal+'! '+msg+'\n'+el.toFixed(0)+' s · +'+pts+(rb.msg?'\n'+rb.msg:'')+'\nNosta tukijalat (T) ja aja seuraavalle keikalle – tai paina sitten J (⏭ Keikalle)',5);}
 const f1=v=>v.toFixed(1).replace('.',',');
-function jobRelease(l){if(['ristikot','kiuas','rekka','kuusi','vene','laiva','reaktori','tuuli','k1750'].includes(JOB.kind)||JOB3K[JOB.kind]){jobRelease2(l);return;}const p=l.mesh.position,bot=p.y-l.h/2,k=JOB.kind,ph=JOB.phase;const sl=jobSlotFor(l);
+function jobRelease(l){if(['ristikot','kiuas','rekka','kuusi','vene','laiva','lampo','reaktori','tuuli','k1750'].includes(JOB.kind)||JOB3K[JOB.kind]){jobRelease2(l);return;}const p=l.mesh.position,bot=p.y-l.h/2,k=JOB.kind,ph=JOB.phase;const sl=jobSlotFor(l);
  if(!sl){say(l.name+' laskettu',1.5);return;}
  const d=Math.hypot(p.x-sl.x,p.z-sl.z),ye=yawErr(l.yaw,sl.yaw,l.sym),dh=Math.abs(bot-sl.top);const deg=Math.round(ye*180/Math.PI);
  const snap=()=>{p.x=sl.x;p.z=sl.z;p.y=sl.top+l.h/2;if(l.sym)l.yaw=sl.yaw;l.mesh.rotation.y=-l.yaw;};
@@ -2036,7 +2036,8 @@ function jobRelease(l){if(['ristikot','kiuas','rekka','kuusi','vene','laiva','re
  if(k==='laajennus'){if(d<0.35&&ye<0.07&&dh<0.12){snap();sl.used=true;sl.mk.visible=false;l.fixed=true;JOB.cnt++;score+=40;
    if(JOB.cnt>=5){finishJob('Kaikki 5 ontelolaattaa paikallaan!');JOB.truck.go=true;}else say('Ontelolaatta '+JOB.cnt+'/5 paikallaan (+40)',2);}
   else say('Laatta ei ole merkityllä paikalla ('+f1(d)+' m, '+deg+'°) – nosta ja kohdista',2.6);return;}}
-function jobFast(){if(svFast())return;if(!JOB.active||!['build','fix','raise','lower','bolt','rotor','leave'].includes(JOB.phase))return;JOB.fast=!JOB.fast;const lr=JOB.phase==='raise'||JOB.phase==='lower';
+function jobFast(){if(svFast())return;if(!JOB.active||!['build','fix','raise','lower','bolt','rotor','leave','pull'].includes(JOB.phase))return;JOB.fast=!JOB.fast;const lr=JOB.phase==='raise'||JOB.phase==='lower';
+ if(JOB.kind==='lampo'){say(JOB.fast?'Nopeutettu ×6 ⏩':'Normaali nopeus',1.4);return;}
  if(JOB.kind==='k1750'){say(JOB.fast?'Nopeutettu ×'+(JOB.phase==='leave'?4:6)+' ⏩':'Normaali nopeus',1.4);return;}
  if(JOB.kind==='tuuli'){say(JOB.fast?(JOB.phase==='rotor'?'Roottorin kääntö nopeutettu ×4 ⏩':'Asentajat nopeutettu ×6 ⏩'):'Normaali nopeus',1.4);return;}
  say(JOB.fast?(lr?'Puomin liike nopeutettu ×4 ⏩':'Rakennus nopeutettu ×6 ⏩'):(lr?'Normaali nopeus':'Normaali rakennusnopeus'),1.4);}
@@ -2070,9 +2071,9 @@ function jobHud(crane){const el=(performance.now()-JOB.t0)/1000;const k=JOB.kind
  if(JOB.phase==='drive')ph='Aja työmaalle ('+Math.round(Math.hypot(JOB.site.x-car.x,JOB.site.y-car.y))+' m) · tai <b>J</b> = ⏭ suoraan keikalle (aika alkaa perillä)';
  else if(JOB.phase==='done')ph=(k==='laajennus'||k==='ristikot'||k==='kuusi'?'Valmis! Kuorma-auto lähtee. Nosta tukijalat (T)':'Valmis! Nosta tukijalat (T)')+(CR.state==='drive'?' · J = ⏭ seuraava keikka':', sitten J = ⏭ seuraava keikka');
  else if(JOB.phase==='build'){const p=Math.min(100,JOB.bp*100);ph='Kirvesmiehet rakentavat runkoa <b>'+p.toFixed(0)+' %</b> <span style="display:inline-block;width:110px;height:9px;border:1px solid #ffd400;vertical-align:middle"><i style="display:block;height:100%;width:'+p.toFixed(0)+'%;background:#ffd400"></i></span>'+(JOB.fast?' ⏩ ×6':' · H = nopeuta');}
- else if(JOB.phase==='fix'){const p=Math.min(100,JOB.bp*100);ph=(JOB3K[k]?job3FixTxt():k==='laiva'?'Lastausmiehet sitovat kollin kannelle':'Kirvesmies kiinnittää ristikkoa')+' <b>'+p.toFixed(0)+' %</b>'+(JOB.fast?' ⏩ ×6':' · H = nopeuta');}
+ else if(JOB.phase==='fix'){const p=Math.min(100,JOB.bp*100);ph=(JOB3K[k]?job3FixTxt():k==='laiva'?'Lastausmiehet sitovat kollin kannelle':k==='lampo'?'Asentajat tukevat ja sitovat putkinipun telineelle':'Kirvesmies kiinnittää ristikkoa')+' <b>'+p.toFixed(0)+' %</b>'+(JOB.fast?' ⏩ ×6':' · H = nopeuta');}
  else if(!crane)ph='Pysähdy ja paina T (tukijalat)';else ph=TASK[k][JOB.phase]||'';
- if(k==='reaktori')ph=rkHud(ph,crane);if(k==='k1750')ph=k17Hud(ph,crane);if(k==='tuuli')ph=tvHud(ph,crane);if(k==='laajennus')ph+=' · laatat <b>'+JOB.cnt+'/5</b>';if(k==='laiva'&&JOB.lv)ph+=' · kolli <b>'+jt1(JOB.lv.m)+' t</b> · säde kannelle ~'+Math.round(JOB.lv.rT)+' m';if(k==='ristikot')ph+=' · ristikot <b>'+JOB.cnt+'/'+TRUSS_N+'</b>';if(k==='kiuas')ph+=' · kuormat <b>'+JOB.cnt+'/2</b>';if(JOB3K[k])ph+=job3Hud();
+ if(k==='reaktori')ph=rkHud(ph,crane);if(k==='k1750')ph=k17Hud(ph,crane);if(k==='tuuli')ph=tvHud(ph,crane);if(k==='laajennus')ph+=' · laatat <b>'+JOB.cnt+'/5</b>';if(k==='lampo')ph=lampoHud(ph,crane);if(k==='laiva'&&JOB.lv)ph+=' · kolli <b>'+jt1(JOB.lv.m)+' t</b> · säde kannelle ~'+Math.round(JOB.lv.rT)+' m';if(k==='ristikot')ph+=' · ristikot <b>'+JOB.cnt+'/'+TRUSS_N+'</b>';if(k==='kiuas')ph+=' · kuormat <b>'+JOB.cnt+'/2</b>';if(JOB3K[k])ph+=job3Hud();
  return 'Nosturikeikka: <b>'+JOBN[k]+'</b> – '+JOB.place+'<br>'+ph+'<br>Aika'+(JOB.tele?' (saapumisesta)':'')+' <b>'+el.toFixed(0)+' s</b> · tavoite '+JOB.T+' s'+(crane?' · N = merkinantaja '+(RADIO.on||k==='kiuas'?'päällä':'pois'):'')+'<br>';}
 
 // ==== 66-jobs2.js ====
@@ -2239,7 +2240,7 @@ function setupKuusi(){const si=indInfo(120,1500);if(!si)return false;const b=si.
  jobTail('kuusi',S,place,'Nosta 12 m joulukuusi (0,6 t) lavalta: kiinnitys latvasta, kuusi nousee pystyyn kun koukku nousee. Laske se jalustaan – valot syttyvät!');return true;}
 Object.assign(JOBSETUP,{ristikot:setupRistikot,kiuas:setupKiuas,rekka:setupRekka,kuusi:setupKuusi});
 // ---------- job logic hooks (called from 65-jobs.js) ----------
-function jobCanHook2(l){if(JOB3K[JOB.kind])return job3CanHook(l);if(JOB.kind==='reaktori')return rkCanHook(l);if(JOB.kind==='k1750')return k17CanHook(l);if(JOB.kind==='tuuli')return tvCanHook(l);if(JOB.kind==='laiva'&&JOB.phase==='fix')return 'Odota – lastausmiehet sitovat kollin kannelle ('+Math.round(JOB.bp*100)+' %)';if(JOB.kind==='ristikot'&&JOB.phase==='fix')return 'Odota – kirvesmies kiinnittää ristikkoa ('+Math.round(JOB.bp*100)+' %)';return true;}
+function jobCanHook2(l){if(JOB3K[JOB.kind])return job3CanHook(l);if(JOB.kind==='lampo')return lampoCanHook(l);if(JOB.kind==='reaktori')return rkCanHook(l);if(JOB.kind==='k1750')return k17CanHook(l);if(JOB.kind==='tuuli')return tvCanHook(l);if(JOB.kind==='laiva'&&JOB.phase==='fix')return 'Odota – lastausmiehet sitovat kollin kannelle ('+Math.round(JOB.bp*100)+' %)';if(JOB.kind==='ristikot'&&JOB.phase==='fix')return 'Odota – kirvesmies kiinnittää ristikkoa ('+Math.round(JOB.bp*100)+' %)';return true;}
 function jobSlotFor2(l){const k=JOB.kind,ph=JOB.phase;if(l.fixed)return null;if(JOB3K[k])return job3SlotFor(l);if(k==='reaktori')return rkSlotFor(l);if(k==='tuuli')return tvSlotFor(l);if(k==='k1750')return k17SlotFor(l);
  if(k==='ristikot'&&ph==='lift'&&JOB.slots){let b=null,bd=1e9;for(const s of JOB.slots){if(s.used)continue;const d=Math.hypot(s.x-l.mesh.position.x,s.z-l.mesh.position.z);if(d<bd){bd=d;b=s;}}return b;}
  if(k==='kiuas'&&ph==='lift')return l.slot||null;
@@ -2247,8 +2248,9 @@ function jobSlotFor2(l){const k=JOB.kind,ph=JOB.phase;if(l.fixed)return null;if(
  if(k==='kuusi'&&ph==='lift'&&l.up)return JOB.drop;
  if(k==='vene'&&ph==='lift'&&l===JOB.boat)return JOB.drop;
  if(k==='laiva'&&ph==='lift'&&l===JOB.cargo)return JOB.drop;
+ if(k==='lampo'&&ph==='lift'&&l===JOB.bundle)return JOB.drop;
  return null;}
-function jobRelease2(l){const k=JOB.kind;if(JOB3K[k]){job3Release(l);return;}if(k==='vene'){veneRelease(l);return;}if(k==='laiva'){laivaRelease(l);return;}if(k==='reaktori'){rkRelease(l);return;}if(k==='tuuli'){tvRelease(l);return;}if(k==='k1750'){k17Release(l);return;}
+function jobRelease2(l){const k=JOB.kind;if(JOB3K[k]){job3Release(l);return;}if(k==='vene'){veneRelease(l);return;}if(k==='laiva'){laivaRelease(l);return;}if(k==='lampo'){lampoRelease(l);return;}if(k==='reaktori'){rkRelease(l);return;}if(k==='tuuli'){tvRelease(l);return;}if(k==='k1750'){k17Release(l);return;}
  if(l.piv&&!l.up){say(k==='kuusi'?'Kuusi painuu takaisin lavalle – kiinnitä latvasta ja nosta uudelleen':(pivPastBalance(l)?'Rekka kaatuu pyörilleen':'Rekka painuu takaisin kyljelleen'),2.2);return;}
  const p=l.mesh.position,bot=p.y-l.h/2,sl=jobSlotFor(l);if(!sl){say(l.name+' laskettu',1.5);return;}
  const d=Math.hypot(p.x-sl.x,p.z-sl.z),ye=yawErr(l.yaw,sl.yaw,l.sym),dh=Math.abs(bot-sl.top),deg=Math.round(ye*180/Math.PI);
@@ -2262,7 +2264,7 @@ function jobRelease2(l){const k=JOB.kind;if(JOB3K[k]){job3Release(l);return;}if(
  if(k==='rekka'){if(d<0.9&&ye<0.12&&dh<0.25){snap();l.fixed=true;finishJob('Rekka on tiellä pyörillään!');}else say('Rekka ei ole ruudussa ('+f1(d)+' m, '+deg+'°) – nosta ja kohdista (K/L)',2.6);return;}
  if(k==='kuusi'){if(d<0.4&&dh<0.15){snap();l.fixed=true;if(JOB.tree.flag)JOB.tree.flag.visible=false;if(JOB.mkK)JOB.mkK.visible=false;JOB.truck.go=true;finishJob('Joulukuusi pystyssä – valot syttyvät! 🎄');}else say('Kuusi ei ole jalustassa ('+f1(d)+' m) – nosta ja kohdista',2.4);return;}}
 function jobFinishHook(){if((JOB.kind==='ristikot'||JOB3K[JOB.kind])&&JOB.truck)JOB.truck.go=true;}
-function jobUpdate2(dt){const k=JOB.kind;if(JOB3K[k])job3Update(dt);if(k==='vene')veneUpdate(dt);if(k==='laiva')laivaUpdate(dt);if(k==='reaktori')rkUpdate(dt);if(k==='tuuli')tvUpdate(dt);if(k==='k1750')k17Update(dt);
+function jobUpdate2(dt){const k=JOB.kind;if(JOB3K[k])job3Update(dt);if(k==='vene')veneUpdate(dt);if(k==='laiva')laivaUpdate(dt);if(k==='lampo')lampoUpdate(dt);if(k==='reaktori')rkUpdate(dt);if(k==='tuuli')tvUpdate(dt);if(k==='k1750')k17Update(dt);
  for(const l of LOADS){const P=l.piv;if(!P||l.up)continue;
   if(!l.att){if(P.fallUp||pivPastBalance(l)){P.fallUp=true;P.v=(P.v||0)+dt*2.5;P.t=Math.min(1,P.t+P.v*dt);if(P.t>=1){pivotUp(l);continue;}}else{P.t=Math.max(0,P.t-dt*0.6);P.v=0;}l.pl=0;}
   P.child.rotation.z=P.s*Math.PI/2*(1-P.t);}
@@ -2459,7 +2461,7 @@ function makeSignalman(){const g=new THREE.Group(),vest=stdM(0xff6a00),refl=stdM
 function sigTarget(){const k=JOB.kind;if(JOB3K[k]&&JOB.sigT)return JOB.sigT;
  if(k==='kontti'&&JOB.drop)return [JOB.drop.x,JOB.drop.z,5];if(k==='katos'&&JOB.A)return [JOB.A.x,JOB.A.z,6.5];if(k==='siilo'&&JOB.B)return [JOB.B.x,JOB.B.z,4];
  if(k==='laajennus'&&JOB.slots)return [JOB.slots[2].x,JOB.slots[2].z,6.5];if(k==='ristikot'&&JOB.F)return [JOB.F.x,JOB.F.z,7.2];if(k==='kiuas'&&JOB.Dr)return [JOB.Dr.x,JOB.Dr.z,4];
- if(k==='reaktori'&&JOB.R)return rkSigTarget();if(k==='tuuli'&&JOB.R)return tvSigTarget();if(k==='k1750'&&JOB.R)return k17SigTarget();if(k==='vene'&&JOB.drop)return [JOB.drop.x,JOB.drop.z,5];if(k==='laiva'&&JOB.drop)return [JOB.drop.x,JOB.drop.z,9];if((k==='rekka'||k==='kuusi')&&JOB.drop)return [JOB.drop.x,JOB.drop.z,k==='rekka'?6:4];return [JOB.site.x,JOB.site.y,7];}
+ if(k==='reaktori'&&JOB.R)return rkSigTarget();if(k==='tuuli'&&JOB.R)return tvSigTarget();if(k==='k1750'&&JOB.R)return k17SigTarget();if(k==='vene'&&JOB.drop)return [JOB.drop.x,JOB.drop.z,5];if(k==='laiva'&&JOB.drop)return [JOB.drop.x,JOB.drop.z,9];if(k==='lampo'&&JOB.drop&&JOB.lp)return [JOB.drop.x,JOB.drop.z,JOB.lp.L/2+2.6];if((k==='rekka'||k==='kuusi')&&JOB.drop)return [JOB.drop.x,JOB.drop.z,k==='rekka'?6:4];return [JOB.site.x,JOB.site.y,7];}
 // a visible spot near the landing place: >= 1.6 m from buildings, not in water, not inside site objects, off the road if possible
 function sigSpot(tx,tz,r0){const S=JOB.site,ob=[];const gr=(o,m)=>({x:o.x,z:o.z,yaw:o.yaw||0,hx:o.hx+m,hz:o.hz+m});
  for(const s of SUPS)if(s.kind!=='water')ob.push(gr(s,1.2));for(const l of LOADS)ob.push(gr({x:l.mesh.position.x,z:l.mesh.position.z,yaw:l.yaw,hx:Math.max(l.hx,l.piv?4:0),hz:Math.max(l.hz,l.piv?4.4:0)},1.2));
@@ -3072,6 +3074,174 @@ function laivaUpdate(dt){const L=JOB.lv;if(!L)return;if(L.ship.userData.radar)L.
 // debug (tests): TA.laivaInfo()
 function laivaInfo(){const L=JOB.lv;return {kind:JOB.kind,phase:JOB.phase,place:JOB.place,mass:L&&L.m,rT:L&&+L.rT.toFixed(1),rP:L&&+L.rP.toFixed(1),util:L&&L.util,boom:L&&+L.L.toFixed(1),loads:LOADS.map(l=>l.name+'|'+l.mass+'|'+(l.fixed?1:0)),sups:SUPS.map(s=>s.kind+'@'+s.top.toFixed(2))};}
 
+// ==== 69-lampo.js ====
+// ---------- Nosturikeikka: Lämmönvaihdinnipun veto, Kilpilahti (Porvoo) ----------
+// A shell & tube heat exchanger (horizontal, on two saddles, channel head removed) stands in the Kilpilahti refinery area. A hydraulic bundle puller
+// (winch + cable) first draws the tube bundle (12-15 m, a few tonnes) out of the shell onto temporary trestles ("pull" phase, animated), then the player
+// lifts the bundle with two soft slings and sets it on the neighbouring skid ("telinealusta", marker). The fitters then wedge and strap it ("fix") -> done.
+// Only in the Porvoo map (sites are road sites inside the named refinery / industrial zones). Bundle mass is taken from the load chart of the current crane
+// at the working radius (the pull starts when the crane is supported; utilisation ~55-78 % with a sensible boom), so LTM 1060, Syomahammas (1095) and LTM 1160 all get a lift sized for them.
+// The LTM 1750 only does its own assembly job (see jobAllowed in 69-reaktori.js).
+// Site frame: u along the exchanger axis (+u = direction the bundle is pulled out), z across (+z = skid side, -z = pipe rack side), origin = bundle home centre.
+JOBKINDS.push('lampo');JOBN.lampo='Lämmönvaihdinnipun veto, Kilpilahti (Porvoo)';JOBBASE.lampo=330;JOBMUL.lampo=2.0;JOBPH0.lampo='pull';SUPKINDS.push('exshell','bndrest','bndskid');
+TASK.lampo={pull:'Vetolaite vetää putkinippua ulos lämmönvaihtimen vaipasta, kun nosturi on tuettu – odota (H nopeuttaa)',lift:'Nosta putkinippu (G) kahdesta nostoliinasta viereiselle telinealustalle merkittyyn kohtaan · K/L kääntää kuormaa · G koukku kiinni/irti',fix:'Asentajat tukevat ja kiinnittävät putkinipun telineelle – odota hetki'};
+const LPN={fail:{},PULL_T:18,FIX_T:10,ZS:6.6,SAD:0.9,SKH:0.62,ZONE:/Jalostamo|Petrokemian|Säiliöalue|Muovitehtaat|voimalaitos|Teknologiakeskus|Urakoitsija|Öljysatama/};
+let _lpTubeTex=null,_lpSheetTex=null;
+// ---------- geometry numbers (bundle length L, bundle diameter D) ----------
+function lpGeom(L,D){const RS=D/2+0.3,AX=LPN.SAD+RS,faceU=-L/2-0.4,Ls=L-1.2;return {L,D,RS,AX,faceU,Ls,u0:faceU-Ls,TRH:AX-D/2,ZS:LPN.ZS,SKH:LPN.SKH,mU:L/2+2.7};}
+function lpDims(m){const f=Math.max(0,Math.min(1,(m-3)/9));return {L:Math.round((12+3*f)*2)/2,D:Math.round((1.3+0.3*f)*20)/20};}
+// mass from the chart of the current crane: fraction 0.56-0.78 of the allowed load at working radius rMax with a boom of roughly the needed length
+function lpMass(rMax){const c=CS();const L=Math.max(c.L0,Math.min(c.L0+c.Lt,rMax*1.18+4));const cap=c.cap(rMax,L);const f=0.56+0.22*Math.random();return {m:Math.round(Math.max(3,Math.min(14,cap*f))*2)/2,cap,L};}
+const lpW=(B,yw,u,z)=>{const c=Math.cos(yw),s=Math.sin(yw);return {x:B.x+u*c-z*s,z:B.z+u*s+z*c};};
+// ---------- site search: road sites inside the refinery / industrial zones (up to ~7 km by road, the refinery is far from the depot) ----------
+function lpSites(n){const allowed=t=>!!MOTOR[t]&&t!=='track';const src=nodeNear(car.x,car.y,allowed);if(src<0)return [];const dist=dijkstra(src,allowed);const list=TNODES.car,all=[];
+ for(const u of list){const d=dist[u];if(!(d>=200&&d<=14000)){LPN.fail.s_dist=(LPN.fail.s_dist||0)+1;continue;}const e=adj[u].find(e=>allowed(e[2]));if(!e||!e[3]||e[3].w<3.4){LPN.fail.s_edge=(LPN.fail.s_edge||0)+1;continue;}
+  const p=nodes[u],q=nodes[e[0]];let dx=q[0]-p[0],dy=q[1]-p[1];const l=Math.hypot(dx,dy);if(l<12){LPN.fail.s_len=(LPN.fail.s_len||0)+1;continue;}dx/=l;dy/=l;
+  let zn='';for(const z of (MAP.zones||[]))if(z.poly&&z.k==='ind'&&pip(p[0],p[1],z.poly)){zn=z.n;break;}if(!LPN.ZONE.test(zn)){LPN.fail.s_zone=(LPN.fail.s_zone||0)+1;continue;}
+  all.push({x:p[0]+dx*6,y:p[1]+dy*6,dx,dy,h:Math.atan2(dy,dx),w:e[3].w,name:e[3].n||'',zone:zn});}
+ const pri=c=>/Säiliöalue|Öljysatama/.test(c.zone)?1:0;all.sort((p,q)=>pri(p)-pri(q)+(Math.random()-0.5)*0.9);return all.slice(0,n);}
+function lpTankClear(x,z,yaw,hx,hz){const c=Math.cos(yaw),s=Math.sin(yaw);for(const t of (MAP.tanks||[])){const dx=t[0]-x,dz=t[1]-z,lx=dx*c+dz*s,lz=-dx*s+dz*c;const ex=Math.max(Math.abs(lx)-hx,0),ez=Math.max(Math.abs(lz)-hz,0);if(Math.hypot(ex,ez)<t[2]+1.5)return false;}return true;}
+// the two footprints (A = bundle path + skid + puller, Bz = shell + pipe rack + channel head) must be free of buildings, tanks, roads, water and the crane's own footprint
+function lpRects(G){return [{u0:-G.L/2-1.6,u1:G.mU+1.6,z0:-2.4,z1:G.ZS+2.0},{u0:G.u0-1.8,u1:G.faceU+0.8,z0:-6.0,z1:2.6}];}
+const lpNo=k=>{LPN.fail[k]=(LPN.fail[k]||0)+1;return false;};
+function lpFree(B,yw,G,S,CL){const cr={x:S.x,z:S.y,yaw:S.h,hx:CL+2,hz:6.2};
+ for(const R of lpRects(G)){const uc=(R.u0+R.u1)/2,zc=(R.z0+R.z1)/2,hx=(R.u1-R.u0)/2,hz=(R.z1-R.z0)/2,P=lpW(B,yw,uc,zc);
+  if(!rectFree(P.x,P.z,yw,hx,hz,0.6))return lpNo('rect');
+  for(let u=-hx;u<=hx+0.01;u+=2.5)for(let z=-hz;z<=hz+0.01;z+=2.5){const p=lpW(P,yw,u,z);if(inWater(p.x,p.z))return lpNo('water');if(nearestRoad(p.x,p.z,motorRoad).d<0.5)return lpNo('road');if(inRect(cr,p.x,p.z))return lpNo('crane');}
+  if(!lpTankClear(P.x,P.z,yw,hx,hz))return lpNo('tank');if(!bldClear(P.x,P.z,yw,hx+1.5,hz+1.5))return lpNo('bld');}
+ return true;}
+function lpFind(G){const t0=performance.now();const sites=lpSites(60);const CL=V.len/2;
+ for(const c of sites){if(performance.now()-t0>3500)break;const S=craneStand({x:c.x,y:c.y,h:c.h},[0,-3,3]);if(!S)continue;
+  const cand=[];for(let rho=10;rho<=19;rho+=1.5)for(let k=0;k<24;k++){const a=k/24*Math.PI*2,bx=S.x+Math.cos(a)*rho,bz=S.y+Math.sin(a)*rho;
+   for(let q=0;q<4;q++){const yw=S.h+q*Math.PI/2,ST=lpW({x:bx,z:bz},yw,0,G.ZS),r2=Math.hypot(ST.x-S.x,ST.z-S.y),rm=Math.max(rho,r2);if(rm>19.5)continue;cand.push({sc:Math.abs(rm-16)+Math.random()*1.5,B:{x:bx,z:bz},yw,r1:rho,r2});}}
+  cand.sort((a,b)=>a.sc-b.sc);let n=0;for(const q of cand){if(n++>80)break;if(lpFree(q.B,q.yw,G,S,CL))return Object.assign({S,c},q);}}
+ return null;}
+// ---------- models ----------
+// tube bundle: origin = centre, axis = local x, front (tubesheet with tube ends) at +x, floating head cover at -x; lifting bands + eyes at +-sp
+function makeBundle(L,D,m){const g=new THREE.Group(),R=D/2;
+ if(!_lpTubeTex){_lpTubeTex=texC(256,64,(c,w,h)=>{c.fillStyle='#b8bdc1';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=4){c.fillStyle=(x/4)%2?'rgba(255,255,255,.25)':'rgba(0,0,0,.18)';c.fillRect(x,0,2,h);}});
+  _lpSheetTex=texC(256,256,(c,w,h)=>{c.fillStyle='#b0b6bb';c.fillRect(0,0,w,h);c.fillStyle='#2a2e31';const p=12,rr=w*0.45;for(let j=-20;j<=20;j++)for(let i=-20;i<=20;i++){const x=i*p+(j%2?p/2:0),y=j*p*0.87;if(Math.hypot(x,y)<rr){c.beginPath();c.arc(w/2+x,h/2+y,3.4,0,7);c.fill();}}});}
+ const steel=stdM(0x7a848b,{roughness:0.6,metalness:0.3}),dk=stdM(0x3a3f44,{roughness:0.7,metalness:0.3}),yel=stdM(0xf2c200,{roughness:0.55}),
+  tubeM=[new THREE.MeshStandardMaterial({map:_lpTubeTex,roughness:0.6,metalness:0.15}),steel,steel],sheetM=[steel,new THREE.MeshStandardMaterial({map:_lpSheetTex,roughness:0.6,metalness:0.15}),steel];
+ const cylX=(r,len,mats,x)=>{const geo=new THREE.CylinderGeometry(r,r,len,40);geo.rotateZ(-Math.PI/2);const mm=new THREE.Mesh(geo,mats);mm.position.x=x;mm.castShadow=true;mm.receiveShadow=true;g.add(mm);return mm;};
+ cylX(R*0.96,L-0.8,tubeM,0.18);                        // the tubes
+ cylX(R+0.1,0.22,sheetM,L/2-0.11);                     // front tubesheet (tube ends visible)
+ cylX(R+0.1,0.18,[steel,steel,steel],-L/2+0.49);       // rear tubesheet
+ cylX(R-0.04,0.4,[dk,dk,dk],-L/2+0.2);                 // floating head cover
+ for(let x=-L/2+1.5;x<L/2-1.0;x+=1.15)cylX(R+0.03,0.05,[steel,steel,steel],x);   // baffle plates
+ for(const z of [-1,1])mkBox(g,L-1.4,0.07,0.16,0.1,-R+0.02,z*R*0.55,dk);        // sliding rails under the bundle
+ const sp=L*0.3;for(const x of [sp,-sp]){const ring=new THREE.Mesh(new THREE.TorusGeometry(R+0.05,0.06,8,32),yel);ring.rotation.y=Math.PI/2;ring.position.x=x;ring.castShadow=true;g.add(ring);
+  const eye=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.04,8,16),yel);eye.position.set(x,R+0.22,0);g.add(eye);mkBox(g,0.16,0.18,0.16,x,R+0.1,0,yel);}
+ {const bt=boardTex('PUTKINIPPU '+jt1(m)+' t',null,'#f2c200','#111');for(const s of [-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(3.0,3.0/bt.aspect),new THREE.MeshBasicMaterial({map:bt.t}));p.position.set(0.2,0.05,s*(R*0.97+0.03));if(s<0)p.rotation.y=Math.PI;p.userData.noCollide=true;g.add(p);}}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;}});return g;}
+// the static site: exchanger shell, saddles, nozzles + risers + valves, pipe rack with pipes, removed channel head, puller (winch), trestles, skid
+function makeLpSite(G,m){const g=new THREE.Group(),out={g,fix:[]};
+ const shellM=new THREE.MeshStandardMaterial({color:0xb9c0c6,roughness:0.42,metalness:0.55,side:THREE.DoubleSide}),band=stdM(0x7d858b,{roughness:0.5,metalness:0.5}),blue=stdM(0x2f4b73,{roughness:0.5,metalness:0.4}),conc=stdM(0xa9a59c,{roughness:0.95}),
+  steel=stdM(0x56626d,{roughness:0.7,metalness:0.3}),dk=stdM(0x15181a,{roughness:0.9}),yel=stdM(0xf2c200),pA=stdM(0x9aa2a8,{roughness:0.45,metalness:0.6}),pB=stdM(0x2e6da4,{roughness:0.5,metalness:0.4}),pC=stdM(0xe8e8e4,{roughness:0.6}),
+  org=stdM(0xe65100,{roughness:0.6}),red=stdM(0xb3261e,{roughness:0.6}),wood=stdM(0xc9a06a,{roughness:0.85}),tim=stdM(0x6a5238,{roughness:0.9});
+ const cyl=(r,len,mat,x,y,z,ax,seg)=>{const geo=new THREE.CylinderGeometry(r,r,len,seg||16);if(ax==='x')geo.rotateZ(Math.PI/2);else if(ax==='z')geo.rotateX(Math.PI/2);const mm=new THREE.Mesh(geo,mat);mm.position.set(x,y,z);mm.castShadow=true;mm.receiveShadow=true;g.add(mm);return mm;};
+ const ring=(r,t,mat,x,y,z)=>{const mm=new THREE.Mesh(new THREE.TorusGeometry(r,t,8,36),mat);mm.rotation.y=Math.PI/2;mm.position.set(x,y,z);mm.castShadow=true;g.add(mm);return mm;};
+ const cx=(G.u0+G.faceU)/2,AX=G.AX,RS=G.RS;
+ // shell (open at the front, the bundle slides out of it), insulation bands, dished rear head, flanges, dark bore
+ {const geo=new THREE.CylinderGeometry(RS,RS,G.Ls,36,1,true);geo.rotateZ(Math.PI/2);const mm=new THREE.Mesh(geo,shellM);mm.position.set(cx,AX,0);mm.castShadow=true;mm.receiveShadow=true;g.add(mm);}
+ for(let u=G.u0+1.0;u<G.faceU-0.4;u+=1.6)ring(RS+0.012,0.035,band,u,AX,0);
+ {const dg=new THREE.SphereGeometry(RS,28,10,0,Math.PI*2,0,Math.PI/2);dg.rotateZ(Math.PI/2);const dm=new THREE.Mesh(dg,blue);dm.scale.set(0.5,1,1);dm.position.set(G.u0,AX,0);dm.castShadow=true;g.add(dm);}
+ ring(RS+0.03,0.1,blue,G.u0,AX,0);ring(RS+0.02,0.12,steel,G.faceU,AX,0);
+ for(let k=0;k<20;k++){const a=k/20*Math.PI*2,bt=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.18,6),org);bt.rotation.z=Math.PI/2;bt.position.set(G.faceU+0.05,AX+Math.cos(a)*(RS+0.02),Math.sin(a)*(RS+0.02));g.add(bt);}
+ {const cg=new THREE.CircleGeometry(RS-0.08,32);cg.rotateY(Math.PI/2);const bore=new THREE.Mesh(cg,dk);bore.position.set(G.faceU-2.2,AX,0);g.add(bore);}
+ // saddles on concrete pedestals
+ for(const u of [G.u0+2.3,G.faceU-2.6]){mkBox(g,1.0,LPN.SAD-0.1,2.3,u,(LPN.SAD-0.1)/2,0,conc);mkBox(g,0.7,0.14,1.7,u,LPN.SAD-0.07,0,steel);for(const sx of [-1,1])for(const sz of [-1,1])cyl(0.04,0.3,org,u+sx*0.38,LPN.SAD-0.1,sz*1.0,'y',6);}
+ // nozzles, risers, gate valves, pipes to the rack
+ const yA=5.0,yB=5.6,zA=-4.1,zB=-4.65;
+ for(const [u,yT,zT,mat] of [[G.u0+1.3,yA,zA,pA],[G.faceU-1.4,yB,zB,pB]]){const yn=AX+RS;cyl(0.23,0.5,steel,u,yn+0.2,0,'y');cyl(0.35,0.1,steel,u,yn+0.45,0,'y');
+  const yr=yn+0.5,len=yT-yr;cyl(0.19,len,mat,u,yr+len/2,0,'y');const el=new THREE.Mesh(new THREE.SphereGeometry(0.25,10,8),mat);el.position.set(u,yT,0);g.add(el);
+  cyl(0.19,Math.abs(zT),mat,u,yT,zT/2,'z');const e2=new THREE.Mesh(new THREE.SphereGeometry(0.25,10,8),mat);e2.position.set(u,yT,zT);g.add(e2);
+  mkBox(g,0.5,0.42,0.4,u,yr+len*0.35,0,steel);const w=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.03,6,16),yel);w.rotation.x=Math.PI/2;w.position.set(u,yr+len*0.35+0.45,0);g.add(w);cyl(0.03,0.4,steel,u,yr+len*0.35+0.25,0,'y',6);}
+ // pipe rack
+ {const r0=G.u0-1.6,r1=G.faceU+1.2,n=Math.ceil((r1-r0)/5.5),sp=(r1-r0)/n;
+  for(let i=0;i<=n;i++){const u=r0+i*sp;for(const z of [-5.15,-3.6])mkBox(g,0.3,6.1,0.3,u,3.05,z,steel);mkBox(g,0.26,0.3,1.85,u,6.1,-4.375,steel);mkBox(g,0.2,0.2,1.6,u,3.9,-4.375,steel);
+   for(const z of [-5.15,-3.6])mkBox(g,0.7,0.12,0.7,u,0.06,z,conc);}
+  for(let i=0;i<n;i++){const u=r0+(i+0.5)*sp;for(const z of [-5.15,-3.6])mkBox(g,sp,0.25,0.25,u,6.1,z,steel);}
+  const rc=(r0+r1)/2,rl=r1-r0;cyl(0.2,rl,pA,rc,yA,zA,'x',16);cyl(0.24,rl,pB,rc,yB,zB,'x',16);cyl(0.3,rl,pC,rc,4.3,-4.375,'x',16);
+  for(let u=r0+2;u<r1-1;u+=4)for(const [y,z,r] of [[yA,zA,0.2],[yB,zB,0.24],[4.3,-4.375,0.3]])ring(r+0.02,0.03,steel,u,y,z);
+  out.rack={u:rc,len:rl};}
+ // removed channel head lying on timber
+ {const u=G.faceU-3.4,z=-2.45,r=RS-0.12;for(const du of [-0.5,0.5])mkBox(g,0.25,0.3,1.8,u+du,0.15,z,tim);cyl(r,1.7,blue,u,0.3+r,z,'x',28);ring(r+0.02,0.1,steel,u+0.85,0.3+r,z);
+  const dg=new THREE.SphereGeometry(r,24,8,0,Math.PI*2,0,Math.PI/2);dg.rotateZ(Math.PI/2);const dm=new THREE.Mesh(dg,blue);dm.scale.set(0.5,1,1);dm.position.set(u-0.85,0.3+r,z);g.add(dm);
+  const lbl=boardTex('KANAALIKANSI',null,'#2f4b73','#fff');const p=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.6/lbl.aspect),new THREE.MeshBasicMaterial({map:lbl.t}));p.position.set(u,0.3+r,z+r+0.02);p.userData.noCollide=true;g.add(p);out.chan={u,z};}
+ // hydraulic bundle puller: winch on a stand + cable to the bundle front
+ {const mu=G.mU;for(const z of [-0.65,0.65])mkBox(g,2.8,0.2,0.32,mu,0.1,z,steel);mkBox(g,2.6,1.1,1.7,mu+0.1,0.75,0,org);mkBox(g,1.1,0.9,1.3,mu+0.6,1.75,0,stdM(0xf2f2ee));mkBox(g,0.06,0.5,1.0,mu+0.04,1.85,0,stdM(0x1b2a38,{metalness:0.4,roughness:0.15}));
+  for(const z of [-0.6,0.6])mkBox(g,0.2,AX-0.2,0.2,mu-1.3,(AX-0.2)/2+0.2,z,steel);cyl(0.5,1.0,steel,mu-1.3,AX,0,'z',20);cyl(0.62,0.08,dk,mu-1.3,AX,0.55,'z',20);cyl(0.62,0.08,dk,mu-1.3,AX,-0.55,'z',20);
+  cyl(0.07,0.9,dk,mu+0.9,2.6,0.4,'y',8);const bc=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.2,10),stdM(0xffa000,{emissive:0xff6a00,emissiveIntensity:0.6}));bc.position.set(mu+0.3,2.3,-0.4);g.add(bc);
+  const cg=new THREE.CylinderGeometry(0.035,0.035,1,6);cg.rotateZ(Math.PI/2);const cab=new THREE.Mesh(cg,dk);cab.position.set(G.L/2+1.0,AX,0);cab.userData.noCollide=true;g.add(cab);out.cable=cab;out.uD=mu-1.3-0.5;}
+ // temporary trestles (bundle rests on them after the pull: bottom = TRH)
+ for(const u of [-G.L/2+1.8,0,G.L/2-1.8]){for(const z of [-0.55,0.55])mkBox(g,0.2,G.TRH-0.25,0.2,u,(G.TRH-0.25)/2+0.02,z,steel);mkBox(g,0.9,0.2,1.5,u,G.TRH-0.15,0,steel);mkBox(g,0.6,0.05,0.9,u,G.TRH-0.025,0,tim);mkBox(g,1.1,0.04,1.7,u,0.02,0,conc);}
+ // skid ("telinealusta") on sleepers: bundle bottom = SKH
+ {const Z=G.ZS,n=4,s0=-G.L/2+1.4,sg=(G.L-2.8)/(n-1);for(let k=0;k<n;k++)mkBox(g,0.5,0.3,2.5,s0+k*sg,0.15,Z,conc);for(const z of [-0.55,0.55])mkBox(g,G.L-1.0,0.22,0.3,0,0.41,Z+z,steel);
+  for(const u of [-1,1]){mkBox(g,0.8,0.1,1.7,u*(G.L/2-3.0),0.57,Z,wood);}
+  const bt=boardTex('TELINEALUSTA',null,'#1d4f9c','#fff'),sg2=new THREE.Group();for(const s of [-1,1])mkBox(sg2,0.12,2.6,0.12,0,1.3,s*1.2,steel);const bd=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6/bt.aspect),new THREE.MeshBasicMaterial({map:bt.t,side:THREE.DoubleSide}));bd.position.set(0,2.2,0);bd.rotation.y=Math.PI/2;bd.userData.noCollide=true;sg2.add(bd);sg2.position.set(G.L/2+1.3,0,Z+1.2);g.add(sg2);
+  // fix-phase extras (hidden until the fitters get to them): end caps, wedges, straps
+  const yc=G.SKH+G.D/2,addF=(o,th)=>{o.visible=false;o.userData.th=th;g.add(o);out.fix.push(o);return o;};
+  for(const u of [-1,1]){const c1=new THREE.Mesh(new THREE.CylinderGeometry(G.D/2+0.14,G.D/2+0.14,0.1,28),red);c1.rotation.z=Math.PI/2;c1.position.set(u*(G.L/2+0.07),yc,Z);addF(c1,0.2);}
+  for(const u of [-1,1])for(const s of [-1,1]){const w1=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.2,0.18),wood);w1.position.set(u*(G.L/2-3.0),G.SKH+0.12,Z+s*(G.D/2*0.78));w1.rotation.x=s*0.6;addF(w1,0.5);}
+  for(const u of [-1,1]){const t=new THREE.Mesh(new THREE.TorusGeometry(G.D/2+0.04,0.025,6,28),stdM(0x1565c0));t.rotation.y=Math.PI/2;t.position.set(u*(G.L/2-3.0),yc,Z);addF(t,0.75);const rb=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.1,0.1),yel);rb.position.set(u*(G.L/2-3.0),yc+G.D/2+0.05,Z);addF(rb,0.75);}}
+ // signs
+ {const bt=boardTex('E-2104 · LÄMMÖNVAIHDIN',null,'#1d4f9c','#fff'),sg=new THREE.Group();for(const s of [-1,1])mkBox(sg,0.12,3.0,0.12,0,1.5,s*1.8,steel);const bd=new THREE.Mesh(new THREE.PlaneGeometry(3.6,3.6/bt.aspect),new THREE.MeshBasicMaterial({map:bt.t,side:THREE.DoubleSide}));bd.position.set(0,2.6,0);bd.userData.noCollide=true;sg.add(bd);sg.position.set(G.u0+3.4,0,2.9);g.add(sg);}
+ g.traverse(o=>{if(o.isMesh)o.receiveShadow=true;});return out;}
+// ---------- job setup ----------
+function setupLampo(){if(AREA!=='porvoo')return false;
+ const est=lpMass(16),dm=lpDims(est.m),G=lpGeom(dm.L,dm.D),f=lpFind(G);if(!f)return false;
+ const {S,B,yw}=f,g0=groundH(B.x,B.z),W=(u,z)=>lpW(B,yw,u,z);
+ const rMax=Math.max(f.r1,f.r2)+1,ms=lpMass(rMax),m=ms.m,capR=CS().cap(rMax,ms.L),util=Math.round(m/capR*100);
+ const st=makeLpSite(G,m);st.g.position.set(B.x,g0,B.z);st.g.rotation.y=-yw;jobAdd(st.g);
+ const shellC=W((G.u0+G.faceU)/2,0),ST=W(0,G.ZS);
+ addSup({kind:'exshell',x:shellC.x,z:shellC.z,yaw:yw,hx:G.Ls/2,hz:G.RS+0.15,top:g0+G.AX+G.RS},null);
+ addSup({kind:'bndrest',x:B.x,z:B.z,yaw:yw,hx:0.6,hz:0.9,top:g0+G.TRH},null);
+ addSup({kind:'bndskid',x:ST.x,z:ST.z,yaw:yw,hx:(G.L-1)/2,hz:0.9,top:g0+G.SKH},null);
+ JOB.drop={x:ST.x,z:ST.z,yaw:yw,top:g0+G.SKH};JOB.F={x:B.x,z:B.z,yaw:yw};
+ JOB.mk=placeMk(rectMarker(G.L+0.8,G.D+0.8,'Putkinippu tähän (telinealusta)',{posts:true,ly:3.8}),ST.x,ST.z,yw,g0+G.SKH+0.03);
+ const bundleMesh=makeBundle(G.L,G.D,m),sp=G.L*0.3,p0=W(-G.L+0.5,0);
+ JOB.bundle=addLoad({name:'Putkinippu ('+jt1(m)+' t)',mass:m,mesh:bundleMesh,h:G.D,hx:G.L/2,hz:G.D/2,x:p0.x,y:g0+G.TRH+G.D/2,z:p0.z,yaw:yw,sym:Math.PI,damp:0.2,wind:0.04,grab:2.8,rig:0.15,sl:[[sp,0,0.38],[-sp,0,0.38]]});
+ {const lab=labelSpr('Lämmönvaihdin E-2104',1.3,0);lab.position.set(shellC.x,g0+G.AX+G.RS+4.6,shellC.z);jobAdd(lab);}
+ // fitters: at the puller during the pull, at the skid afterwards
+ JOB.workers=j3Workers(3,i=>W(G.mU-0.2+(i===1?1.2:0)+(i===2?-3.0:0),i===0?-1.9:1.9));
+ JOB.keepOut=[Object.assign(W(st.rack.u,-4.375),{yaw:yw,hx:st.rack.len/2,hz:1.9}),Object.assign(W(G.mU,0),{yaw:yw,hx:1.7,hz:1.2}),Object.assign(W(st.chan.u,st.chan.z),{yaw:yw,hx:1.1,hz:1.4})];
+ JOB.lp={G,B,yw,g0,m,L:G.L,D:G.D,rT:f.r2,rP:f.r1,util,boom:ms.L,cap:capR,st,S,zone:f.c.zone};
+ clearTrees(B.x,B.z,G.L/2+6);{const q=W(G.u0+3,-1);clearTrees(q.x,q.z,10);}
+ lpPull(0);
+ jobTail('lampo',S,placeName(B.x,B.z,'lämmönvaihdinkenttä'),'Vedä lämmönvaihtimen putkinippu ('+jt1(m)+' t, '+jt1(G.L)+' m) ulos vaipasta ja nosta se viereiselle telinealustalle. Säde noin '+Math.round(Math.max(f.r1,f.r2))+' m, kuormitus noin '+util+' % puomilla '+Math.round(ms.L)+' m – tarkista LICCON!');
+ return true;}
+JOBSETUP.lampo=setupLampo;
+// ---------- job logic hooks (called from 65-jobs.js, 66-jobs2.js, 67-radio.js) ----------
+// pull animation: bundle centre travels from u = -L+0.5 (rear still in the shell) to 0 (fully out, on the trestles); the puller cable follows the front end
+function lpPull(p){const P=JOB.lp;if(!P)return;const G=P.G,e=p*p*(3-2*p),u=(-G.L+0.5)*(1-e),q=lpW(P.B,P.yw,u,0),ld=JOB.bundle;
+ if(ld&&!ld.att){ld.mesh.position.set(q.x,P.g0+G.TRH+G.D/2,q.z);}
+ const cab=P.st.cable,uf=u+G.L/2,len=Math.max(0.2,P.st.uD-uf);cab.position.x=(P.st.uD+uf)/2;cab.scale.x=len;cab.visible=p<1;}
+function lampoCanHook(l){if(JOB.phase==='pull')return 'Odota – vetolaite vetää putkinippua ulos vaipasta ('+Math.round(JOB.bp*100)+' %)';
+ if(JOB.phase==='fix')return 'Odota – asentajat tukevat putkinipun telineelle ('+Math.round(JOB.bp*100)+' %)';return true;}
+function lampoRelease(l){const sl=JOB.drop,p=l.mesh.position;if(!sl||l!==JOB.bundle||JOB.phase!=='lift'){say(l.name+' laskettu',1.5);return;}
+ const d=Math.hypot(p.x-sl.x,p.z-sl.z),ye=yawErr(l.yaw,sl.yaw,l.sym),dh=Math.abs(p.y-l.h/2-sl.top),deg=Math.round(ye*180/Math.PI);
+ if(d<1.0&&ye<0.15&&dh<0.3){p.x=sl.x;p.z=sl.z;p.y=sl.top+l.h/2;l.yaw=sl.yaw;l.mesh.rotation.y=-l.yaw;l.fixed=true;JOB.cnt=1;score+=90;if(JOB.mk)JOB.mk.visible=false;
+  JOB.phase='fix';JOB.bp=0;JOB.fast=false;const P=JOB.lp,G=P.G,W=(u,z)=>lpW(P.B,P.yw,u,z);
+  JOB.workers.forEach((q,i)=>{const pp=W(i===0?-(G.L/2-3.0):i===1?G.L/2-3.0:0,G.ZS+(i===2?1.9:-1.9));q.tx=pp.x;q.tz=pp.z;q.work=true;});JOB.F={x:sl.x,z:sl.z,yaw:sl.yaw};
+  say('Putkinippu telineellä (+90) – asentajat tukevat ja kiinnittävät sen…',2.8);}
+ else say('Putkinippu ei ole merkityllä paikalla ('+f1(d)+' m, '+deg+'°, korkeusero '+f1(dh)+' m) – nosta ja kohdista (K/L)',2.8);}
+function lampoUpdate(dt){const P=JOB.lp;if(!P)return;
+ if(JOB.phase==='pull'){if(CR.state==='ready')JOB.bp=Math.min(1,JOB.bp+dt/LPN.PULL_T*(JOB.fast?6:1));lpPull(JOB.bp);
+  if(JOB.bp>=1){const ld=JOB.bundle,q=lpW(P.B,P.yw,0,0);ld.mesh.position.set(q.x,P.g0+P.G.TRH+P.G.D/2,q.z);JOB.phase='lift';JOB.bp=0;JOB.fast=false;
+   const G=P.G,W=(u,z)=>lpW(P.B,P.yw,u,z);JOB.workers.forEach((w,i)=>{w.work=false;const pp=W(i===0?-(G.L/2-1.5):i===1?G.L/2-1.5:G.L/2+0.6,G.ZS+(i===2?2.4:-2.2));w.tx=pp.x;w.tz=pp.z;});
+   say('Putkinippu on vedetty ulos vaipasta ja lepää telineillä. Nosta se viereiselle telinealustalle (G koukku kiinni nostoliinoihin).',3.6);}}
+ else if(JOB.phase==='fix'){JOB.bp=Math.min(1,JOB.bp+dt/LPN.FIX_T*(JOB.fast?6:1));for(const o of P.st.fix)o.visible=JOB.bp>=o.userData.th;
+  if(JOB.bp>=1){JOB.fast=false;for(const o of P.st.fix)o.visible=true;for(const q of JOB.workers||[])q.work=false;finishJob('Putkinippu on tuettu ja kiinnitetty telineelle – keikka onnistui!');}}
+ else if(JOB.phase==='done'){for(const o of P.st.fix)o.visible=true;}}
+function lampoHud(ph,crane){const P=JOB.lp;if(!P)return ph;
+ if(JOB.phase==='pull'){const p=Math.min(100,JOB.bp*100);return crane?'Vetolaite vetää putkinippua ulos vaipasta <b>'+p.toFixed(0)+' %</b>'+(JOB.fast?' ⏩ ×6':' · H = nopeuta'):'Pysähdy ja paina T (tukijalat) – vetolaite aloittaa vedon, kun nosturi on tuettu';}
+ if(JOB.phase==='lift')ph+=' · nippu <b>'+jt1(P.m)+' t</b> ('+jt1(P.L)+' m) · säde ~'+Math.round(Math.max(P.rT,P.rP))+' m';return ph;}
+// debug (tests): TA.lampoDbg() = how many candidate sites exist and why they fail
+function lampoDbg(){LPN.fail={};const s=lpSites(60),o={s0:Object.assign({},LPN.fail),sites:s.length,zones:{},stand:0};for(const c of s){o.zones[c.zone]=(o.zones[c.zone]||0)+1;if(craneStand({x:c.x,y:c.y,h:c.h},[0,-3,3]))o.stand++;}const t0=performance.now();const f=lpFind(lpGeom(13.5,1.5));o.zn=(MAP.zones||[]).map(z=>z.n+'|'+z.k+'|'+(z.poly?z.poly.length:'-')).slice(0,20);o.found=!!f;o.ms=Math.round(performance.now()-t0);o.fail=LPN.fail;return o;}
+// debug (tests): TA.lampoInfo()
+function lampoInfo(){const P=JOB.lp;return {kind:JOB.kind,phase:JOB.phase,place:JOB.place,zone:P&&P.zone,mass:P&&P.m,L:P&&P.L,D:P&&P.D,rT:P&&+P.rT.toFixed(1),rP:P&&+P.rP.toFixed(1),util:P&&P.util,boom:P&&+P.boom.toFixed(1),bp:+(JOB.bp||0).toFixed(2),loads:LOADS.map(l=>l.name+'|'+l.mass+'|'+(l.fixed?1:0)),sups:SUPS.map(s=>s.kind+'@'+s.top.toFixed(2))};}
+
 // ==== 69-reaktori.js ====
 // ---------- Megakeikka: LR 1200 -telanosturin kokoaminen LTM 1095:llä + reaktorin nosto Sale Tupoksen pihalla ----------
 // Only offered with the LTM 1095 "Syömähammas" (weight 0.3 in the job rotation, see newJob in 65-jobs.js).
@@ -3086,7 +3256,7 @@ function laivaInfo(){const L=JOB.lv;return {kind:JOB.kind,phase:JOB.phase,place:
 //   in exactly the reverse order (koukku, paino 7, pää, paino 6, … , juuri, keskiballasti, telat). Debug: TA.reaktoriPhase(n), TA.lr, TA.rkAuto(k).
 JOBKINDS.push('reaktori');JOBN.reaktori='Megakeikka: LR 1200 + reaktori';JOBBASE.reaktori=2700;JOBMUL.reaktori=4;JOBPH0.reaktori='asm';SUPKINDS.push('lr');
 const JOBW={reaktori:0.3};
-function jobAllowed(k,forced){if(!forced&&typeof J3HIDE!=='undefined'&&J3HIDE[k])return false;if(vk==='ltm1750')return k==='k1750';if(k==='k1750')return false;if(k==='laiva')return forced||AREA==='raahe';if(k==='reaktori'){if(vk!=='ltm1095')return false;return forced||Math.random()<JOBW.reaktori;}if(k==='tuuli')return forced||Math.random()<0.4;return true;}
+function jobAllowed(k,forced){if(!forced&&typeof J3HIDE!=='undefined'&&J3HIDE[k])return false;if(vk==='ltm1750')return k==='k1750';if(k==='k1750')return false;if(k==='laiva')return forced||AREA==='raahe';if(k==='lampo')return forced||AREA==='porvoo';if(k==='reaktori'){if(vk!=='ltm1095')return false;return forced||Math.random()<JOBW.reaktori;}if(k==='tuuli')return forced||Math.random()<0.4;return true;}
 CRS.lr1200={L0:60,Lt:0,secX:0,ext:0,lr:true,model:'LR 1200 (telanosturi)',outW:'telat 8,8 × 7,5 m',cwT:'70 t + 20 t',lmin:0.3,lmax:1.45,hs:3,ss:0.5,ls:0.5,
  cap:(r,L)=>Math.max(2,Math.min(200,1300/Math.max(4,r)))}; // game model: ≈81 t @ 16 m, ≈43 t @ 30 m, ≈26 t @ 50 m
 var LR={ctl:false};
@@ -4096,7 +4266,7 @@ function allowedFor(k){return (k==='bike'||k==='hevonen'||k==='potkukelkka')?(t=
 let tStart=0;
 const SERV=['shop','supermarket','convenience','clinic','dentist','library','school','kindergarten','social_facility','pharmacy','post_office','townhall','restaurant','cafe','fuel'];
 const OUT=['playground','dog_park','swimming_area','shelter','pitch','park','track','sports_centre','nature_reserve','picnic_site','fitness_station'];
-const MODES={kadut:{n:'Kadut',d:'Satunnaiset kadunnimet koko Tupoksesta. Klassinen tienetsintä.'},palvelut:{n:'Palvelut',d:'Sale, neuvola, kirjasto, koulu, päiväkodit, hammashoitola… Käy kaikki läpi.'},ulkoilu:{n:'Ulkoilupaikat',d:'Kierrä leikkipuistot, koirapuistot, uimaranta, laavu ja kentät.'},vapaa:{n:'Vapaa ajo',d:'Ei kohteita eikä kelloa. Ajele ympäriinsä ja katsele Tuposta.'},nosturi:{n:'Nosturikeikka',d:'Vain nostureille. Vaihtuvat keikat: kontti, autokatos kotona, hakesiilo ja ontelolaatat Tupoksen koululle, kattoristikot, kiuas ja palju sokkonostona, rekka ojasta, joulukuusi, veneen vesillelasku uimarannalla, laivan lastaus Lapaluodon satamassa (Raahe: projektikolli laiturilta laivan kannelle) ja tuulivoimalan asennus LR 1800 -telanosturilla. Merkinantaja ohjaa radiolla (N). Älä ylikuormita – nosturi voi kaatua!'},pizza:{n:'🍕 Pizzalähetti',d:'Hae tilaukset Limingan Pizza & Kebabista Limingan keskustasta ja vie ne kuumina Tupokseen. Kolarit ja äkkijarrutukset pilaavat pizzat. Paras kulkupeli: mopo tai Anglia.'}};
+const MODES={kadut:{n:'Kadut',d:'Satunnaiset kadunnimet koko Tupoksesta. Klassinen tienetsintä.'},palvelut:{n:'Palvelut',d:'Sale, neuvola, kirjasto, koulu, päiväkodit, hammashoitola… Käy kaikki läpi.'},ulkoilu:{n:'Ulkoilupaikat',d:'Kierrä leikkipuistot, koirapuistot, uimaranta, laavu ja kentät.'},vapaa:{n:'Vapaa ajo',d:'Ei kohteita eikä kelloa. Ajele ympäriinsä ja katsele Tuposta.'},nosturi:{n:'Nosturikeikka',d:'Vain nostureille. Vaihtuvat keikat: kontti, autokatos kotona, hakesiilo ja ontelolaatat Tupoksen koululle, kattoristikot, kiuas ja palju sokkonostona, rekka ojasta, joulukuusi, veneen vesillelasku uimarannalla, laivan lastaus Lapaluodon satamassa (Raahe: projektikolli laiturilta laivan kannelle), lämmönvaihdinnipun veto Kilpilahdessa (Porvoo: putkinippu ulos vaipasta telinealustalle) ja tuulivoimalan asennus LR 1800 -telanosturilla. Merkinantaja ohjaa radiolla (N). Älä ylikuormita – nosturi voi kaatua!'},pizza:{n:'🍕 Pizzalähetti',d:'Hae tilaukset Limingan Pizza & Kebabista Limingan keskustasta ja vie ne kuumina Tupokseen. Kolarit ja äkkijarrutukset pilaavat pizzat. Paras kulkupeli: mopo tai Anglia.'}};
 let mode='nosturi',visited=new Set(),tourT0=0;
 function modeTargets(){return mode==='kadut'?targets.filter(t=>t.kind==='katu'):mode==='palvelut'?targets.filter(t=>SERV.includes(t.kind)):mode==='ulkoilu'?targets.filter(t=>OUT.includes(t.kind)):[];}
 function newTarget(){if(mode==='pizza')return;if(mode==='vapaa'||mode==='nosturi'){if(mode==='vapaa')target=null;return;}
@@ -4181,7 +4351,7 @@ const vcatOf=k=>isCrane(k)?'nosturi':'muu';
 function modeOk(k,c){return c==='nosturi'?k!=='pizza':k!=='nosturi';}
 function setVcat(c){if(!VCAT[c])return;CFG.vkC=CFG.vkC||{};CFG.modeC=CFG.modeC||{};const old=vcatOf(vk);if(old!==c){CFG.modeC[old]=mode;CFG.vkC[old]=vk;const m=CFG.modeC[c];mode=m&&MODES[m]&&modeOk(m,c)?m:(c==='nosturi'?'nosturi':'kadut');CFG.mode=mode;}CFG.vcat=c;if(vcatOf(vk)!==c){const want=CFG.vkC[c];vk=want&&VEH[want]&&vcatOf(want)===c?want:Object.keys(VEH).find(k=>vcatOf(k)===c);CFG.vk=vk;}
  if(!modeOk(mode,c)){mode=c==='nosturi'?'nosturi':'kadut';CFG.mode=mode;}saveCFG();buildMenu();}
-const AREADESC={raahe:'Lapaluodon satama, Raahen terästehdas, Pikiruukin- ja Thompsoninlaiturit, Pitkäkari ja Lapaluodon asuinalue. Laivan lastaus Lapaluodon laiturilla (projektikolli laivan kannelle), terästeollisuuden nostot ja satamakeikat.',porvoo:'Kilpilahden (Sköldvik) jalostamo, säiliöalue, öljysatama ja petrokemian tehtaat sekä Kulloo–Ölsten. Satoja säiliöitä, putkisiltoja, kolonneja ja reaktoreita.'};
+const AREADESC={raahe:'Lapaluodon satama, Raahen terästehdas, Pikiruukin- ja Thompsoninlaiturit, Pitkäkari ja Lapaluodon asuinalue. Laivan lastaus Lapaluodon laiturilla (projektikolli laivan kannelle), terästeollisuuden nostot ja satamakeikat.',porvoo:'Kilpilahden (Sköldvik) jalostamo, säiliöalue, öljysatama ja petrokemian tehtaat sekä Kulloo–Ölsten. Satoja säiliöitä, putkisiltoja, kolonneja ja reaktoreita. Lämmönvaihdinnipun veto jalostamolla (putkinippu ulos vaipasta telinealustalle).'};
 function buildMenu(){vk=isCrane(vk)?vk:'ltm';mode='nosturi';CFG.mode='nosturi';
  const ar=document.getElementById('areas');ar.innerHTML='';
  for(const k in AREAS){const d=document.createElement('div');d.className='vc'+(k===AREA?' sel':'');d.dataset.a=k;d.innerHTML='<b>'+(k==='raahe'?'⚓ Raahe':'🛢️ Porvoo')+'</b><div style="color:#ffd400;margin-bottom:3px">'+AREAS[k]+'</div><div>'+(AREADESC[k]||'')+'</div>';
@@ -4745,7 +4915,7 @@ window.TA={get car(){return car;},CR,JOY,craneInput,JOB,TR,LOADS,SUPS,craneAim,j
 Object.assign(window.TA,{inWater,waters,SV,failHose,failUrea,veneMats,matsOk,softGround,CRS,CS,capAt,boomLen,buildMenu,svReset,get V(){return V;},set vk(v){vk=v;V=VEH[v];CFG.vk=v;},get vk(){return vk;},RADIO,radioToggle,radioCalc,jobSlotFor,ldGrab,pivA,loadHitsBuilding,bldAt,bInfo,blds,jobRelease,finishJob,get home(){return MAP.home;},
  reaktoriPhase,rkAuto,LR,rkW,rkSlotFor,rkCanHook,lrTake,jobUpdate,obRect,obSep,craneObs,rkTRect,rkObs,rkTruckEmpty,craneHook,craneAim,get rkMon(){return window.__rkMon;},
  tuuliPhase,tvAuto,tvSlotFor,tvCanHook,tvCrewSkip,tvSite,TV,supportAt,lrRelease,k17Phase,k17Auto,k17Sites,k17SlotFor,K17,zoneName,craneReset,endJob,get AREA(){return AREA;}});
-Object.defineProperty(window.TA,'k17',{get:()=>k17Info()});Object.defineProperty(window.TA,'camMode',{get:()=>camMode,set:v=>{camMode=v;},configurable:true});Object.assign(window.TA,{j3Phase,j3Auto,j3Info,JOB3K,CAB,cycleCam,windMs,LCR,THREE,K17STEP,makeModel,k17FixSteps,VEH,LTMO,LOADS,SUPS,JOBSETUP,JOBKINDS,jobAllowed,K17P,laivaInfo});
+Object.defineProperty(window.TA,'k17',{get:()=>k17Info()});Object.defineProperty(window.TA,'camMode',{get:()=>camMode,set:v=>{camMode=v;},configurable:true});Object.assign(window.TA,{j3Phase,j3Auto,j3Info,JOB3K,CAB,cycleCam,windMs,LCR,THREE,K17STEP,makeModel,k17FixSteps,VEH,LTMO,LOADS,SUPS,JOBSETUP,JOBKINDS,jobAllowed,K17P,laivaInfo,lampoInfo,lampoDbg});
 Object.defineProperty(window.TA,'tv',{get:()=>tvInfo()});
 Object.defineProperty(window.TA,'lr',{get:()=>lrInfo()});
 Object.assign(window.TA,{roads,MAP,svRoute,svPlan,svBox,get running(){return running;}});
