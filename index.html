@@ -83,7 +83,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading">Ladataan karttaa…</div><div id="osmattr">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-16 20:44 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
+<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-16 21:21 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
 <p>Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas sekä Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera, M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> jokainen 1750-keikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1095 Syömähammas tai LTM 1160): ohjaat sitä ja nostat 1750:n neljä tukijalkapalkkia (2 × 4,9 t ja 2 × 4,6 t) kylkiin, pohjalaatan (11 t), powerpackin (23,6 t), vastapainolevyt (10 t, pinotaan powerpackiin) ja koukkupylpyrän (5,35 t) paikalleen rekoista. T kääntää tukijalkapalkit tähdeksi (12 × 12 m). Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %!</p>
@@ -112,7 +112,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue"};
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent='Ladataan karttaa: '+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-16 20:44')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-16 21:21')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -698,7 +698,7 @@ const SPECS = {
     lcA: [0.9, 0.3], lcB: 6.8, lcR: 0.3,
     winch: [-3.4, 0.75, 0.38],
     outX: [-1.0, -8.3], ext: 4.6, beamW: 0.7, beamH: 0.62, padR: 0.55, twoStage: false,
-    star: { zh: 1.95, half: 6.0 },   // VarioBase star: swing-out beams hinged on the carrier flanks (z = +-zh), pads on a 12 x 12 m square about the slew axis
+    star: { zh: 1.95, half: 6.0, ang: 45, Lr: 4.0, Lo: 3.35 },   // VarioBase star: beams bolted to the carrier flanks (hinge z = +-zh) and turned 45 deg outwards; telescope tip pads on a 12 x 12 m square about the slew axis
     cw: null,
     craneCab: { x: 1.35, y: 1.05, z: -1.0, len: 1.8, h: 1.5, w: 0.95 },
     outW: '12,0 × 12,0 m', cwT: '250 t', hook: 1.5, names: true, sections: 7,
@@ -711,7 +711,7 @@ for (const k in SPECS) {
   // boom foot pin height so the base section lies restClr above the cab roof at s.restX (rest bracket), luff 0.02 rad
   s.slewX = +(s.frontX + s.tipOver - s.L0 - s.pivot[0]).toFixed(3);
   s.restX = s.frontX - 1.3;
-  if (s.star) { const dz = s.star.half - s.star.zh, dx = s.star.half - (s.outX[0] - s.slewX); s.star.L = +Math.hypot(dx, dz).toFixed(3); s.star.phi = Math.atan2(dz, dx); }   // beam length hinge -> pad axis, swing angle from the carrier axis
+  if (s.star) { const st = s.star, a = st.ang * Math.PI / 180, dz = st.half - st.zh; st.phi = a; st.L = +(dz / Math.sin(a)).toFixed(3); st.hx = +(st.half - dz / Math.tan(a)).toFixed(3); s.outX = [+(s.slewX + st.hx).toFixed(3), +(s.slewX - st.hx).toFixed(3)]; }   // beam axis length hinge -> pad axis (fully extended), mounting angle 45 deg from the carrier axis, hinge x offsets from the slew axis
   const dRest = s.restX - (s.slewX + s.pivot[0]), a = 0.02;
   s.pivot[1] = +(s.cab.roof + s.restClr - (s.deckY + s.ringH) - dRest * Math.sin(a) - (s.cy - s.h0 / 2) * Math.cos(a)).toFixed(3);
 }
@@ -1123,22 +1123,41 @@ function buildDeckBallast(g, S, M, ud) {
   ud.cwK = { CWX: k.CWX, CWA: k.CWA, CWH: k.CWH, DECKTOP: S.deckY, SLEWY: S.deckY + S.ringH, ROD_TOP: 1.0 };
 }
 
-// Swing-out outrigger beam (Klappholm) of the VarioBase star support. Part root origin = hinge pin (x=0), body along +x in the
-// STOWED pose: front beams point forward along the carrier flank, rear beams (root yawed by pi) point backward. o.star(out) turns
-// the swing group (userData.sw) out diagonally; the tip housing carries the vertical support cylinder + round pad (posed by the game).
+// Outrigger beam (Klappholm) of the VarioBase star support: tapered box beam + telescope section + vertical support cylinder (sleeve + piston rod) + round pad.
+// Part root origin = hinge pin (x=0). Body along +x; the beam is bolted to the carrier flank TURNED ~45 deg outwards (sw.rotation.y, set by o.star()).
+// o.star(out) telescopes the inner section (tele) from the retracted tip (Lr) to the full length (L) and returns the pad axis in the hinge frame.
+function taperBox(p, x0, x1, w0, w1, yb0, yt0, yb1, yt1, m) {
+  const A = (x, y, z) => [x, y, z], h0 = w0 / 2, h1 = w1 / 2, o = [];
+  o.push(quad(p, A(x0, yt0, -h0), A(x0, yt0, h0), A(x1, yt1, h1), A(x1, yt1, -h1), m));     // top
+  o.push(quad(p, A(x0, yb0, -h0), A(x1, yb1, -h1), A(x1, yb1, h1), A(x0, yb0, h0), m));     // bottom
+  o.push(quad(p, A(x0, yb0, h0), A(x1, yb1, h1), A(x1, yt1, h1), A(x0, yt0, h0), m));       // +z side
+  o.push(quad(p, A(x0, yb0, -h0), A(x0, yt0, -h0), A(x1, yt1, -h1), A(x1, yb1, -h1), m));   // -z side
+  o.push(quad(p, A(x0, yb0, -h0), A(x0, yb0, h0), A(x0, yt0, h0), A(x0, yt0, -h0), m));     // root face
+  o.push(quad(p, A(x1, yb1, h1), A(x1, yb1, -h1), A(x1, yt1, -h1), A(x1, yt1, h1), m));     // tip face
+  o.forEach(q => { q.castShadow = true; q.receiveShadow = true; }); return o;
+}
 function buildKlappholm(M, S, dir) {
-  const g = new THREE.Group(), sw = new THREE.Group(), Lp = S.star.L, bw = 0.7; g.name = 'LTM1750 Klappholm'; g.add(sw); g.userData.sw = sw;
-  prism(sw, [[-0.35, -0.3], [Lp - 0.45, -0.24], [Lp - 0.45, 0.24], [-0.35, 0.34]], -bw / 2, bw / 2, M.paint);   // tapered box beam
-  BB(sw, -0.3, Lp - 0.5, -0.34, -0.28, -bw / 2 + 0.06, bw / 2 - 0.06, M.black);                                   // black underside
-  BB(sw, 0.5, Lp - 0.9, 0.1, 0.14, -bw / 2 - 0.004, bw / 2 + 0.004, M.black);                                      // dark side rail
-  C(sw, 0.36, 0.78, 'y', 0, 0, 0, M.dark, 18); C(sw, 0.2, 0.06, 'y', 0, 0.42, 0, M.chrome, 12);                    // hinge boss + pin cap
-  [0.8, Lp - 1.4].forEach(x => BB(sw, x - 0.1, x + 0.1, 0.24, 0.4, -0.22, 0.22, M.dark));                          // lifting eyes
-  BB(sw, Lp - 0.45, Lp + 0.45, -0.36, 0.36, -0.42, 0.42, M.black);                                                 // tip housing (support cylinder)
-  C(sw, 0.19, 0.1, 'y', Lp, 0.41, 0, M.dark, 14);
-  [-1, 1].forEach(sd => decal(sw, M.warn, 0.5, 0.34, Lp, 0.0, sd * 0.425, sd));
-  [-1, 1].forEach(sd => decal(sw, M.warn, 0.34, 0.26, 0.3, 0.05, sd * (bw / 2 + 0.006), sd));
-  const hp = new THREE.Object3D(); hp.position.set(Lp * 0.45, 0.5, 0); g.add(hp); g.userData.hookPoint = hp;
-  g.userData.partType = 'outrigger'; g.userData.bottomY = -0.44; g.userData.dir = dir;
+  const g = new THREE.Group(), sw = new THREE.Group(), tele = new THREE.Group(), st = S.star, Lr = st.Lr, Lo = st.Lo;
+  g.name = 'LTM1750 Klappholm'; g.add(sw); sw.add(tele); g.userData.sw = sw; g.userData.tele = tele;
+  const w0 = 0.9, w1 = 0.72, x0 = -0.35, hwAt = x => (w0 + (w1 - w0) * (x - x0) / (Lo - x0)) / 2;
+  taperBox(sw, x0, Lo, w0, w1, -0.33, 0.38, -0.27, 0.27, M.paint);                                        // outer tapered box beam
+  BB(sw, -0.2, Lo - 0.1, -0.345, -0.3, -0.3, 0.3, M.black);                                              // black underside
+  [-1, 1].forEach(sd => BB(sw, 0.6, Lo - 0.6, 0.0, 0.05, sd * (hwAt(1.6) + 0.004), sd * (hwAt(1.6) - 0.01), M.dark));   // side rail
+  C(sw, 0.36, 0.84, 'y', 0, 0.02, 0, M.dark, 18); C(sw, 0.2, 0.06, 'y', 0, 0.47, 0, M.chrome, 12);        // hinge boss + pin cap
+  [0.9, Lo - 0.7].forEach(x => BB(sw, x - 0.1, x + 0.1, 0.27, 0.45, -0.2, 0.2, M.dark));                  // lifting eyes
+  BB(sw, Lo - 0.04, Lo + 0.06, -0.31, 0.31, -hwAt(Lo) - 0.03, hwAt(Lo) + 0.03, M.dark);                    // telescope guide collar
+  // telescope section (inner box, slides out of the outer box; the tip block carries the support cylinder)
+  taperBox(tele, 1.0, Lr + 0.42, 0.62, 0.52, -0.23, 0.23, -0.23, 0.23, M.paint);
+  BB(tele, 1.2, Lr + 0.2, -0.235, -0.2, -0.22, 0.22, M.black);
+  BB(tele, Lr - 0.46, Lr + 0.46, -0.3, 0.3, -0.46, 0.46, M.black);                                         // tip block
+  C(tele, 0.3, 1.25, 'y', Lr, 0.27, 0, M.dark, 24);                                                        // support cylinder sleeve (extends above the beam)
+  C(tele, 0.31, 0.2, 'y', Lr, 0.62, 0, M.warn, 24);                                                        // hazard band
+  C(tele, 0.33, 0.07, 'y', Lr, -0.34, 0, M.steel, 24); C(tele, 0.33, 0.07, 'y', Lr, 0.9, 0, M.steel, 24); // collars
+  C(tele, 0.13, 0.3, 'y', Lr, 1.05, 0, M.chrome, 14); C(tele, 0.08, 0.14, 'y', Lr, 1.27, 0, M.black, 10);  // piston rod head above the sleeve + hose fitting
+  [-1, 1].forEach(sd => decal(tele, M.warn, 0.5, 0.34, Lr, 0.0, sd * 0.465, sd));
+  [-1, 1].forEach(sd => decal(sw, M.warn, 0.34, 0.26, 0.35, 0.03, sd * (hwAt(0.35) + 0.006), sd));
+  const hp = new THREE.Object3D(); hp.position.set(Lr / 2, 0.5, 0); g.add(hp); g.userData.hookPoint = hp;
+  g.userData.partType = 'outrigger'; g.userData.bottomY = -0.52; g.userData.dir = dir;
   return g;
 }
 // ---------------------------------------------------------------- LTM 1750 extras ----------------------------------
@@ -1188,12 +1207,12 @@ function build1750Extras(g, S, M, ud, opt) {
     const dir = xi ? -1 : 1, anchor = new THREE.Object3D(); anchor.position.set(xo, BEAMY, s * st.zh); g.add(anchor);
     const beam = buildKlappholm(M, S, dir); anchor.add(beam);
     beam.name = 'LTM1750 outrigger ' + (xi ? 'rear' : 'front') + (s < 0 ? ' left' : ' right');
-    beam.userData.mass = xi ? 4.6 : 4.9; beam.userData.mount = anchor; beam.userData.slotOff = [dir * (st.L + 0.1) / 2, 0];
-    const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1, 12), M.chrome); jack.castShadow = true; jack.visible = false; beam.add(jack);
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(S.padR * 0.92, S.padR, 0.1, 20), M.rubber); pad.castShadow = true; pad.receiveShadow = true; pad.visible = false; beam.add(pad);
-    const sw = beam.userData.sw, o = { beam, bm: sw, jack, pad, s, xo, zh: st.zh, dir, mid: null };
-    // star: swing the beam out (out 0 = folded along the flank, 1 = star 12 x 12 m); returns the pad axis in the beam root (hinge) frame
-    o.star = out => { const f = Math.max(0, Math.min(1, out)), ph = f * st.phi; sw.rotation.y = dir > 0 ? -s * ph : PI + s * ph; return { x: dir * st.L * Math.cos(ph), z: s * st.L * Math.sin(ph) }; };
+    beam.userData.mass = xi ? 4.6 : 4.9; beam.userData.mount = anchor; { const c = st.Lr / 2, ca = Math.cos(st.phi), sa = Math.sin(st.phi); beam.userData.slotOff = [dir * c * ca, s * c * sa]; beam.userData.slotYaw = Math.atan2(s * sa, dir * ca); }   // slot = beam centre (loose mesh centre), yaw = beam direction (carrier frame)
+    const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1, 16), M.chrome); jack.castShadow = true; jack.visible = true; beam.add(jack);   // piston rod (posed by the game)
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(S.padR * 0.92, S.padR, 0.14, 28), M.rubber); pad.castShadow = true; pad.receiveShadow = true; pad.visible = true; beam.add(pad);   // round support plate
+    const sw = beam.userData.sw, tele = beam.userData.tele, o = { beam, bm: sw, tele, jack, pad, s, xo, zh: st.zh, dir, mid: null };
+    // star: the beam sits on the flank turned 45 deg outwards; out 0 = telescope retracted, 1 = fully extended (star 12 x 12 m); returns the pad axis in the beam root (hinge) frame
+    o.star = out => { const f = Math.max(0, Math.min(1, out)), L = st.Lr + f * (st.L - st.Lr); tele.position.x = L - st.Lr; sw.rotation.y = dir > 0 ? -s * st.phi : PI + s * st.phi; return { x: dir * L * Math.cos(st.phi), z: s * L * Math.sin(st.phi) }; };
     o.star(0);
     ud.mounts.outriggers.push(anchor); ud.parts.outriggers.push(beam); outs.push(o);
   }));
@@ -1235,9 +1254,9 @@ function build1750Extras(g, S, M, ud, opt) {
 function looseMesh(kind) {
   const M = mkMats(), S = SPECS.ltm1750, w = new THREE.Group(), b = S.ballast;
   if (kind === 'beam') {
-    const p = buildKlappholm(M, S, 1); p.position.set(-(S.star.L + 0.1) / 2, 0.44, 0); w.add(p);
-    C(p.userData.sw, S.padR, 0.1, 'y', S.star.L, -0.39, 0, M.rubber, 20);            // support pad folded under the tip housing
-    C(p.userData.sw, 0.11, 0.1, 'y', S.star.L, -0.34, 0, M.chrome, 12);
+    const p = buildKlappholm(M, S, 1), tl = p.userData.tele, c = S.star.Lr / 2; p.position.set(-c, 0.52, 0); w.add(p);
+    C(tl, S.padR, 0.14, 'y', S.star.Lr, -0.45, 0, M.rubber, 28, S.padR * 0.92);            // support plate folded under the tip cylinder
+    C(tl, 0.16, 0.12, 'y', S.star.Lr, -0.4, 0, M.chrome, 16);
   } else if (kind === 'plate') w.add(buildSlab(M, 0, 3.0, 3.0, 0.35, b.base, true));
   else if (kind === 'powerpack') w.add(buildPowerpack(M));
   else w.add(buildSlab(M, 1, 1.42, 1.5, 0.52, b.slabT, false));
@@ -1278,7 +1297,7 @@ function optimize(root, keep) {
 function keepSet(ud) {
   const k = new Set([ud.slew, ud.luff, ...ud.secs, ud.ccab, ud.hookStow, ...ud.fw]);
   if (ud.cw) k.add(ud.cw);
-  for (const o of ud.outs) { k.add(o.beam); k.add(o.bm); if (o.mid) k.add(o.mid); }
+  for (const o of ud.outs) { k.add(o.beam); k.add(o.bm); if (o.mid) k.add(o.mid); if (o.tele) k.add(o.tele); }
   if (ud.parts) { k.add(ud.parts.powerpack); ud.parts.ballast.forEach(p => k.add(p)); }
   if (ud.ballastFrame) k.add(ud.ballastFrame);
   k.delete(undefined); k.delete(null); return k;
@@ -1349,7 +1368,7 @@ function poseCrane(g, st) {
   const n = ud.secs.length; ud.secs.forEach(s => { s.position.x = (st.tele || 0) * S.secX; s.rotation.z = -(st.defl || 0) / n; });
   const out = st.out || 0, jack = st.jack || 0;
   ud.outs.forEach(o => {
-    if (o.star) { const p = o.star(out), gl = -lift - BEAMY, bot = -0.45 + (Math.min(-0.45, gl) + 0.45) * jack; o.jack.position.set(p.x, bot / 2, p.z); o.jack.scale.set(1, Math.max(0.05, -bot), 1); o.pad.position.set(p.x, bot, p.z); o.jack.visible = o.pad.visible = out > 0.05; return; }
+    if (o.star) { const p = o.star(out), gl = -lift - BEAMY, bot = -0.45 + (Math.min(-0.45, gl) + 0.45) * jack; o.jack.position.set(p.x, bot / 2, p.z); o.jack.scale.set(1, Math.max(0.05, -bot), 1); o.pad.position.set(p.x, bot, p.z); o.jack.visible = o.pad.visible = true; return; }
     o.bm.position.z = o.s * (S.wid / 2 - 1.15 + out * S.ext); const zj = o.s * (S.wid / 2 - 0.1 + out * S.ext);
     const gl = -lift - BEAMY; const bot = -0.45 + (Math.min(-0.45, gl) + 0.45) * jack;
     o.jack.position.set(0, bot / 2, zj); o.jack.scale.set(1, Math.max(0.05, -bot), 1); o.pad.position.set(0, bot, zj);
@@ -1374,7 +1393,7 @@ function slotOf(model, part) {
   const s0 = ud.slew.rotation.y; ud.slew.rotation.y = 0; model.updateMatrixWorld(true);
   const w = a.getWorldPosition(new THREE.Vector3()); model.worldToLocal(w); ud.slew.rotation.y = s0; model.updateMatrixWorld(true);
   const off = part.userData.slotOff || [0, 0];
-  return { u: w.x + off[0], v: w.z + off[1], top: w.y + (part.userData.bottomY || 0), anchorY: w.y, yaw: 0 };
+  return { u: w.x + off[0], v: w.z + off[1], top: w.y + (part.userData.bottomY || 0), anchorY: w.y, yaw: part.userData.slotYaw || 0 };
 }
 // legacy LTMO-like numbers for code that still reads LTMO[key] (e.g. 69-zk1750.js helper obstacle boxes)
 function ltmoCompat(key) { const S = SPECS[key]; return { slewX: S.slewX, outX: S.outX.slice(), beam: S.wid - 0.35, bl: S.L0, nsec: S.n, cs0: S.w0, axles: S.axles.map((x, i) => [x, i < S.nSteer ? 1 : 0]) }; }
@@ -1645,7 +1664,7 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
  const defl=CR.defl;CR.defl=0;crPose(ud);ud.tip.getWorldPosition(_tn);CR.defl=defl;crPose(ud);ballastPose(ud);
  if(!CR.tip){const ext=CS().ext,mt=matsOk()?0.1:0;ud.outs.forEach((o,oi)=>{if(o.beam.visible===false)return;let jx=0,jz,wx=o.xo,wz;if(o.star){const sp=o.star(CR.out);jx=sp.x;jz=sp.z;wx=o.xo+sp.x;wz=o.s*o.zh+sp.z;}else{const zc=o.s*(V.wid/2-1.15+CR.out*ext);o.bm.position.z=zc;jz=o.s*(V.wid/2-0.1+CR.out*ext);wz=jz;}
   _v1.set(wx,0,wz);model.localToWorld(_v1);const gl=groundH(_v1.x,_v1.z)+mt-model.position.y-0.95;let bot=-0.45+(Math.min(-0.45,gl)+0.45)*CR.jack;if(oi===CR.sinkI)bot-=0.55*CR.sink;
-  o.jack.position.set(jx,bot/2,jz);o.jack.scale.set(1,Math.max(0.05,-bot),1);o.pad.position.set(jx,bot,jz);o.jack.visible=o.pad.visible=CR.out>0.05;});if(ud.afterPose)ud.afterPose();}
+  o.jack.position.set(jx,bot/2,jz);o.jack.scale.set(1,Math.max(0.05,-bot),1);o.pad.position.set(jx,bot,jz);o.jack.visible=o.pad.visible=CR.out>0.05||!!o.star;});if(ud.afterPose)ud.afterPose();}
  craneObj.rope.visible=craneObj.hook.visible=CR.state==='ready'||(CR.state==='stowing'&&CR.balOn&&CR.balDir===0)||!!CR.tip;
  {const hs=(LR.ctl&&LR.root?LR.root:model).userData.hookStow;if(hs)hs.visible=!craneObj.hook.visible;}
  if(!craneObj.hook.visible){CR.util=0;CR.defl=0;craneObj.slings.visible=false;return;}
@@ -3714,7 +3733,7 @@ CRS.ltm1750={L0:16.4,Lt:35.6,secX:35.6/6,ext:3.4,model:'LTM 1750-9.1',outW:'12,0
 for(const k in LCRK)LTMO[k]=Object.assign(LTMO[k]||{},LCR.ltmoCompat(LCRK[k])); // slewX / outX of the new models (helper obstacle boxes)
 let K17FIXED=false;
 // mounting points of the parts on the 1750 model (vehicle coordinates, slew 0): the 4 beams on the carrier flanks, base plate, powerpack, slabs on the powerpack
-function k17FixSteps(){if(K17FIXED)return;K17FIXED=true;try{const g=new THREE.Group();LCR.buildCrane('ltm1750',g);const P=g.userData.parts;if(!P)return;const S=p=>{const s=LCR.slotOf(g,p);return {u:+s.u.toFixed(2),v:+s.v.toFixed(2),top:+s.top.toFixed(2)};};
+function k17FixSteps(){if(K17FIXED)return;K17FIXED=true;try{const g=new THREE.Group();LCR.buildCrane('ltm1750',g);const P=g.userData.parts;if(!P)return;const S=p=>{const s=LCR.slotOf(g,p);return {u:+s.u.toFixed(2),v:+s.v.toFixed(2),top:+s.top.toFixed(2),ya:+s.yaw.toFixed(4)};};
   for(const st of K17STEP){if(st.t==='bf'||st.t==='br')Object.assign(st,S(P.outriggers[st.k]));else if(st.t==='pl')Object.assign(st,S(P.plate));else if(st.t==='pp')Object.assign(st,S(P.powerpack));else if(st.t==='cw')Object.assign(st,S(P.ballast[st.k]));}}catch(e){console.warn('k17FixSteps',e);}}
 CRS.apu_ltm=Object.assign({},CRS.ltm,{model:'Apunosturi LTM 1060-3.1'});CRS.apu_ltm1095=Object.assign({},CRS.ltm1095,{model:'Apunosturi LTM 1095-5.1'});CRS.apu_ltm1160=Object.assign({},CRS.ltm1160,{model:'Apunosturi LTM 1160-5.1'});
 const K17={box:[0,0,0,0],pl:0,pp:0,cw:0,hook:0,ready:false};
@@ -3728,12 +3747,12 @@ function k17Apply(){if(vk!=='ltm1750'||!model||!model.userData.k17)return;const 
  CRS.ltm1750.cwT=k17CwT()+' t (max 204 t)';}
 // part weights (t) = Liebherr LTM 1750-9.1 brochure p.10 (transport plan) / p.8: front outrigger beams 4,9 t, rear 4,6 t, base plate (Aufnahmeplatte) 11 t,
 // powerpack (counterweight frame + winches 2/3 + engine) 23,6 t, ballast slabs 10 t, hook block 269 t: 5,35 t
-const K17P={bf:{n:'Etutukijalkapalkki',mass:4.9,h:0.86,hx:2.4,hz:0.45},br:{n:'Takatukijalkapalkki',mass:4.6,h:0.86,hx:2.4,hz:0.45},pl:{n:'Vastapainon pohjalaatta',mass:11,h:0.35,hx:1.5,hz:1.5},
+const K17P={bf:{n:'Etutukijalkapalkki',mass:4.9,h:1.4,hx:2.5,hz:0.6},br:{n:'Takatukijalkapalkki',mass:4.6,h:1.4,hx:2.5,hz:0.6},pl:{n:'Vastapainon pohjalaatta',mass:11,h:0.35,hx:1.5,hz:1.5},
  pp:{n:'Powerpack',mass:23.6,h:3.1,hx:1.5,hz:1.45},hook:{n:'Koukkupylpyrä 269 t',mass:5.35,h:2.2,hx:0.6,hz:0.45},cw:{n:'Vastapainolevy',mass:10,h:0.52,hx:0.75,hz:0.71}};
 const K17NS=8; // ballast slabs
 const K17STEP=[];
 {const bn=['etummainen tukijalkapalkki (vasen)','etummainen tukijalkapalkki (oikea)','takimmainen tukijalkapalkki (vasen)','takimmainen tukijalkapalkki (oikea)'],bs=['palkki etu V','palkki etu O','palkki taka V','palkki taka O'];
- for(let i=0;i<4;i++)K17STEP.push({t:i<2?'bf':'br',k:i,n:bn[i],sh:bs[i],u:0,v:0,top:0.5});
+ for(let i=0;i<4;i++)K17STEP.push({t:i<2?'bf':'br',k:i,n:bn[i],sh:bs[i],u:0,v:0,top:0.43,ya:[-Math.PI/4,Math.PI/4,-3*Math.PI/4,3*Math.PI/4][i]});   // ya = asennuskulma: palkki kylkeen n. 45 astetta ulospain (tahtituenta)
  K17STEP.push({t:'pl',n:'vastapainon pohjalaatta (11 t)',sh:'pohjalaatta',u:-9.4,v:0,top:2.3},{t:'pp',n:'powerpack (vastapainorunko vinsseineen, 23,6 t)',sh:'powerpack',u:-9.4,v:0,top:2.65},{t:'hook',n:'koukkupylpyrä 269 t',sh:'koukku',u:13.5,v:0,top:0});
  for(let i=1;i<=K17NS;i++)K17STEP.push({t:'cw',k:i,n:'vastapainolevy '+i+'/'+K17NS+' (10 t)',sh:'levy '+i,u:-9.4,v:0,top:2.9});}
 // trucks: in assembly order, one at a time (bed positions lx)
@@ -3796,8 +3815,8 @@ function setupK1750(){if(vk!=='ltm1750')return false;k17FixSteps();const sites=k
  {const p=W(0,0);R.stand={x:p.x,z:p.z};R.standMk=placeMk(rectMarker(21,4.2,'LTM 1750 – pystytyspaikka',{posts:false,ly:5}),p.x,p.z,yaw);}
  R.helper=jobAdd(k17BuildHelper(R));R.lrObs=k17HelperObs(R);
  // supports on the 1750: deck, powerpack seat, counterweight tray (top follows the stack)
- const sp=(u,v,hx,hz,top)=>{const p=W(u,v);return addSup({kind:'k17',x:p.x,z:p.z,yaw,hx,hz,top},null);};
- R.supB=K17STEP.filter(s=>s.t==='bf'||s.t==='br').map(s=>sp(s.u,s.v,2.2,0.42,s.top)); // hinge brackets on the carrier flanks (beam rests there)
+ const sp=(u,v,hx,hz,top,ya)=>{const p=W(u,v);return addSup({kind:'k17',x:p.x,z:p.z,yaw:yaw+(ya||0),hx,hz,top},null);};
+ R.supB=K17STEP.filter(s=>s.t==='bf'||s.t==='br').map(s=>sp(s.u,s.v,2.3,0.5,s.top,s.ya)); // hinge brackets on the carrier flanks (beam rests there)
  {const pl=K17STEP.find(s=>s.t==='pl'),c1=K17STEP.find(s=>s.t==='cw'&&s.k===1),c2=K17STEP.find(s=>s.t==='cw'&&s.k===2);
   R.supMid=sp(pl.u,pl.v,1.45,1.45,pl.top); // base plate seat, later the plate top = powerpack seat
   R.supCW=[sp(c1.u,c1.v,0.74,0.7,pl.top),sp(c2.u,c2.v,0.74,0.7,pl.top)]; // slab columns on the powerpack frame floor (raised when the powerpack is on)
@@ -3817,7 +3836,7 @@ function setupK1750(){if(vk!=='ltm1750')return false;k17FixSteps();const sites=k
   R.F={x:p.x,z:p.z,yaw,top:0.6};R.F.mk=placeMk(rectMarker(10,5.6,main.n+' tähän',{posts:false,ly:7}),p.x,p.z,yaw,0.63);R.F.mk.visible=false;}
  k17CrewInit(R);
  JOB.keepOut=[Object.assign(W(0,0),{yaw,hx:12.5,hz:7}),Object.assign(W(2,-11),{yaw,hx:8,hz:4.5}),Object.assign(W(K17L.F.u,K17L.F.v),{yaw,hx:5.5,hz:3.6})];
- jobTail('k1750',{x:S.road.x,y:S.road.y,h:S.road.h},S.zone+(S.name?', '+S.name:''),'LTM 1750 kootaan työmaalla: apunosturi odottaa. Nosta 1750:n neljä tukijalkapalkkia kylkiin, pohjalaatta, powerpack, koukkupylpyrä ja vastapainolevyt (pinotaan powerpackiin) rekoista paikalleen. Sitten raskas nosto 1750:llä: '+main.n+' ('+main.mass+' t), '+main.sub+'.');
+ jobTail('k1750',{x:S.road.x,y:S.road.y,h:S.road.h},S.zone+(S.name?', '+S.name:''),'LTM 1750 kootaan työmaalla: apunosturi odottaa. Nosta 1750:n neljä tukijalkapalkkia kylkiin (käännettynä n. 45° ulospäin, K/L), pohjalaatta, powerpack, koukkupylpyrä ja vastapainolevyt (pinotaan powerpackiin) rekoista paikalleen. Sitten raskas nosto 1750:llä: '+main.n+' ('+main.mass+' t), '+main.sub+'.');
  return true;}
 JOBSETUP.k1750=setupK1750;TASK.k1750={asm:'',bolt:'',main:'',leave:''};
 // arrival: the 1750 rolls onto its marked stand, the player moves to the assist crane's cab
@@ -3839,9 +3858,9 @@ function k17Flush(tk){rkFlush(tk);}
 // ---------- steps / slots ----------
 function k17Cur(R){return R.steps.find(s=>!s.done)||null;}
 function k17Ndone(R){return R.steps.filter(s=>s.done).length;}
-function k17SlotW(R,s){const p=rkW(R,s.u,s.v);return {x:p.x,z:p.z,yaw:R.yaw,top:s.top,s};}
+function k17SlotW(R,s){const p=rkW(R,s.u,s.v);return {x:p.x,z:p.z,yaw:R.yaw+(s.ya||0),top:s.top,s};}
 function k17Mk(R){const c=k17Cur(R);if(!R.mk)return;if(!c||JOB.phase!=='asm'){R.mk.visible=false;return;}const w=k17SlotW(R,c);const P=K17P[c.t];
- R.mk.scale.set((P.hx*2+0.4)/2.0,1,(P.hz*2+0.4)/3.1);R.mk.position.set(w.x,w.top+0.03,w.z);R.mk.rotation.y=-R.yaw;R.mk.visible=true;}
+ R.mk.scale.set((P.hx*2+0.4)/2.0,1,(P.hz*2+0.4)/3.1);R.mk.position.set(w.x,w.top+0.03,w.z);R.mk.rotation.y=-w.yaw;R.mk.visible=true;}
 function k17SlotFor(l){const R=JOB.R;if(!R||l.fixed)return null;if(l===R.mainL)return JOB.phase==='main'?R.F:null;if(JOB.phase!=='asm')return null;const c=k17Cur(R);if(!c||c.load!==l)return null;return k17SlotW(R,c);}
 function k17CanHook(l){const R=JOB.R;if(!R)return true;const ph=JOB.phase;
  if(l===R.mainL){if(LR.ctl)return 'Apunosturilla nostetaan vain 1750:n osat – pääkuorma nostetaan LTM 1750:llä';if(ph!=='main')return 'Odota – kokoaminen on kesken';if(l.onBed&&l.tk.st!=='park')return 'Odota – erikoiskuljetus on vielä matkalla';return true;}
