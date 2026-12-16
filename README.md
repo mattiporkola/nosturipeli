@@ -33,22 +33,28 @@ CDN:stä, joten käynnistys vaatii nettiyhteyden. Toimii tietokoneella ja puheli
 ## LTM 1750-9.1 ja kokoaminen apunosturilla
 
 LTM 1750 (max 750 t, 52 m teleskooppipuomi, 9 akselia, vastapaino max 204 t) ajetaan työmaalle kuljetuskunnossa ilman
-tukijalkalaatikoita, powerpackia ja vastapainoja. **Jokainen 1750-keikka alkaa kokoamisella**:
+tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Jokainen 1750-keikka alkaa kokoamisella**:
 
-1. 1750 rullaa merkitylle pystytyspaikalle. Sen vieressä odottaa valmiiksi tuettu **apunosturi** (LTM 1060-3.1 tai
-   LTM 1095-5.1 ”Syömähammas”), ja pelaaja siirtyy apunosturin ohjaamoon.
+1. 1750 rullaa merkitylle pystytyspaikalle. Sen vieressä odottaa valmiiksi tuettu **apunosturi** (LTM 1095-5.1 ”Syömähammas”
+   tai LTM 1160-5.1 – ei koskaan LTM 1060), ja pelaaja siirtyy apunosturin ohjaamoon. Apunosturi seisoo valitulle nosturille sopivalla paikalla: powerpackin (23,6 t) nosto on noin 85-90 % kuormitus (1095: ~12,7 m säde, 1160: ~20,5 m).
 2. Rekat tuovat osat yksi kerrallaan asennusjärjestyksessä, ja ne nostetaan merkittyihin kohtiin:
-   etummainen ja takimmainen tukijalkalaatikko (9,5 t), powerpack (4,8 t), koukkupylpyrä 250 t (6,5 t, maahan 1750:n eteen
-   köysitystä varten), vastapainon pohjalaatta (10 t) ja viisi vastapainolevyä (10 t) – yhteensä 60 t vastapainoa.
+   Osapainot ovat Liebherrin LTM 1750-9.1 -esitteen (s. 10) mukaiset:
+   - neljä **tukijalkapalkkia** (Klappholme, tähtimäinen VarioBase-tuenta), kukin nostetaan erikseen alavaunun kylkeen:
+     etummaiset 2 × 4,9 t ja takimmaiset 2 × 4,6 t;
+   - vastapainon **pohjalaatta** (Aufnahmeplatte, 11 t) ylävaunun perään;
+   - **powerpack** (vastapainorunko vinsseineen ja moottoreineen, 23,6 t) pohjalaatalle – raskain nosto;
+   - **koukkupylpyrä** 269 t (5,35 t, maahan 1750:n eteen köysitystä varten);
+   - **vastapainolevyt** 8 × 10 t pinotaan powerpackin runkoon (kaksi pinoa).
 3. Jokaisen osan jälkeen kaksi asentajaa kävelee osalle ja tapittaa, kytkee tai lukitsee sen (H nopeuttaa). Väärää osaa ei voi
    nostaa – merkinantaja kertoo seuraavan vaiheen.
-4. Kun kaikki on paikallaan, apunosturi pakkaa ja ajaa pois, ja pelaaja on taas 1750:n ohjaamossa: T laskee tukijalat
+4. Kun kaikki on paikallaan, apunosturi pakkaa ja ajaa pois, ja pelaaja on taas 1750:n ohjaamossa: T laskee tukijalat: palkit kääntyvät
+   alavaunun kyljistä vinoon ulos tähdeksi (max 12 × 12 m) ja pystysylinterit painavat pyöreät tukilevyt maahan
    (vastapainot ovat jo ylävaunussa).
 5. Erikoiskuljetus tuo keikan pääkuorman (esim. Kilpilahdessa reaktori 95 t, lämmönvaihdin tai kolonnin alaosa;
    Raahessa 110 kV muuntaja, valssituoli tai kaasunpuhdistimen osa), joka nostetaan 1750:llä perustukselle.
 
 Pelin kuormitustaulukko 1750:lle: noin 215 t / 12 m täydellä vastapainolla, skaalattuna asennetun vastapainon mukaan
-(60 t → noin 130 t / 12 m). Taulukko on yksinkertaistettu pelimalli, ei valmistajan virallinen taulukko.
+(pohjalaatta + powerpack + levyt, yhteensä noin 115 t). Taulukko on yksinkertaistettu pelimalli, ei valmistajan virallinen taulukko.
 
 ## Muut keikat
 
