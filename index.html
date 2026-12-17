@@ -83,7 +83,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading">Ladataan karttaa…</div><div id="osmattr">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 06:17 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
+<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 09:22 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
 <p>Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas sekä Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, B ohita osa (LTM 1750 -kokoaminen: seuraava osa siirtyy itsestään paikalleen, pisteet pienenevät), N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera (ohjaamonäkymässä kamera seuraa koukkua; hiiren veto = katsele, V = keskitä koukkuun), M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> kokoamiskeikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1095 Syömähammas tai LTM 1160): ohjaat sitä ja nostat 1750:n neljä tukijalkapalkkia (2 × 4,9 t ja 2 × 4,6 t) kylkiin, pohjalaatan (11 t), powerpackin (23,6 t), vastapainolevyt (10 t, pinotaan powerpackiin) ja koukkupylpyrän (5,35 t) paikalleen rekoista. T kääntää tukijalkapalkit tähdeksi (12 × 12 m). Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %! Toinen 1750-keikka on <b>kolonnin tandemnosto</b>: 1750 on valmiiksi koottu (vastapaino 204 t), makaava 70–110 t kolonni nostetaan nostoakseleista (n. 60 %) ja automaattinen apunosturi (LTM 1160 tai Syömähammas) pitää alapäätä – kun nostat, kolonni kääntyy pystyyn. Apuköysi irrotetaan, kolonni viedään jalustalle ja asentajat kiristävät ankkuripultit. Kolmas 1750-keikka on <b>muuntajan vaihto</b>: 1750 on valmiiksi koottu, asentajat irrottavat vanhan voimamuuntajan, nostat sen (60–90 t, neljä köyttä nostokorvakkeista) purkualustalle ja sitten uuden lavetilta perustukselle (toleranssi 0,3 m / 5°, lasku alle 0,3 m/s). Muuntajan vaihto on keikka myös muille nostureille: LTM 1060 ≈ 8–10 t, Syömähammas ≈ 14–18 t, LTM 1160 ≈ 25–35 t.</p>
@@ -113,7 +113,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue"};
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent='Ladataan karttaa: '+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 06:17')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 09:22')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -1550,6 +1550,7 @@ function rampAx(dt,inp){const a=CR.ax;for(const n of ['slew','luff','tele','hois
   const away=c===0||Math.sign(d)===Math.sign(c);let nv=c+Math.sign(d)*Math.min(Math.abs(d),(away?1.25:3.2)*dt);
   if(!away&&Math.sign(nv)!==Math.sign(c))nv=0;a[n]=Math.abs(nv)<1e-4?0:nv;}}
 const HOOKT=0.45,SLING=2.2,BLOCK=1.05;
+let JIBL=0;   // taittopuomin pituus (m) kun nosturissa on kiinteä jatko (kolonnikeikka, 69-kolonni.js); 0 = ei jatkoa
 const craneObj={};
 {const ropeG=new THREE.CylinderGeometry(0.035,0.035,1,6);ropeG.translate(0,-0.5,0);craneObj.rope=new THREE.Mesh(ropeG,new THREE.MeshStandardMaterial({color:0x222222,roughness:0.6,metalness:0.5}));
  const hk=new THREE.Group();const yb=stdM(0xf2c200);const bl=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.75,0.32),yb);bl.position.y=-0.38;hk.add(bl);
@@ -1569,7 +1570,7 @@ Object.assign(CRS.ltm,LCR.crsOf('ltm1060'));Object.assign(CRS.ltm1095,LCR.crsOf(
 function CS(){if(LR.ctl)return CRS[LR.crs||'lr1200'];return CRS[vk]||CRS.ltm;}
 // the crane being operated: the LTM itself, or the LR 1200 during the megakeikka (69-reaktori.js)
 function rigUd(){return LR.ctl&&LR.ud?LR.ud:model.userData;}
-function boomLen(){const c=CS();return c.L0+CR.tele*c.Lt;}
+function boomLen(){const c=CS();return c.L0+CR.tele*c.Lt+JIBL;}
 // load chart (t) by radius r and boom length L; without the counterweight (ballast) only a tiny fraction is allowed
 function capAt(r,L){return CS().cap(r,L)*(CR.balOn?1:0.05);}
 function craneActive(){return isCrane(vk)&&CR.state!=='drive';}
@@ -1643,7 +1644,7 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
   if(CR.sink>0)CR.sink=Math.max(0,Math.min(CR.sink-dt/1.2,CR.jack));
   if(CR.balDir===0&&(!CR.balOn||vk==='ltm1750')&&Math.abs(wrapA(CR.slew))<0.001&&Math.abs(CR.luff-0.02)<0.001&&CR.tele<0.001){CR.slew=0;if(CR.jack>0)CR.jack=Math.max(0,CR.jack-dt/1.5);else CR.out=Math.max(0,CR.out-dt/2.2);if(CR.out<=0){CR.state='drive';CR.sink=0;say('Valmis ajoon',1.2);if(JOB.active&&JOB.phase==='done'){endJob();JOB.nextT=setTimeout(newJob,800);say('Valmis ajoon – seuraava keikka tulossa (J = ⏭ suoraan keikalle)',2);}}}}
  else if(CR.state==='ready'){
-  rampAx(dt,inp);const a=CR.ax;
+  bmSave();rampAx(dt,inp);const a=CR.ax;
   // hoist limit switch (A2B): when the hook block reaches the upper limit, hoist-up, telescope-out and luff-down are locked
   const A2B=1.6,A2BWARN=2.6;
   if(CR.a2b){if(a.hoist>0)a.hoist=0;if(a.tele>0)a.tele=0;if(a.luff<0)a.luff=0;}
@@ -1672,7 +1673,7 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
  ud.tip.getWorldPosition(_v1);ud.slew.getWorldPosition(_v2);
  if(!CR.tip){CR.rnom=Math.hypot(_tn.x-_v2.x,_tn.z-_v2.z);CR.radius=Math.hypot(_v1.x-_v2.x,_v1.z-_v2.z);CR.droop=_tn.y-_v1.y;}
  // ---- rope pendulum ----
- CR.rope=Math.max(1.2,CR.rope);const ld=CR.load;const L=ld?CR.rope+BLOCK+SLING+ld.h/2:CR.rope+0.5,bot=ld?ld.h/2:0.5;
+ CR.rope=Math.max(1.2,CR.rope);const ld=CR.load;const L=ld?CR.rope+BLOCK+(ld.slg||SLING)+ld.h/2:CR.rope+0.5,bot=ld?ld.h/2:0.5;   // ld.slg: taakan oma nostoliinojen pituus (pitkä kolonni: liinat kolonnin yläpään yli)
  if(CR.P.distanceTo(_v1)>L+40){CR.P.set(_v1.x,_v1.y-L,_v1.z);CR.V.set(0,0,0);}
  // pivot loads (truck on its side, tree lying on the bed): tilt about the pivot edge while hooked (66-jobs2.js)
  if(ld&&CR.landed&&ld.piv&&!ld.up)pivotHold(ld,_v1,dt);
@@ -1696,6 +1697,7 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
    // contact/guide corrections are position fixes, not impulses: never let them inject a kick into the pendulum
    if(contact||guided){CR.V.y=Math.min(0,CR.V.y);const hv=Math.hypot(CR.V.x,CR.V.z),lim=contact?hv0*0.5:hv0+0.3;if(hv>lim&&hv>0){CR.V.x*=lim/hv;CR.V.z*=lim/hv;}}}}
  if(ld&&!(ld.piv&&!ld.up)){ld.mesh.position.copy(CR.P);ld.mesh.rotation.y=-ld.yaw;}
+ bmUpdate(dt,ud,ld);   // taakka ↔ puomi (62-boomcol.js)
  _v4.subVectors(CR.P,_v1);const pl=_v4.length()||1;CR.hook.copy(_v1).addScaledVector(_v4,Math.min(CR.rope,pl)/pl);
  craneObj.hook.position.copy(CR.hook);craneObj.hook.rotation.y=-(ld?ld.yaw:0);const rd=_v3.copy(CR.hook).sub(_v1);const rl=rd.length();craneObj.rope.position.copy(_v1);craneObj.rope.scale.set(1,Math.max(0.01,rl),1);if(rl>0.01)craneObj.rope.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),rd.normalize());
  const sg=craneObj.slings;sg.visible=!!ld;if(ld){const a=sg.geometry.attributes.position.array;const hx=CR.hook.x,hy=CR.hook.y-BLOCK,hz=CR.hook.z;const c=Math.cos(ld.yaw),s=Math.sin(ld.yaw),p=ld.mesh.position,ty=ldTop(ld);let k=0;
@@ -1756,10 +1758,10 @@ function drawLiccon(dt){const el=document.getElementById('liccon');const show=cr
  '<div class="r"><span>Säde nim.</span><span class="v">'+f1(CR.rnom)+' m</span></div>'+
  '<div class="r"><span>Säde tod.</span><span class="v">'+f1(CR.radius)+' m (+'+(CR.rnom>0.5?Math.max(0,(CR.radius/CR.rnom-1)*100).toFixed(1).replace('.',','):'0,0')+' %)</span></div>'+
  '<div class="r"><span>Taipuma</span><span class="v">'+Math.round(CR.droop*100)+' cm</span></div>'+
- '<div class="r"><span>Puomi</span><span class="v">'+f1(boomLen())+' m / '+(CR.luff*180/Math.PI).toFixed(0)+'°</span></div>'+
+ '<div class="r"><span>Puomi</span><span class="v">'+f1(boomLen()-JIBL)+(JIBL>0?' m + '+f1(JIBL)+' m taitto / ':' m / ')+(CR.luff*180/Math.PI).toFixed(0)+'°</span></div>'+
  '<div class="r"><span>Kuorma</span><span class="v">'+load.toFixed(2).replace('.',',')+' t</span></div>'+
  '<div class="r"><span>Sallittu</span><span class="v">'+f1(CR.cap)+' t</span></div>'+
- '<div class="r"><span>Tuuli</span><span class="v">'+f1(windMs())+' m/s</span></div>'+
+ '<div class="r"><span>Tuuli</span><span class="v">'+f1(windMs())+' m/s</span></div>'+(ld&&CR.free<30?'<div class="r"><span>Vapaa tila puomiin</span><span class="v" style="color:'+(CR.free<BM.hit?'#ff3b30':CR.free<BM.warn?'#ffcc00':'#38d36b')+'">'+f1(Math.max(0,CR.free))+' m'+(BM.stop?' – STOP':'')+'</span></div>':'')+
  '<div class="bar"><i style="width:'+Math.min(100,u).toFixed(0)+'%;background:'+col+'"></i><b style="position:absolute;left:90%;top:-2px;bottom:-2px;width:2px;background:#ffcc00"></b></div><div class="r"><span>Käyttöaste</span><span class="v" style="color:'+col+'">'+u.toFixed(0)+' %</span></div>'+
  '<div class="r"><span>'+(CS().lr?'Telat':'Tukijalat')+'</span><span class="v">'+(CS().lr?CS().outW.replace('telat ','')+(LR.drive?' · AJO':''):CR.jack>=1?CS().outW+(matsOk()?' +levyt':''):Math.round(CR.out*100)+' %')+'</span></div>'+
  '<div class="r"><span>Vastapaino</span><span class="v"'+(CR.balOn?'':' style="color:#ffcc00"')+'>'+(CR.balOn?CS().cwT:CR.balDir?'asennus…':'täkillä')+'</span></div>'+
@@ -1771,6 +1773,73 @@ function joyDiagram(title,keysTxt,lb,px,py){const dot='<i style="left:'+(50+px*3
   '<div class="jl">↑ '+lb.u+'<br>↓ '+lb.d+'<br>← '+lb.l+'<br>→ '+lb.r+'</div></div>';}
 function joyDiagrams(){const a=CR.ax;
  return '<div class="joyd">'+joyDiagram('VASEN','WASD',LR.ctl&&LR.drive?{u:'Telat eteen',d:'Telat taakse',l:'Telat vas.',r:'Telat oik.'}:CS().lr?{u:'– (ei tele)',d:'–',l:'Kääntö vas.',r:'Kääntö oik.'}:JLBL.L,-a.slew,a.tele)+joyDiagram('OIKEA','nuolet',JLBL.V,-a.luff,-a.hoist)+'</div>';}
+
+// ==== 62-boomcol.js ====
+// ---------- Taakka ↔ puomi -törmäystarkistus (kaikki nosturit / keikat, 17.12. bugi: kolonni osui puomiin) ----------
+// Puomi = kapeneva kapseli (nivel -> puomin pää [-> taittopuomin kärki]), taakka = suuntautunut laatikko (keskipiste = ld.mesh.position, hx, h/2, hz, yaw)
+// tai taakan oma muoto ld.bmShape() -> {a:{x,y,z}, b:{x,y,z}, r} (kapseli, esim. kolonni). Vapaa tila d = pienin etäisyys pintojen välillä.
+//  d < BM.warn (1 m)  -> LICCON-rivi keltaiseksi; d < BM.hit (0,3 m) -> "Taakka osuu puomiin – STOP": liike, joka pienentäisi väliä, perutaan
+//  (pyörintä / puomin nosto-lasku / teleskooppi / vinssi), pisteitä -25 kerran törmäystä kohti, LICCON punaisella.
+// Ei koske LR 1200 / LR 1800 -ristikkonostureita (oma puomimalli) eikä pivot-kuormia (kaatuva rekka / puu).
+const BM={hit:0.3,warn:1.0,pen:25,d:99,d0:99,dq:99,last:99,stop:false,n:0,pre:null,
+ R:{ltm:[0.6,0.38],ltm1095:[0.7,0.42],ltm1160:[0.75,0.45],ltm1750:[0.8,0.42]},RJ:0.36};
+const _bmA=new THREE.Vector3(),_bmH=new THREE.Vector3(),_bmT=new THREE.Vector3();
+function bmPtSeg(px,py,pz,a,b){const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,l2=dx*dx+dy*dy+dz*dz;let t=l2>1e-9?((px-a.x)*dx+(py-a.y)*dy+(pz-a.z)*dz)/l2:0;t=Math.max(0,Math.min(1,t));
+ return Math.hypot(px-a.x-t*dx,py-a.y-t*dy,pz-a.z-t*dz);}
+// pisteen etäisyys taakan pinnasta (>= 0 ulkopuolella)
+function bmPtLoad(px,py,pz,sh,bx){if(sh)return Math.max(0,bmPtSeg(px,py,pz,sh.a,sh.b)-sh.r);
+ const dx=px-bx.x,dz=pz-bx.z,lx=Math.abs(dx*bx.c+dz*bx.s)-bx.hx,ly=Math.abs(py-bx.y)-bx.hy,lz=Math.abs(-dx*bx.s+dz*bx.c)-bx.hz;
+ return Math.hypot(Math.max(lx,0),Math.max(ly,0),Math.max(lz,0));}
+// pienin väli (puomin pinta - taakan pinta) yhdelle puomin osalle a->b, säde r0->r1 (kolmijakohaku: etäisyys on konveksi, miinus lineaarinen säde)
+function bmPiece(a,b,r0,r1,sh,bx){let lo=0,hi=1;const f=t=>bmPtLoad(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,a.z+(b.z-a.z)*t,sh,bx)-(r0+(r1-r0)*t);
+ for(let i=0;i<26;i++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;if(f(m1)<f(m2))hi=m2;else lo=m1;}return f((lo+hi)/2);}
+function bmBoxOf(ld){const p=ld.mesh.position;return {x:p.x,y:p.y,z:p.z,hx:ld.hx,hy:ld.h/2,hz:ld.hz,c:Math.cos(ld.yaw),s:Math.sin(ld.yaw)};}
+function bmKey(){return LR.ctl&&LR.key?LR.key:vk;}
+// vapaa tila nosturin puomin ja taakan välillä (m); 99 = ei tarkistettavaa. Palauttaa pienemmän kahdesta: taakan nykyinen paikka JA paikka, johon taakka heilahtaa roikkumaan
+// suoraan puomin kärjen alle (köyden pituudella) (muuten väli näyttäisi isolta taakan jäädessä jälkeen puomin liikkeestä, ja taakka heilahtaisi sen jälkeen puomiin). noPred = vain nykyinen paikka.
+const _bmS={a:{x:0,y:0,z:0},b:{x:0,y:0,z:0},r:1},_bmB={x:0,y:0,z:0,hx:0,hy:0,hz:0,c:1,s:0};
+function bmPieces(sh,bx,rr,jib){if(jib)return Math.min(bmPiece(_bmA,_bmH,rr[0],rr[1],sh,bx),bmPiece(_bmH,_bmT,BM.RJ,BM.RJ,sh,bx));return bmPiece(_bmA,_bmT,rr[0],rr[1],sh,bx);}
+function bmClear(ud,ld,noPred){if(!ud||!ud.luff||!ud.tip||ud.lr||!ld||!ld.mesh||ld.fall||(ld.piv&&!ld.up))return 99;
+ const sh=ld.bmShape?ld.bmShape():null;if(!sh&&!(ld.hx>0&&ld.hz>0&&ld.h>0))return 99;const bx=sh?null:bmBoxOf(ld);
+ ud.luff.getWorldPosition(_bmA);ud.tip.getWorldPosition(_bmT);const rr=BM.R[bmKey()]||[0.7,0.42],jib=JIBL>0&&ud.kjib&&ud.kjib.visible;if(jib)ud.kjib.getWorldPosition(_bmH);
+ const d0=bmPieces(sh,bx,rr,jib);if(noPred)return d0;BM.d0=d0;BM.dq=d0;
+ const p=ld.mesh.position,ox=_bmT.x-p.x,oz=_bmT.z-p.z,oy=(_bmT.y-CR.rope-BLOCK-(ld.slg||SLING))-(p.y+ld.h/2);   // taakka roikkuu suoraan kärjen alla, köyden pituudella (ei heilunnan / pendelin dynamiikkaa)
+ if(CR.landed||(Math.hypot(ox,oz)<0.05&&Math.abs(oy)<0.05))return d0;
+ let s2=null,b2=null;if(sh){_bmS.a.x=sh.a.x+ox;_bmS.a.y=sh.a.y+oy;_bmS.a.z=sh.a.z+oz;_bmS.b.x=sh.b.x+ox;_bmS.b.y=sh.b.y+oy;_bmS.b.z=sh.b.z+oz;_bmS.r=sh.r;s2=_bmS;}
+ else{Object.assign(_bmB,bx);_bmB.x+=ox;_bmB.y+=oy;_bmB.z+=oz;b2=_bmB;}
+ BM.dq=bmPieces(s2,b2,rr,jib);return Math.min(d0,BM.dq);}
+// liikkeen tallennus ennen ohjausta (craneUpdate, 'ready'-tila)
+function bmSave(){BM.pre={slew:CR.slew,luff:CR.luff,tele:CR.tele,rope:CR.rope};}
+function bmWarn(d){BM.stop=true;BM.n++;score=Math.max(0,score-BM.pen);sfxTone(180,120,0.5,0.08,'sawtooth');
+ say('⚠ Taakka osuu puomiin – STOP! −'+BM.pen+' p\nVapaa tila '+Math.max(0,d).toFixed(1).replace('.',',')+' m · nosta puomia / pidennä teleskooppia tai vie taakka kauemmas puomista',3.4);}
+// tarkistus kun asento + taakka on päivitetty: pysäytä liike, joka pienentää väliä alle BM.hit. Pysäytyksen peruste on KVASISTAATTINEN väli BM.dq (taakka roikkuu suoraan kärjen alla köyden pituudella):
+// verrataan väliä ennen ja jälkeen tämän ruudun ohjauksen (puomin taipuman asettuminen / heilunta ei laske tulosta), liike perutaan vain jos juuri se pienentää väliä.
+// Heilahdus puomiin hoidetaan kontaktina (bmPush).
+function bmUpdate(dt,ud,ld){let d=99;if(CR.state==='ready'&&!CR.tip&&ld&&CR.load===ld&&!(ld.piv&&!ld.up)&&!ud.lr)d=bmClear(ud,ld);
+ BM.d=d;CR.free=d;
+ if(d>=98){BM.last=99;BM.stop=false;return;}
+ if(BM.last>=98){BM.last=BM.dq;if((BM.dq<BM.hit||BM.d0<0.05)&&!BM.stop)bmWarn(Math.min(BM.dq,BM.d0));return;}   // ensimmäinen näyte (koukku juuri kiinni): vain varoitus
+ const pre=BM.pre,a=CR.ax;
+ if(d<BM.hit+0.5)CR.V.multiplyScalar(0.8);   // heilunta hiljenee puomin lähellä (ei työnnä taakkaa puomin läpi)
+ bmPush(ud,ld);
+ if(BM.d0<0.05&&!BM.stop)bmWarn(BM.d0);   // heilahti puomiin
+ let q=BM.dq;
+ const moved=pre&&(CR.slew!==pre.slew||CR.luff!==pre.luff||CR.tele!==pre.tele||CR.rope!==pre.rope);
+ if(q<BM.hit&&moved){
+  const nw={slew:CR.slew,luff:CR.luff,tele:CR.tele,rope:CR.rope};
+  CR.slew=pre.slew;CR.luff=pre.luff;CR.tele=pre.tele;CR.rope=pre.rope;crPose(ud);bmClear(ud,ld);const qp=BM.dq;   // väli ilman tämän ruudun ohjausta
+  if(q<qp-1e-5){   // ohjaus pienentää väliä -> pysyy peruttuna
+   if(!BM.stop)bmWarn(q);a.slew=a.luff=a.tele=a.hoist=0;BM.d=CR.free=Math.min(BM.d0,BM.dq);BM.last=qp;return;}
+  CR.slew=nw.slew;CR.luff=nw.luff;CR.tele=nw.tele;CR.rope=nw.rope;crPose(ud);bmClear(ud,ld);q=BM.dq;BM.d=CR.free=Math.min(BM.d0,BM.dq);}   // väliä kasvattava tai neutraali liike sallitaan
+ if(BM.stop&&q>BM.hit+0.25&&BM.d0>BM.hit)BM.stop=false;
+ BM.last=q;}
+// kontakti: jos taakka on heilahtanut puomiin (väli < 0,05 m), työnnä se säteen suunnassa ulos puomista ja poista sisäänpäin menevä nopeus (taakka ei mene puomin läpi)
+const _bmP=new THREE.Vector3();
+function bmPush(ud,ld){if(BM.d0>=0.05||CR.landed)return;ud.slew.getWorldPosition(_bmP);let nx=CR.P.x-_bmP.x,nz=CR.P.z-_bmP.z;const l=Math.hypot(nx,nz);if(l<0.5)return;nx/=l;nz/=l;const k=Math.min(0.3,0.05-BM.d0);
+ CR.P.x+=nx*k;CR.P.z+=nz*k;ld.mesh.position.x=CR.P.x;ld.mesh.position.z=CR.P.z;const vin=-(CR.V.x*nx+CR.V.z*nz);if(vin>0){CR.V.x+=nx*vin;CR.V.z+=nz*vin;}BM.d0+=k;}
+function bmReset(){BM.stop=false;BM.last=99;BM.d=99;BM.pre=null;CR.free=99;}   // ei kutsuta craneReset():stä (BM alustuu vasta tiedostossa 62) vaan keikan alussa / lopussa
+// debug (testit): TA.bmInfo()
+function bmInfo(){return {d:BM.d,stop:BM.stop,n:BM.n,jib:JIBL};}
 
 // ==== 65-jobs.js ====
 // ---------- Nosturikeikat: Kontti, Autokatos (Juhannussauna 12), Hakesiilo + Koulun laajennus (Tupoksen koulu) ----------
@@ -1806,7 +1875,7 @@ function supportAt(x,z,ex){let y=groundH(x,z);
  for(const s of SUPS)if(s.kind!=='water'&&inRect(s,x,z))y=Math.max(y,s.top);
  for(const l of LOADS){if(l===ex||l.att||l.fall||!l.mesh.visible)continue;const p=l.mesh.position;if(inRect({x:p.x,z:p.z,yaw:l.yaw,hx:l.hx,hz:l.hz},x,z))y=Math.max(y,ldTop(l));}return y;}
 function fallUpdate(dt){for(const l of LOADS){if(!l.fall)continue;l.vy-=9.81*dt;const p=l.mesh.position;p.y+=l.vy*dt;const s=supportAt(p.x,p.z,l);if(p.y-l.h/2<=s){p.y=s+l.h/2;l.fall=false;l.vy=0;dustBurst(p.x,s,p.z,6,1.5);}}}
-function endJob(){lrEnd();JOB.R=null;JOB.active=false;if(CR.load){CR.load.att=false;CR.load=null;}for(const o of JOB.objs)scene.remove(o);JOB.objs=[];JOB.labels=[];LOADS.length=0;SUPS.length=0;
+function endJob(){lrEnd();kolJibOff();bmReset();JOB.R=null;JOB.active=false;if(CR.load){CR.load.att=false;CR.load=null;}for(const o of JOB.objs)scene.remove(o);JOB.objs=[];JOB.labels=[];LOADS.length=0;SUPS.length=0;
  JOB.workers=null;JOB.frame=null;JOB.truck=null;JOB.slots=null;JOB.fast=false;JOB.sig=null;JOB.keepOut=null;JOB.tree=null;JOB.Dr=null;JOB.slabSup=null;JOB.drop=null;JOB.mkK=null;JOB.soft=null;JOB.mats=null;JOB.boat=null;restoreTrees();{const rd=document.getElementById('radio');if(rd)rd.style.display='none';}const b=document.getElementById('jbF');if(b)b.style.display='none';}
 // trees inside a job site are hidden while the job is active
 function clearTrees(x,z,r){if(!treeM.meshes)return;JOB.treeBak=JOB.treeBak||[];const m4=new THREE.Matrix4(),p=new THREE.Vector3(),zero=new THREE.Matrix4().makeScale(0,0,0);
@@ -2944,23 +3013,49 @@ function svHud(){if(!SV.active)return '';const N={stowreq:'nosta tukijalat ylös
 
 // ==== 69-kolonni.js ====
 // ---------- Nosturikeikka: Kolonnin tandemnosto (LTM 1750-9.1 + apunosturi, kind 'kolonni') ----------
-// A tall process column (36-46 m, 70-110 t) lies on two transport cradles ("kuljetustelineet") at an industrial / refinery site. The player operates the LTM 1750
+// A tall process column (36-46 m, mass sized from the load chart, ~35-70 t) lies on two transport cradles ("kuljetustelineet") at an industrial / refinery site. The player operates the LTM 1750
 // (pre-assembled, full 204 t counterweight): the lifting lugs (trunnions) at ~70 % of the length are lifted by the 1750 (main lift), the foot (tail lugs) is held by an
 // AUTOMATIC assist crane (LTM 1160 / 1095 "Syomahammas", chosen from the load chart) that follows the player's hoisting. Static share while tilting: main crane ~60 %, assist ~40 %
 // (lug lever / centre of gravity lever). When the lug is lifted by hl the column tilts by psi = asin(hl / (a-R)); the foot is carried by the assist along the ground / low in the air
 // and ends up straight below the lug. Over the last 15 degrees the assist lowers its hook and the 1750 takes 100 % of the load; the fitters then unshackle the assist rope
 // ("unhook"), the player carries the hanging column to the foundation ("carry"), lowers it onto the anchor bolts (position / yaw mod 30 deg / height) and the fitters tighten the nuts ("fix").
 // Only the LTM 1750 plays this job (see jobAllowed in 69-reaktori.js and newJob in 65-jobs.js). Mass is sized from the 1750 load chart (utilisation ~55-85 % at the working radius).
+// 17.12. FIX (bug: the column hung beside / through the boom): the lifting lugs (trunnions) are now near the HEAD (a = L - 3 m), the slings are long enough (ld.slg) so that the block hangs ABOVE the column head, and the whole lift is planned from the boom TIP:
+// klSolve() picks the boom length (and a fixed 'taittopuomi' fly jib, J = 0 / 8 / 12 m, mounted by kolJibSet) so that the free space between the boom (tapered capsule) and the hanging column is >= KOL.CLR (2.3 m planned, >= 1 m checked live) and the tip is high enough for
+// column + slings + block + 3.2 m of rope. The load mass follows from the chart at that configuration (utilisation ~74-88 %). Live check: 62-boomcol.js (load <-> boom, STOP at < 0.3 m, LICCON shows the free space).
 // Frame: R-frame of 69-zk1750.js (u = 1750 heading, v = side; the road is at v = -36), ground is flat (groundH = 0).
 JOBKINDS.push('kolonni');JOBN.kolonni='Kolonnin tandemnosto';JOBBASE.kolonni=600;JOBMUL.kolonni=3.2;JOBPH0.kolonni='lift';SUPKINDS.push('kcradle','kfound');
-TASK.kolonni={lift:'Tandemnosto: kiinnitä koukku (G) kolonnin nostoakseleihin ja nosta hitaasti – apunosturi pitää alapäätä ja kolonni kääntyy pystyyn',unhook:'Kolonni roikkuu pystyssä – asentajat irrottavat apunosturin köyden, pidä kuorma paikallaan',carry:'Vie pystyssä roikkuva kolonni jalustalle merkittyyn kohtaan, laske hitaasti ja kohdista ankkuripultit (K/L) · G irrottaa',fix:'Asentajat kiristävät ankkuripultit'};
-const KOL={Hc:0.9,UNH_T:7,FIX_T:14,PSI1:75*Math.PI/180,fail:{}};
+TASK.kolonni={lift:'Tandemnosto: kiinnitä koukku (G) kolonnin nostoakseleihin ja nosta hitaasti puomin kärjestä (kolonni ei saa osua puomiin, vapaa tila näkyy LICCONissa) – apunosturi pitää alapäätä ja kolonni kääntyy pystyyn',unhook:'Kolonni roikkuu pystyssä – asentajat irrottavat apunosturin köyden, pidä kuorma paikallaan',carry:'Vie pystyssä roikkuva kolonni jalustalle merkittyyn kohtaan, laske hitaasti ja kohdista ankkuripultit (K/L) · G irrottaa',fix:'Asentajat kiristävät ankkuripultit'};
+const KOL={Hc:0.9,UNH_T:7,FIX_T:14,PSI1:75*Math.PI/180,fail:{},TOP:3,SLG:4.5,CLR:2.3,force:null};   // TOP: lugs this far below the column head, SLG: sling length above the head, CLR: planned free space to the boom, force: {L,rM} for tests
 const klW=(K,u,v)=>{const c=Math.cos(K.yaw),s=Math.sin(K.yaw);return {x:K.C.x+u*c-v*s,z:K.C.z+u*s+v*c};};
-// column size from its mass: L 36-46 m, radius 1.35-1.8 m, lug distance from the foot a = 0.7 L
-function klDims(m){const f=Math.max(0,Math.min(1,(m-70)/40));const L=Math.round(36+10*f),R=Math.round((1.35+0.45*f)*20)/20,a=Math.round(L*0.7*2)/2;return {L,R,a};}
-// the mass comes from the 1750 load chart at the working radius rM (boom just long enough for the lug height with the column hanging vertically): ~60-78 % utilisation, 70-110 t
-function klPlan(rM){const c=CRS.ltm1750;const calc=m=>{const d=klDims(m),tn=KOL.Hc+d.a+SLING+BLOCK+3.2,Lb=Math.max(c.L0,Math.min(c.L0+c.Lt,Math.hypot(rM-1.2,tn-3.4)));return {d,tn,Lb,cap:c.cap(rM,Lb)};};
- const f=0.60+0.18*Math.random();let m=85,p=calc(m);for(let i=0;i<4;i++){p=calc(m);m=Math.max(70,Math.min(110,Math.round(p.cap*f)));}p=calc(m);return {m,d:p.d,tn:p.tn,Lb:p.Lb,cap:p.cap,util:Math.round((m+HOOKT+0.1)/p.cap*100)};}
+// column size from its length: L 36-46 m, radius 1.35-1.8 m; the lifting lugs are near the head, a = L - 3 m from the foot; the slings (ld.slg) reach KOL.SLG m above the head
+function klDims(L){const R=Math.round((1.35+0.45*Math.max(0,Math.min(1,(L-36)/10)))*20)/20,a=Math.round((L-KOL.TOP)*2)/2;return {L,R,a,slg:L-a+KOL.SLG};}
+// LTM 1750 boom geometry measured from the model (32-cranes.js): luff pivot 1.45 m behind the slew axis, 3.51 m above ground (outriggers down), head sheave 0.25 m beyond the boom length (+ fly jib J), 0.107 m above the boom axis
+const KB={PX:-1.45,PY:3.51,C1:0.25,C2:0.107,N:6};
+// boom polyline incl. the deflection of 60-crane.js (every telescope section group is turned by -defl/6 about its own origin, hinge i at i * tele * secX), + fly jib J straight on the last section; returns the hinge points (s = distance from the pivot) and the rope tip
+function klBoom(Lb,J,phi,defl){const c=CRS.ltm1750,n=KB.N,sx=(Lb-c.L0)/n,P=[{x:KB.PX,y:KB.PY,s:0}];let x=KB.PX,y=KB.PY,s=0;
+ for(let k=0;k<n;k++){const an=phi-k*defl/n;x+=sx*Math.cos(an);y+=sx*Math.sin(an);s+=sx;P.push({x,y,s});}
+ const an=phi-defl,l=c.L0+KB.C1+J;x+=l*Math.cos(an);y+=l*Math.sin(an);s+=l;const tip={x:x-KB.C2*Math.sin(an),y:y+KB.C2*Math.cos(an)};P.push({x:tip.x,y:tip.y,s});return {pts:P,tip};}
+const klDefl=(u,Lb)=>{const c=CRS.ltm1750,tele=(Lb-c.L0)/c.Lt;return Math.min(1.6,u)*(0.012+0.125*tele*tele);};   // same as craneUpdate (CS().dk = 1)
+// luff angle (undeflected) at which the LOADED tip is at the radius r (u = utilisation)
+function klPhi(Lb,J,r,u){const df=klDefl(u,Lb),f=p=>klBoom(Lb,J,p,df).tip.x;let lo=0.1,hi=1.45;if(f(lo)<r||f(hi)>r)return 0;for(let i=0;i<34;i++){const m=(lo+hi)/2;if(f(m)>r)lo=m;else hi=m;}return (lo+hi)/2;}
+// free space (m) between the boom (tapered capsule along the deflected polyline) and the vertical column (axis under the tip, foot 0.2 m above the foundation)
+function klClear(Lb,J,phi,u,d){const df=klDefl(u,Lb),B=klBoom(Lb,J,phi,df),T=B.tip,y0=KOL.Hc+0.2,y1=y0+d.L;let best=1e9;
+ for(let i=0;i<B.pts.length-1;i++){const A=B.pts[i],C=B.pts[i+1],m=Math.max(2,Math.ceil((C.s-A.s)/1.0));
+  for(let k=0;k<=m;k++){const t=k/m,bx=A.x+(C.x-A.x)*t,by=A.y+(C.y-A.y)*t,s=A.s+(C.s-A.s)*t,rb=s<Lb?0.8+(0.42-0.8)*s/Lb:0.36;best=Math.min(best,Math.hypot(bx-T.x,by-Math.max(y0,Math.min(y1,by)))-d.R-rb);}}
+ return {c:best,tipY:T.y,rNom:klBoom(Lb,J,phi,0).tip.x};}
+// the shortest configuration (no jib first, then 8 m, 12 m) whose loaded tip is high enough (column lug + slings + block + 3.2 m rope) and keeps KOL.CLR free space to the column
+function klSolve(d,rM,u){const c=CRS.ltm1750,Lmax=c.L0+c.Lt,tipMin=KOL.Hc+d.a+d.slg+BLOCK+3.2;
+ for(const J of [0,8,12])for(let Lb=c.L0;Lb<=Lmax+1e-6;Lb+=0.25){const phi=klPhi(Lb,J,rM,u);if(!phi)continue;const q=klClear(Lb,J,phi,u,d);if(q.c>=KOL.CLR&&q.tipY>=tipMin)return {J,Lb,phi,tipY:q.tipY,clr:q.c,rNom:q.rNom,tipMin};}
+ return null;}
+const klCap=(r,Lb,J)=>CRS.ltm1750.cap(r,Lb)*(1-0.022*J);   // fly jib: -2.2 % per metre (JIBL must be 0 here)
+// the mass comes from the chart at the planned configuration and the LOADED radius rM: 74-88 % utilisation (the boom is the shortest one that clears the column)
+function klPlan(L,rM){const d=klDims(L),f=0.74+0.14*Math.random(),s=klSolve(d,rM,f+0.02);if(!s)return null;const cap=klCap(rM,s.Lb,s.J),capU=klCap(rM+Math.max(0,rM-s.rNom),s.Lb,s.J),   // capU: the tip drifts out by the deflection (rM - rNom) while the column is lifted
+  m=Math.max(20,Math.round(Math.min(cap*f,capU*0.92)));   // <= 92 % even if the operator does not luff up to compensate
+ return {m,d,tn:s.tipY-0.5,Lb:s.Lb,J:s.J,phi:s.phi,clr:s.clr,rNom:s.rNom,cap,capU,util:Math.round((m+HOOKT+0.5)/cap*100),utilU:Math.round((m+HOOKT+0.5)/capU*100)};}
+function klChoose(){const F=KOL.force||{};let L=F.L||36+Math.floor(Math.random()*11);
+ for(let it=0;it<8;it++){const r0=F.rM||15.4+Math.random()*2.0;for(let dr=0;dr<=3.5;dr+=0.5){const rM=r0+dr,pl=klPlan(L,rM);if(pl)return {pl,rM};if(F.rM)break;}L=Math.max(36,L-2);}
+ return {pl:klPlan(36,16),rM:16};}
 // the assist crane: the one of 1095 / 1160 whose chart carries the tail load (~40 %) at the design radius (<= 88 %)
 function klPickHelper(tail,rH,hTip){const out=[];for(const key of ['ltm1095','ltm1160']){const cs=CRS['apu_'+key],D=Math.hypot(rH-1.0,hTip-3.0),Lb=Math.max(cs.L0,Math.min(cs.L0+cs.Lt,D)),cap=cs.cap(rH,Lb);out.push({key,cap,Lb,u:(tail+HOOKT+0.5)/cap});}
  const ok=out.filter(o=>o.u<=0.88);return ok.length?ok[Math.floor(Math.random()*ok.length)]:out[1];}
@@ -2996,7 +3091,7 @@ function klSign(g,txt,bg,fg,x,z,w){const steel=stdM(0x56626d,{roughness:0.7,meta
  const bd=new THREE.Mesh(new THREE.PlaneGeometry(w,w/bt.aspect),new THREE.MeshBasicMaterial({map:bt.t,side:THREE.DoubleSide}));bd.position.set(0,2.5,0);bd.userData.noCollide=true;sg.add(bd);sg.position.set(x,0,z);g.add(sg);return sg;}
 // static site parts: cradles under the lying column (group at the foot, local x = foot->head), foundation pedestal with anchor bolts (nuts appear in the fix phase)
 function klMakeCradles(L,R,a){const g=new THREE.Group(),conc=stdM(0xa9a59c,{roughness:0.95}),tim=stdM(0x6a5238,{roughness:0.9}),steel=stdM(0x56626d,{roughness:0.7,metalness:0.3});
- for(const x of [2.6,a-3.2]){mkBox(g,1.7,0.45,2*R+1.6,x,0.225,0,conc);for(const s of [-1,1])mkBox(g,1.5,KOL.Hc-0.45,0.5,x,0.45+(KOL.Hc-0.45)/2,s*R*0.3,tim);mkBox(g,1.6,0.06,2*R+1.6,x,0.03,0,steel);}
+ for(const x of [2.6,Math.min(a-3.2,L*0.72)]){mkBox(g,1.7,0.45,2*R+1.6,x,0.225,0,conc);for(const s of [-1,1])mkBox(g,1.5,KOL.Hc-0.45,0.5,x,0.45+(KOL.Hc-0.45)/2,s*R*0.3,tim);mkBox(g,1.6,0.06,2*R+1.6,x,0.03,0,steel);}
  return g;}
 function klMakeFound(R,tag){const g=new THREE.Group(),conc=stdM(0xa9a59c,{roughness:0.95}),org=stdM(0xe65100,{roughness:0.6,metalness:0.4}),yel=stdM(0xf2c200,{roughness:0.55}),grout=stdM(0x8d8a82,{roughness:0.95}),nuts=[];const rF=R+1.1;
  const ped=new THREE.Mesh(new THREE.CylinderGeometry(rF,rF+0.15,KOL.Hc,36),conc);ped.position.y=KOL.Hc/2;ped.castShadow=ped.receiveShadow=true;g.add(ped);
@@ -3029,11 +3124,11 @@ function klHelperAim(H,tx,tz,ht){const ud=H.ud,dx=tx-H.ws.x,dz=tz-H.ws.z,r=Math.
  ud.slew.rotation.y=s;ud.luff.rotation.z=lf;ud.secs.forEach(q=>{q.position.x=tele*H.secX;q.rotation.z=0;});if(ud.afterPose)ud.afterPose();ud.slew.updateMatrixWorld(true);ud.tip.getWorldPosition(_klv);
  H.tip={x:_klv.x,y:_klv.y,z:_klv.z};H.r=r;H.Lb=Math.hypot(bx2,H.ty0);H.tele=tele;H.lf=lf;return H;}
 // ---------- job setup ----------
-function setupKolonni(){if(vk!=='ltm1750')return false;const sites=k17Sites();if(!sites.length)return false;const S=sites[Math.floor(Math.random()*sites.length)];
+function setupKolonni(){if(vk!=='ltm1750')return false;kolJibOff();bmReset();const sites=k17Sites();if(!sites.length)return false;const S=sites[Math.floor(Math.random()*sites.length)];
  // the 1750 comes pre-assembled with the full 204 t counterweight on the turntable (this job has no assembly part)
  K17.full=true;K17.box=[1,1,1,1];K17.pl=1;K17.pp=1;K17.cw=K17NS;K17.hook=1;K17.ready=true;CR.cwAtt=true;CR.cwY=CWA;CR.rodBot=CWA+CWH/2;CR.balOn=false;
  const yaw=S.yaw,C={x:S.C.x,z:S.C.z},K={C,yaw},W=(u,v)=>klW(K,u,v),sx=(LTMO.ltm1750&&LTMO.ltm1750.slewX)||0;
- const rM=15.4+Math.random()*0.8,pl=klPlan(rM),m=pl.m,{L,R,a}=pl.d,SH=Math.round((0.58+0.05*Math.random())*100)/100;
+ const {pl,rM}=klChoose(),m=pl.m,{L,R,a,slg}=pl.d,SH=Math.round((0.58+0.05*Math.random())*100)/100;
  const g0=groundH(C.x,C.z),Hc=KOL.Hc,A0y=g0+Hc+R,uA=sx+3,vc=-Math.sqrt(Math.max(1,rM*rM-9)),yawC=wrapA(yaw+Math.PI);
  // foundation: on the working circle of the 1750 (same radius as the lug), ~40 degrees from the lying lug, clear of the outrigger pads and the lying column
  const rF=R+1.1,thA=Math.atan2(vc,3);let F=null;
@@ -3042,12 +3137,12 @@ function setupKolonni(){if(vk!=='ltm1750')return false;const sites=k17Sites();if
  K.uH=uA+a/2;K.vH=vc-R-4.9;
  // assist crane choice from the chart (tail load ~40 %, design radius = half the foot travel + lateral offset)
  const rH=Math.hypot(a/2,K.vH-vc),hTip=12.5,pk=klPickHelper((1-SH)*m,rH,hTip);
- const kol={m,L,R,a,SH,rM,tn:pl.tn,Lb:pl.Lb,util:pl.util,cap:pl.cap,g0,A0y,Hc,C,yaw,yawC,F:Fw,key:pk.key,hutil:Math.round(pk.u*100),rH,hTip,psi:0,share:SH,free:false,rel:0,tag:'C-'+(20+Math.floor(Math.random()*60)),uA,vc,sx,hu:0,tail:0};
+ const kol={m,L,R,a,SH,rM,tn:pl.tn,Lb:pl.Lb,J:pl.J,slg,clr:pl.clr,rNom:pl.rNom,util:pl.util,cap:pl.cap,g0,A0y,Hc,C,yaw,yawC,F:Fw,key:pk.key,hutil:Math.round(pk.u*100),rH,hTip,psi:0,share:SH,free:false,rel:0,tag:'C-'+(20+Math.floor(Math.random()*60)),uA,vc,sx,hu:0,tail:0};
  const tag=kol.tag;
  // lying column: groups outer (mesh at the box centre) > colG (at the lug, tilted by psi) > column (foot at x = -a)
  const outer=new THREE.Group(),colG=new THREE.Group(),col=klMakeColumn(L,R,a,tag,m);col.position.x=-a;colG.add(col);colG.position.set(0,R/2,0);outer.add(colG);
  const l=addLoad({name:'Kolonni '+tag,mass:m*SH,mesh:outer,h:R,hx:R+0.3,hz:R+0.3,x:Aw.x,y:A0y-R/2,z:Aw.z,yaw:yawC,sym:Math.PI*2,damp:0.28,wind:0.015,grab:2.6,rig:0.5,sl:[[0,R+0.6,0],[0,-(R+0.6),0]]});
- Object.assign(kol,{load:l,colG,outer});
+ Object.assign(kol,{load:l,colG,outer});l.slg=slg;l.bmShape=()=>klShape(kol);kolJibSet(pl.J);   // slings reach above the column head; boom check uses the real (tilted) column capsule
  // cradles (group at the foot) + foundation + signs + markers
  const cg=klMakeCradles(L,R,a);cg.position.set(Bw.x,g0,Bw.z);cg.rotation.y=-yawC;jobAdd(cg);
  const fd=klMakeFound(R,tag);fd.g.position.set(Fw.x,g0,Fw.z);jobAdd(fd.g);kol.nuts=fd.nuts;kol.rF=fd.rF;
@@ -3068,15 +3163,16 @@ function setupKolonni(){if(vk!=='ltm1750')return false;const sites=k17Sites();if
  {const q=W(sx+9,-10);clearTrees(q.x,q.z,42);const q2=W(uA+a/2,vc-6);clearTrees(q2.x,q2.z,38);}
  JOB.kol=kol;kolonniUpdate(0,true);
  const place=S.zone+(S.name?', '+S.name:'');
- jobTail('kolonni',{x:S.road.x,y:S.road.y,h:S.road.h},place,'Tandemnosto: '+tag+'-kolonni ('+m+' t, '+L+' m) makaa kuljetustelineillä. LTM 1750 nostaa nostoakseleista (n. '+Math.round(SH*100)+' %) ja apunosturi ('+(pk.key==='ltm1160'?'LTM 1160':'Syömähammas')+') pitää alapäätä – kun nostat, kolonni kääntyy pystyyn. Sitten apuköysi irrotetaan, kolonni viedään jalustalle ja asentajat kiristävät pultit. Säde noin '+Math.round(rM)+' m, puomi vähintään '+Math.ceil(pl.Lb)+' m (kuormitus noin '+pl.util+' % kun kolonni roikkuu pystyssä).');
+ jobTail('kolonni',{x:S.road.x,y:S.road.y,h:S.road.h},place,'Tandemnosto: '+tag+'-kolonni ('+m+' t, '+L+' m) makaa kuljetustelineillä. LTM 1750 nostaa nostoakseleista (n. '+Math.round(SH*100)+' %) ja apunosturi ('+(pk.key==='ltm1160'?'LTM 1160':'Syömähammas')+') pitää alapäätä – kun nostat, kolonni kääntyy pystyyn. Sitten apuköysi irrotetaan, kolonni viedään jalustalle ja asentajat kiristävät pultit. Säde noin '+Math.round(rM)+' m, puomi vähintään '+Math.ceil(pl.Lb)+' m'+(pl.J?' + '+pl.J+' m taittopuomi (asennettu valmiiksi)':'')+', kärki yli '+Math.ceil(pl.tn)+' m. Nosto tehdään puomin kärjestä: kolonni ei saa osua puomiin (vapaa tila näkyy LICCONissa, alle 0,3 m = STOP ja pisteitä pois). Kuormitus noin '+pl.util+' % kun kolonni roikkuu pystyssä.');
  return true;}
 JOBSETUP.kolonni=setupKolonni;
 // arrival: the 1750 rolls onto its marked stand, fully assembled
 function kolArrive(tele){const K=JOB.kol;JOB.phase='lift';Object.assign(car,{x:K.stand.x,y:K.stand.z,h:K.yaw,th:K.yaw,v:0,steer:0,slip:0});camInit=false;trafficClearAt(K.stand.x,K.stand.z,40);K.standMk.visible=false;
  if(CR.state!=='drive')craneReset();CR.ax.slew=CR.ax.luff=CR.ax.tele=CR.ax.hoist=0;CR.cwAtt=true;CR.cwY=CWA;CR.rodBot=CWA+CWH/2;CR.balOn=false;
- say((tele?'⏭ Siirretty työmaalle – keikan aika alkaa nyt (tavoite '+JOB.T+' s).\n':'Työmaalla! ')+'LTM 1750 on pysäköity pystytyspaikalle, vastapaino 204 t paikallaan. Paina T (tukijalat).\nKolonni '+K.tag+' ('+K.m+' t, '+K.L+' m) makaa telineillä. Puomin kärki vähintään '+Math.ceil(K.tn)+' m korkealle, säde ~'+Math.round(K.rM)+' m.',tele?5.5:5);}
+ say((tele?'⏭ Siirretty työmaalle – keikan aika alkaa nyt (tavoite '+JOB.T+' s).\n':'Työmaalla! ')+'LTM 1750 on pysäköity pystytyspaikalle, vastapaino 204 t paikallaan. Paina T (tukijalat).\nKolonni '+K.tag+' ('+K.m+' t, '+K.L+' m) makaa telineillä. Puomi vähintään '+Math.ceil(K.Lb)+' m'+(K.J?' + '+K.J+' m taittopuomi (paikallaan)':'')+', kärki yli '+Math.ceil(K.tn)+' m, säde ~'+Math.round(K.rM)+' m (kuormitettuna). Kolonnin ja puomin väliin pitää jäädä vähintään 1 m.',tele?5.5:5);}
 // ---------- per frame (called from jobUpdate2 before the crane step) ----------
-function kolonniUpdate(dt,init){const K=JOB.kol;if(!K||!K.load)return;const l=K.load,p=l.mesh.position,att=!!l.att,ph=JOB.phase;
+function kolonniUpdate(dt,init){const K=JOB.kol;if(!K||!K.load)return;
+ {const ud=model&&model.userData;if(ud&&ud.tip&&vk==='ltm1750'){if(K.J>0){if(!ud.kjib||ud.tip.parent!==ud.kjib||JIBL!==K.J)kolJibSet(K.J);ud.kjib.visible=CR.state!=='drive';}else if(JIBL)kolJibOff();}} /* the jib follows the model (e.g. if the model is rebuilt) */const l=K.load,p=l.mesh.position,att=!!l.att,ph=JOB.phase;
  const Ay=p.y+l.h/2;K.A={x:p.x,y:Ay,z:p.z};
  const vert=K.free||K.vert,psi=vert?Math.PI/2:(att||init?klPsi(K,Ay):K.psi);   // K.vert: once the column hangs vertical it stays vertical (boom droop / sway must not tilt it back)
  const hl=Ay-K.A0y;K.cradle.top=(!vert&&hl<0.02)?K.g0+KOL.Hc:K.g0-1;
@@ -3125,12 +3221,13 @@ function kolonniRelease(l){const K=JOB.kol,sl=JOB.drop;if(!K||l!==K.load){say(l.
   say('Kolonni ankkuripulttien päällä (+120) – asentajat kiristävät mutterit…',3);}
  else say('Kolonni ei ole jalustalla ('+f1(d)+' m, '+deg+'° pulttikuvioon, korkeusero '+f1(dh)+' m) – nosta ja kohdista (K/L)',3);}
 function kolonniHud(ph,crane){const K=JOB.kol;if(!K)return ph;const l=K.load,hooked=CR.load===l,sh=Math.round(K.share*100);
- if(JOB.phase==='lift'){if(!hooked)return ph+'<br>Kolonni <b>'+K.tag+' '+K.m+' t</b> ('+K.L+' m) · 1750 kantaa ~'+Math.round(K.SH*100)+' % · apunosturi '+(K.key==='ltm1160'?'LTM 1160':'Syömähammas')+' ~'+(100-Math.round(K.SH*100))+' % · säde ~'+Math.round(K.rM)+' m · puomin kärki yli <b>'+Math.ceil(K.tn)+' m</b> (arvio '+K.util+' %)';
-  return ph+'<br>Kolonni kääntyy pystyyn <b>'+Math.round(K.psi*180/Math.PI)+'°</b> · 1750: <b>'+jt1(l.mass)+' t</b> ('+sh+' %) · apunosturi: <b>'+jt1(K.tail||0)+' t</b> ('+Math.round(K.hu||0)+' %)';}
+ if(JOB.phase==='lift'){if(!hooked)return ph+'<br>Kolonni <b>'+K.tag+' '+K.m+' t</b> ('+K.L+' m) · 1750 kantaa ~'+Math.round(K.SH*100)+' % · apunosturi '+(K.key==='ltm1160'?'LTM 1160':'Syömähammas')+' ~'+(100-Math.round(K.SH*100))+' % · säde ~'+Math.round(K.rM)+' m · puomi ≥ <b>'+Math.ceil(K.Lb)+' m'+(K.J?' + '+K.J+' m taitto':'')+'</b>, kärki yli <b>'+Math.ceil(K.tn)+' m</b> (arvio '+K.util+' %)';
+  return ph+'<br>Kolonni kääntyy pystyyn <b>'+Math.round(K.psi*180/Math.PI)+'°</b> · 1750: <b>'+jt1(l.mass)+' t</b> ('+sh+' %) · apunosturi: <b>'+jt1(K.tail||0)+' t</b> ('+Math.round(K.hu||0)+' %)'+(BM.d<30?' · väli puomiin <b>'+f1(Math.max(0,BM.d))+' m</b>':'');}
  if(JOB.phase==='unhook')return ph+'<br>Asentajat irrottavat apuköyden <b>'+Math.round(JOB.bp*100)+' %</b>'+(JOB.fast?' ⏩ ×6':' · H = nopeuta');
  if(JOB.phase==='carry'){const d=Math.hypot(l.mesh.position.x-JOB.drop.x,l.mesh.position.z-JOB.drop.z);return ph+'<br>Kolonni <b>'+jt1(K.m)+' t</b> koukussa · etäisyys jalustaan <b>'+f1(d)+' m</b> · säde ~'+Math.round(K.rM)+' m';}
  return ph;}
 function kolonniRadio(){const K=JOB.kol;if(!K)return null;const ld=CR.load,ph=JOB.phase;
+ if(ld===K.load&&BM.stop)return {t:'Kolonni osuu puomiin – laske vinssillä, nosta puomia ylemmäs tai pidennä teleskooppia (vapaa tila vähintään 1 m)',g:'down',lvl:1};
  if(ph==='unhook')return {t:'Odotetaan – asentajat irrottavat apunosturin köyden ('+Math.round(JOB.bp*100)+' %). Pidä kolonni paikallaan.',g:'wait'};
  if(ph==='lift'&&ld===K.load&&!CR.a2b){const busy=Math.abs(CR.ax.slew)>0.05||Math.abs(CR.ax.luff)>0.05||Math.abs(CR.ax.tele)>0.05;if(!busy&&!CR.landed&&radioSway()>0.12)return {t:'Kuorma heiluu – odota, anna rauhoittua…',g:'wait',lvl:1};
   if(CR.rope<2.6&&K.psi<Math.PI/2-0.05)return {t:'Puomia ylös / teleskooppia ulos – kärki on liian matalalla, kolonni ei käänny pystyyn',g:'up'};
@@ -3140,10 +3237,36 @@ function kolonniRadio(){const K=JOB.kol;if(!K)return null;const ld=CR.load,ph=JO
  return null;}
 // debug (tests): TA.kolonniInfo()
 function kolonniInfo(){const K=JOB.kol,ok=!!K&&JOB.kind==='kolonni';if(!ok)return {kind:JOB.kind,phase:JOB.phase};const l=K.load,H=K.H;
- return {kind:JOB.kind,phase:JOB.phase,place:JOB.place,tag:K.tag,m:K.m,L:K.L,R:K.R,a:K.a,SH:K.SH,rM:+K.rM.toFixed(1),tn:+K.tn.toFixed(1),Lb:+K.Lb.toFixed(1),util:K.util,cap:+K.cap.toFixed(1),helper:K.key,hutil:K.hutil,hu:+(K.hu||0).toFixed(1),rH:+K.rH.toFixed(1),
+ return {kind:JOB.kind,phase:JOB.phase,place:JOB.place,tag:K.tag,m:K.m,L:K.L,R:K.R,a:K.a,SH:K.SH,rM:+K.rM.toFixed(1),rNom:+K.rNom.toFixed(1),J:K.J,slg:K.slg,clr:+K.clr.toFixed(2),bmFree:+BM.d.toFixed(2),stop:BM.stop,tn:+K.tn.toFixed(1),Lb:+K.Lb.toFixed(1),util:K.util,cap:+K.cap.toFixed(1),helper:K.key,hutil:K.hutil,hu:+(K.hu||0).toFixed(1),rH:+K.rH.toFixed(1),
   psi:+(K.psi*180/Math.PI).toFixed(1),share:+K.share.toFixed(3),mass:+l.mass.toFixed(2),h:+l.h.toFixed(2),free:K.free,vert:!!K.vert,fixed:!!l.fixed,A:K.A&&[+K.A.x.toFixed(1),+K.A.y.toFixed(2),+K.A.z.toFixed(1)],A0y:+K.A0y.toFixed(2),F:[+K.F.x.toFixed(1),+K.F.z.toFixed(1)],
   tip:H.tip&&[+H.tip.x.toFixed(1),+H.tip.y.toFixed(1),+H.tip.z.toFixed(1)],block:[+H.hook.position.x.toFixed(1),+H.hook.position.y.toFixed(1),+H.hook.position.z.toFixed(1)],hLb:+(H.Lb||0).toFixed(1),hr:+(H.r||0).toFixed(1),released:H.released,bp:+(JOB.bp||0).toFixed(2),
   loads:LOADS.map(q=>q.name+'|'+q.mass.toFixed(1)+'|'+(q.fixed?1:0)),sups:SUPS.map(s=>s.kind+'@'+s.top.toFixed(2))};}
+
+// the tilted column as a capsule (axis foot -> head, radius R) for the boom check: lug axis A, column axis direction (cos yaw cos psi, sin psi, sin yaw cos psi)
+const _kls={a:{x:0,y:0,z:0},b:{x:0,y:0,z:0},r:1};
+function klShape(K){const l=K.load,A=K.A;if(!l||!A)return null;const psi=K.psi,ca=Math.cos(psi),sa=Math.sin(psi),dx=Math.cos(l.yaw),dz=Math.sin(l.yaw),s0=-K.a,s1=K.L-K.a;
+ _kls.a.x=A.x+dx*s0*ca;_kls.a.y=A.y+s0*sa;_kls.a.z=A.z+dz*s0*ca;_kls.b.x=A.x+dx*s1*ca;_kls.b.y=A.y+s1*sa;_kls.b.z=A.z+dz*s1*ca;_kls.r=K.R+0.05;return _kls;}
+// ---------- fixed fly jib ("taittopuomi", lattice, straight extension of the 1750 boom): kolJibSet(J) mounts it (the rope tip moves to the jib end, boomLen() / chart include it), kolJibOff() removes it ----------
+function kolJibBuild(ud,J){const tip=ud.tip,head=tip.parent,g=new THREE.Group();g.position.set(tip.position.x-0.3,tip.position.y,0);head.add(g);
+ const len=J+0.3,w0=0.9,h0=0.8,w1=0.55,h1=0.5,mat=stdM(0xe3e6e8,{roughness:0.55,metalness:0.35}),dk=stdM(0x2b2f33,{roughness:0.8}),yel=stdM(0xf2c200,{roughness:0.6}),geo=new THREE.CylinderGeometry(1,1,1,5),Y=new THREE.Vector3(0,1,0);
+ const bar=(a,b,r,m)=>{const d=new THREE.Vector3().subVectors(b,a),l=d.length(),me=new THREE.Mesh(geo,m);me.scale.set(r,l,r);me.position.copy(a).addScaledVector(d,0.5);me.quaternion.setFromUnitVectors(Y,d.normalize());g.add(me);return me;};
+ const at=(x,sy,sz)=>{const t=x/len;return new THREE.Vector3(x,sy*(h0+(h1-h0)*t)/2,sz*(w0+(w1-w0)*t)/2);};
+ for(const sy of [-1,1])for(const sz of [-1,1])bar(at(0.35,sy,sz),at(len,sy,sz),0.07,mat);
+ const nb=Math.max(2,Math.round((len-0.35)/1.3));
+ for(let k=0;k<nb;k++){const x0=0.35+(len-0.35)*k/nb,x1=0.35+(len-0.35)*(k+1)/nb,fl=k%2?-1:1;
+  for(const sz of [-1,1])bar(at(x0,-fl,sz),at(x1,fl,sz),0.035,mat);
+  for(const sy of [-1,1])bar(at(x0,sy,-fl),at(x1,sy,fl),0.035,mat);
+  if(k%2===0){bar(at(x0,1,-1),at(x0,1,1),0.03,mat);bar(at(x0,-1,-1),at(x0,-1,1),0.03,mat);bar(at(x0,1,-1),at(x0,-1,-1),0.03,mat);bar(at(x0,1,1),at(x0,-1,1),0.03,mat);}}
+ mkBox(g,0.55,h0+0.25,w0+0.25,0.28,0,0,dk);
+ {const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.42,16),dk);sh.rotation.x=Math.PI/2;sh.position.set(len-0.12,0,0);g.add(sh);mkBox(g,0.3,0.12,w1+0.1,len-0.35,h1/2+0.1,0,yel);}
+ g.traverse(o=>{o.userData.noCollide=true;});return g;}
+function kolJibOff(){JIBL=0;const ud=typeof model!=='undefined'&&model?model.userData:null;if(!ud||!ud.kjibT)return;ud.kjibT.p.add(ud.tip);ud.tip.position.copy(ud.kjibT.pos);if(ud.kjib)ud.kjib.visible=false;}
+function kolJibSet(J){const ud=typeof model!=='undefined'&&model?model.userData:null;if(!ud||!ud.tip||vk!=='ltm1750'){JIBL=0;return;}
+ if(!ud.kjibT)ud.kjibT={p:ud.tip.parent,pos:ud.tip.position.clone()};
+ kolJibOff();if(!(J>0))return;
+ if(!ud.kjib||ud.kjibJ!==J){if(ud.kjib)ud.kjib.parent.remove(ud.kjib);ud.kjib=kolJibBuild(ud,J);ud.kjibJ=J;}
+ ud.kjib.add(ud.tip);ud.tip.position.set(J+0.3,0,0);ud.kjib.visible=CR.state!=='drive';JIBL=J;}
+setTimeout(()=>{if(window.TA){Object.assign(window.TA,{KOL,bmClear,bmInfo,klSolve,klPlan,klDims,klClear,klBoom,klPhi,BM});Object.defineProperty(window.TA,'JIBL',{get:()=>JIBL,configurable:true});}},0);
 
 // ==== 69-laiva.js ====
 // ---------- Nosturikeikka: Laivan lastaus, Lapaluodon satama (Raahe) ----------
@@ -3785,7 +3908,7 @@ const PLN_TASKS=[
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=['vihreä','keltainen','punainen'];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-17 06:17').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-17 09:22').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -4702,7 +4825,7 @@ function craneSinkPose(){if(!model||!(CR.sink>0)||CR.tip)return;const p=padWorld
 JOBKINDS.push('k1750');JOBN.k1750='LTM 1750: kokoaminen + raskas nosto';JOBBASE.k1750=1500;JOBMUL.k1750=3.5;JOBPH0.k1750='asm';SUPKINDS.push('k17');
 // game load chart: ≈ 215 t @ 12 m with full counterweight (204 t), scaled by the mounted counterweight (120 t on these jobs)
 CRS.ltm1750={L0:16.4,Lt:35.6,secX:35.6/6,ext:3.4,model:'LTM 1750-9.1',outW:'12,0 × 12,0 m',cwT:'0 t',
- cap:(r,L)=>{const cwt=k17CwT();return Math.max(4,Math.min(750,2800/(Math.max(2.5,r)+0.8)))*(1-0.55*(L-16.1)/35.9)*(0.45+0.55*cwt/204);}};
+ cap:(r,L)=>{const cwt=k17CwT();return Math.max(4,Math.min(750,2800/(Math.max(2.5,r)+0.8)))*(1-0.55*(L-JIBL-16.1)/35.9)*(0.45+0.55*cwt/204)*(1-0.022*JIBL);}};   // JIBL: kiinteä taittopuomi (kolonnikeikka) -2,2 %/m
 {const c=LCR.crsOf('ltm1750');Object.assign(CRS.ltm1750,{L0:c.L0,Lt:c.Lt,secX:c.secX,ext:c.ext});} // geometry of the new model
 for(const k in LCRK)LTMO[k]=Object.assign(LTMO[k]||{},LCR.ltmoCompat(LCRK[k])); // slewX / outX of the new models (helper obstacle boxes)
 let K17FIXED=false;
