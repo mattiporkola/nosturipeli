@@ -163,3 +163,9 @@ yhteiseen tauluun. Tietokannan säännöt: `data/firebase_rules.json` (ei julkai
 - Savutestit (kerran keikkaa kohti, nopeat): `test/laiva_smoke.js` (laivan lastaus, Raahe), `test/lampo_smoke.js` (lämmönvaihdinnipun veto, Porvoo), `test/muuntaja_smoke.js` (muuntajan vaihto), `test/smoke.js` (alue × nosturi, kaikki keikat).
 - Testit: `test/k17test.js` (LTM 1750 -keikka alusta loppuun oikealla fysiikalla), `test/svtest.js` (huoltoviat),
   `test/tvtest.js` (tuulivoimala). Debug: `TA.k17Phase(n)`, `TA.k17Auto(k)`, `TA.k17`.
+
+
+## Ohjaamokamera (korjaus 17.12.)
+- Ylävaunun ohjaamonäkymä (C → "Ylävaunun ohjaamo") seuraa nyt KOUKKUA: pystykulma valitaan niin, että koukku pysyy ikkunan alaosan keskellä (kulma −1,2…+1,15 rad), vaakasuunta seuraa koukkua pehmeästi (±40° puomin suunnasta). Aiemmin kamera tähtäsi 75 % matkalle puomin kärjestä koukkuun ja alaraja oli −0,12 rad, jolloin matalalla koukulla näkyi vain taivas.
+- Vapaa katselu: hiiren/sormen veto ohjaamonäkymässä, V tai tuplaklikkaus palauttaa koukun seurannan.
+- Testi: test\cabcam_check.js (koukun ruutukoordinaatti TA.CAB.hookNdc ikkunan alueella, katselu + V-palautus, kuvakaappaukset test\shots\cab*.png).
