@@ -67,10 +67,10 @@ terästehtaan ja sataman teollisuusalueille). Tässä keikassa 1750 on **valmiik
 ovat paikallaan), joten ei kokoamisosuutta. Vain LTM 1750 on pelaajan nosturi; apunosturi (LTM 1160-5.1 tai 1095-5.1 ”Syömähammas”, valitaan
 kuormitustaulukosta sen mukaan, kumpi kantaa alapään osuuden) on **automaatti**, joka seuraa pelaajan nostoa.
 
-1. Pitkä pystykolonni (36–46 m, halkaisija 2,7–3,6 m, **70–110 t**, kuormitustaulukosta mitoitettu) makaa kahdella kuljetustelineellä (kyltit,
+1. Pitkä pystykolonni (36–46 m, halkaisija 2,7–3,6 m, **45–70 t**, kuormitustaulukosta mitoitettu 74–88 % kuormitukselle; ks. osio ”Taakka ↔ puomi” alla) makaa kahdella kuljetustelineellä (kyltit,
    VAARA-kyltti, asentajat). Ankkuripulttijalusta (betonipylväs + 12 pulttia) on 1750:n työsäteellä (~15–16 m) ja merkitty keltaisella renkaalla.
-2. Pelaaja tukee 1750:n (T), nostaa puomin pystyyn (kärki yli ~35 m, tarvittava puomin kärkikorkeus näkyy HUD:ssa) ja kiinnittää koukun (G)
-   kolonnin **nostoakseleihin** (n. 70 % pituudesta alapäästä). Alapäässä on **apunosturin tukisilmukat** (köysi + valjaat).
+2. Pelaaja tukee 1750:n (T), nostaa puomin pystyyn (kärki yli ~48–62 m kolonnin koosta riippuen, tarvittava puomin kärkikorkeus näkyy HUD:ssa) ja nostaa **puomin kärjestä** ja kiinnittää koukun (G)
+   kolonnin **nostoakseleihin** (aivan yläpään lähellä, 3 m päässä päästä; pitkät nostoliinat ylittävät kolonnin pään). Alapäässä on **apunosturin tukisilmukat** (köysi + valjaat).
 3. Kun vinssi nostaa (nuoli ↓), kolonni kääntyy pystyyn: nostoakselin nousu h antaa kallistuksen sin(ψ) = h / (a − R). Kuorma jakautuu
    tasapainon mukaan **noin 60 % 1750:lle ja 40 % apunosturille** (nostoakselin ja painopisteen momenttivarret). Apunosturi seuraa alapäätä
    (puomi kääntyy, nousee ja teleskoopit automaattisesti) ja LICCON näyttää 1750:n kuormitusosuuden (noin 45 % alussa), HUD myös apunosturin osuuden ja käyttöasteen.
@@ -169,3 +169,9 @@ yhteiseen tauluun. Tietokannan säännöt: `data/firebase_rules.json` (ei julkai
 - Ylävaunun ohjaamonäkymä (C → "Ylävaunun ohjaamo") seuraa nyt KOUKKUA: pystykulma valitaan niin, että koukku pysyy ikkunan alaosan keskellä (kulma −1,2…+1,15 rad), vaakasuunta seuraa koukkua pehmeästi (±40° puomin suunnasta). Aiemmin kamera tähtäsi 75 % matkalle puomin kärjestä koukkuun ja alaraja oli −0,12 rad, jolloin matalalla koukulla näkyi vain taivas.
 - Vapaa katselu: hiiren/sormen veto ohjaamonäkymässä, V tai tuplaklikkaus palauttaa koukun seurannan.
 - Testi: test\cabcam_check.js (koukun ruutukoordinaatti TA.CAB.hookNdc ikkunan alueella, katselu + V-palautus, kuvakaappaukset test\shots\cab*.png).
+
+## Kolonnin nostobugi + taakka ↔ puomi -törmäystarkistus (korjaus 17.12.)
+- **Bugi**: tandemnostossa kolonni nostettiin liian lyhyellä puomilla (43 m / 65°): kärki oli vain vähän kolonnin yläpään yläpuolella, kolonni nojasi puomiin ja kuormitus oli 101 %.
+- **Korjaus (src/69-kolonni.js)**: nostoakselit ovat kolonnin yläpään lähellä (a = L − 3 m), nostoliinat (ld.slg = 7,5 m) ulottuvat pään yli ja koko nosto suunnitellaan puomin KÄRJESTÄ: klSolve() valitsee lyhimmän teleskooppipituuden (ja tarvittaessa kiinteän **taittopuomin** 8 / 12 m, kolJibSet; puomi näkyy ja kapasiteetti pienenee 2,2 %/m), jolla (1) kärkikorkeus ≥ kolonni + liinat + koukkupylpyrä + 3,2 m köyttä ja (2) vapaa tila puomin ja roikkuvan kolonnin välillä on ≥ 2,3 m (todellinen puomin geometria: nivel, osien taipuma, kapeneva kapseli). Massa lasketaan kuormitustaulukosta kyseiselle kokoonpanolle: kuormitus 74–88 %, ei yli 92 % vaikka kärki ajautuu taipuman vuoksi ulospäin. Kolonnin koko 36–46 m, säde noin 15–17 m (kasvatetaan tarvittaessa).
+- **Törmäystarkistus (src/62-boomcol.js, uusi; kaikki nosturit / keikat)**: taakka (suuntautunut laatikko tai oma muoto, esim. kallistuva kolonnikapseli) ↔ puomi (kapeneva kapseli nivelestä kärkeen + taittopuomi). Vapaa tila näkyy LICCONissa (”Vapaa tila puomiin”: vihreä ≥ 1 m, keltainen < 1 m, punainen < 0,3 m). Alle 0,3 m: ”⚠ Taakka osuu puomiin – STOP!”, liike joka pienentäisi väliä perutaan (pyörintä, puomin nosto, teleskooppi, vinssi), −25 p kerran törmäystä kohti; heilahdus puomiin torjutaan kontaktina. Ei koske LR-ristikkonostureita eikä kaatuvia (pivot) kuormia. Nostosuunnittelun (69-nostosuunnittelu.js) oma väli puomiin ≥ 1 m -tarkistus säilyy.
+- **Testit**: test/boomcol_check.js (BMT.plan = kaikki kolonnikoot 36–46 m × 3 sädettä ohjelmallisesti: vapaa tila ≥ 2,3 m, kärki riittävä, kuormitus 70–92 %; BMT.lift = oikealla mallilla nosto pystyyn, vapaa tila ≥ 1 m, STOP kun vinssataan / nostetaan puomia liian lähelle; BMT.synth = laatikkotaakan etäisyys), kuvakaappaukset test/shots/bm*_pysty.png / _stop.png.
