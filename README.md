@@ -33,7 +33,7 @@ CDN:stä, joten käynnistys vaatii nettiyhteyden. Toimii tietokoneella ja puheli
 ## LTM 1750-9.1 ja kokoaminen apunosturilla
 
 LTM 1750 (max 750 t, 52 m teleskooppipuomi, 9 akselia, vastapaino max 204 t) ajetaan työmaalle kuljetuskunnossa ilman
-tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Kokoamiskeikka alkaa kokoamisella** (1750:llä on kaksi keikkatyyppiä: kokoaminen + raskas nosto ja kolonnin tandemnosto):
+tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Kokoamiskeikka alkaa kokoamisella** (1750:llä on kolme keikkatyyppiä: kokoaminen + raskas nosto, kolonnin tandemnosto ja muuntajan vaihto):
 
 1. 1750 rullaa merkitylle pystytyspaikalle. Sen vieressä odottaa valmiiksi tuettu **apunosturi** (LTM 1095-5.1 ”Syömähammas”
    tai LTM 1160-5.1 – ei koskaan LTM 1060), ja pelaaja siirtyy apunosturin ohjaamoon. Apunosturi seisoo valitulle nosturille sopivalla paikalla: powerpackin (23,6 t) nosto on noin 85-90 % kuormitus (1095: ~12,7 m säde, 1160: ~20,5 m).
@@ -58,7 +58,7 @@ Pelin kuormitustaulukko 1750:lle: noin 215 t / 12 m täydellä vastapainolla, sk
 
 ## Kolonnin tandemnosto (LTM 1750 + apunosturi)
 
-LTM 1750:n toinen keikkatyyppi (arvotaan kokoamiskeikan kanssa, molemmilla alueilla; Porvoossa jalostamon/teollisuusalueen työmaille, Raahessa
+LTM 1750:n toinen keikkatyyppi (arvotaan kokoamiskeikan ja muuntajan vaihdon kanssa, kukin 1/3, molemmilla alueilla; Porvoossa jalostamon/teollisuusalueen työmaille, Raahessa
 terästehtaan ja sataman teollisuusalueille). Tässä keikassa 1750 on **valmiiksi koottu** (kaikki tukijalkapalkit, powerpack ja täysi 204 t vastapaino
 ovat paikallaan), joten ei kokoamisosuutta. Vain LTM 1750 on pelaajan nosturi; apunosturi (LTM 1160-5.1 tai 1095-5.1 ”Syömähammas”, valitaan
 kuormitustaulukosta sen mukaan, kumpi kantaa alapään osuuden) on **automaatti**, joka seuraa pelaajan nostoa.
@@ -78,6 +78,29 @@ kuormitustaulukosta sen mukaan, kumpi kantaa alapään osuuden) on **automaatti*
 Fysiikka: kolonni on tavallinen nosturikoodin heiluva kuorma (ripustuspiste = nostoakseli); kallistus ja massaosuus lasketaan joka ruudulla nostoakselin korkeudesta
 (src/69-kolonni.js), apunosturi käyttää omaa 1095/1160-mallia (makeModel) ilman LR-kokoamiskoneiston tilaa, puomin asento ratkaistaan käänteiskinematiikalla.
 Jos apunosturin kuormitus ylittää 100 % (kolonnin alapää vedetty liian kauas), peli varoittaa. Savutesti: test/kolonni_smoke.js (+ test/smoke.js).
+
+## Muuntajan vaihto (kaikki nosturit, Raahe + Porvoo)
+
+Sähköasemalla / teollisuusalueen voimalaitoksen tai terästehtaan (Raahe) ja jalostamon / voimalaitosalueen (Porvoo) tiellä seisoo muuntaja-asema:
+betonipohjainen **öljyallas** (reunakivet, sora, perustuspalkit kiskoineen), sen päällä **vanha muuntaja kylmänä ja irrotettuna** (säleikkö-/radiaattoriseinät
+päädyissä, läpivientieristimet eli HV-/LV-bushingit, ekspanderi, nostokorvakkeet, tyyppikilvet), HV-pään **kiskopylväät ja palomuuri**, **purkualusta**
+(laatta + tukipuut) ja **uusi muuntaja lavetilla** (kuljetusalusta pyörineen ja tukijaloin). Kyltit: ”MUUNTAJA T-xx · VAARA · SÄHKÖASEMA”, ”VAARA – KORKEAJÄNNITE”,
+”PURKUALUSTA”, ”LAVETTI · UUSI MUUNTAJA”. Merkinantaja ja 3 asentajaa. Keikka arvotaan muiden joukosta kaikille nostureille; **LTM 1750:lle** arvotaan
+1/3 todennäköisyydellä kokoamis-, kolonni- tai muuntajakeikka (1750 on muuntajakeikassa valmiiksi koottu, vastapaino 204 t, kuten kolonnikeikassa).
+
+1. Pelaaja tukee nosturin (T). Kun nosturi on tuettu, **asentajat irrottavat vanhan muuntajan** (8 s, H nopeuttaa): kiskoliitännät (jumpperit), maadoitusjohdot
+   ja ankkurikiinnikkeet katoavat yksi kerrallaan.
+2. Pelaaja nostaa **vanhan muuntajan neljästä nostokorvakkeesta** (4 köyttä) syrjään **purkualustalle** merkittyyn kohtaan (toleranssi 1,0 m / 10° / 0,35 m).
+3. Pelaaja nostaa **uuden muuntajan lavetilta perustukselle**: sijoitustoleranssi **0,3 m / 5°** (HV-pää eli pitkät bushingit palomuurille päin, K/L kääntää) ja
+   **pehmeä lasku**: laskunopeus enintään **0,3 m/s** (HUD näyttää nopeuden; liian kova lasku hylätään – nosta ja laske uudelleen).
+4. **Asentajat kiinnittävät ja kytkevät** (12 s): ankkurit, maadoitus ja kiskoliitännät ilmestyvät, merkkilamppu vaihtuu punaisesta vihreäksi – keikka valmis.
+
+Muuntajan massa mitoitetaan valitun nosturin kuormitustaulukosta työsäteelle ~14–16 m (kuormitus ~55–78 %, puomi ≈ 1,18 · säde + 4 m):
+LTM 1060 ≈ 8–10 t (pieni jakelumuuntaja), Syömähammas (1095) ≈ 14–18 t, LTM 1160 ≈ 25–35 t, LTM 1750 ≈ 60–90 t (suuri voimamuuntaja).
+Muuntajan mitat (tankki, säleiköt, bushingit) skaalautuvat massan mukaan; vanha muuntaja on 10 % kevyempi. Työmaa haetaan tieverkon pisteistä teollisuus-/voimalaitosvyöhykkeeltä
+(sama menetelmä kuin lämmönvaihdinkeikassa; LTM 1750:llä avoimilta 1750-työmailta); koko jalanjälki (öljyallas + purkualusta + lavetti + pylväät + palomuuri)
+tarkistetaan vapaaksi rakennuksista, säiliöistä, teistä, vedestä ja nosturin omasta alasta. Tiedostot: `src/69-muuntaja.js` (+ koukut 65-jobs.js, 66-jobs2.js,
+67-radio.js, 69-reaktori.js, 90-frame.js). Savutesti: `test/muuntaja_smoke.js` (+ `test/smoke.js`, kind 'muuntaja').
 
 ## Muut keikat
 
@@ -123,6 +146,6 @@ yhteiseen tauluun. Tietokannan säännöt: `data/firebase_rules.json` (ei julkai
 - `node data/fetch_osm.mjs` – hae OSM-data (vain kun data päivitetään)
 - `node build.mjs` – rakenna `data/*.json` ja `index.html`
 - `serve.ps1` – paikallinen testipalvelin (portti 8772), `publish.ps1` – julkaisu
-- Savutestit (kerran keikkaa kohti, nopeat): `test/laiva_smoke.js` (laivan lastaus, Raahe), `test/lampo_smoke.js` (lämmönvaihdinnipun veto, Porvoo), `test/smoke.js` (alue × nosturi, kaikki keikat).
+- Savutestit (kerran keikkaa kohti, nopeat): `test/laiva_smoke.js` (laivan lastaus, Raahe), `test/lampo_smoke.js` (lämmönvaihdinnipun veto, Porvoo), `test/muuntaja_smoke.js` (muuntajan vaihto), `test/smoke.js` (alue × nosturi, kaikki keikat).
 - Testit: `test/k17test.js` (LTM 1750 -keikka alusta loppuun oikealla fysiikalla), `test/svtest.js` (huoltoviat),
   `test/tvtest.js` (tuulivoimala). Debug: `TA.k17Phase(n)`, `TA.k17Auto(k)`, `TA.k17`.
