@@ -47,6 +47,10 @@ tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Kokoamiskeikka a
    - **vastapainolevyt** 8 × 10 t pinotaan powerpackin runkoon (kaksi pinoa).
 3. Jokaisen osan jälkeen kaksi asentajaa kävelee osalle ja tapittaa, kytkee tai lukitsee sen (H nopeuttaa). Väärää osaa ei voi
    nostaa – merkinantaja kertoo seuraavan vaiheen.
+   **Ohitusnappi (B tai painike ”⏭ Ohita osa (B)”):** yksi painallus = seuraava osa lentää itsestään rekalta paikalleen (lyhyt animaatio,
+   asentajat kuittaavat sen valmiiksi) – voi painaa useasti, yksi osa per painallus. Rekka saapuu tarvittaessa heti. Kun kaikki osat ovat
+   paikallaan, keikka jatkuu normaalisti apunosturin lähtöön ja varsinaiseen nostoon. Ohitetuista osista ei saa osapisteitä (+30), ja
+   kokoamisbonus ja keikan loppupisteet pienenevät (jokainen ohitettu osa −(50 % / osien määrä), enintään −50 %); HUD näyttää ohitetut osat.
 4. Kun kaikki on paikallaan, apunosturi pakkaa ja ajaa pois, ja pelaaja on taas 1750:n ohjaamossa: T laskee tukijalat: palkit kääntyvät
    alavaunun kyljistä vinoon ulos tähdeksi (max 12 × 12 m) ja pystysylinterit painavat pyöreät tukilevyt maahan
    (vastapainot ovat jo ylävaunussa).
