@@ -83,7 +83,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading">Ladataan karttaa…</div><div id="osmattr">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 22:35 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
+<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 23:35 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
 <p>Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas sekä Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, B ohita osa (LTM 1750 -kokoaminen: seuraava osa siirtyy itsestään paikalleen, pisteet pienenevät), N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera (ohjaamonäkymässä kamera seuraa koukkua; hiiren veto = katsele, V = keskitä koukkuun), M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> kokoamiskeikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1095 Syömähammas tai LTM 1160): ohjaat sitä ja nostat 1750:n neljä tukijalkapalkkia (2 × 4,9 t ja 2 × 4,6 t) kylkiin, pohjalaatan (11 t), powerpackin (23,6 t), vastapainolevyt (10 t, pinotaan powerpackiin) ja koukkupylpyrän (5,35 t) paikalleen rekoista. T kääntää tukijalkapalkit tähdeksi (12 × 12 m). Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %! Toinen 1750-keikka on <b>kolonnin tandemnosto</b>: 1750 on valmiiksi koottu (vastapaino 204 t), makaava 70–110 t kolonni nostetaan nostoakseleista (n. 60 %) ja automaattinen apunosturi (LTM 1160 tai Syömähammas) pitää alapäätä – kun nostat, kolonni kääntyy pystyyn. Apuköysi irrotetaan, kolonni viedään jalustalle ja asentajat kiristävät ankkuripultit. Kolmas 1750-keikka on <b>muuntajan vaihto</b>: 1750 on valmiiksi koottu, asentajat irrottavat vanhan voimamuuntajan, nostat sen (60–90 t, neljä köyttä nostokorvakkeista) purkualustalle ja sitten uuden lavetilta perustukselle (toleranssi 0,3 m / 5°, lasku alle 0,3 m/s). Muuntajan vaihto on keikka myös muille nostureille: LTM 1060 ≈ 8–10 t, Syömähammas ≈ 14–18 t, LTM 1160 ≈ 25–35 t.</p>
@@ -113,7 +113,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue"};
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent='Ladataan karttaa: '+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 22:35')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 23:35')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -1560,13 +1560,22 @@ const craneObj={};
  craneObj.hook=hk;hk.traverse(o=>{if(o.isMesh)o.castShadow=true;});craneObj.hkOrig=hk.children.slice();craneObj.hkBig=null;craneObj.hkN=0;craneObj.hkFall=[];craneObj.hkSp=0.12;craneObj.hkRs=0.2;
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(24),3));craneObj.slings=new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0x111111}));craneObj.slings.frustumCulled=false;
  scene.add(craneObj.rope,hk,craneObj.slings);craneObj.rope.visible=hk.visible=craneObj.slings.visible=false;}
+// KUORMALIINOJEN KIINNITYS KOUKUN ALLA (jatko 5, g'): liinat lähtevät koukun kitaan ripustetusta pääsilmukasta (master link, rengas) ja päättyvät kuorman nostokorviin kiinnitettyihin sakkeleihin (punaiset, koko kuorman painon mukaan); rengas ja sakkelit piilotetaan kun koukku/kuorma ei näy
+{const sm=stdM(0x9aa3ad,{metalness:0.7,roughness:0.4}),rm2=stdM(0xd32f2f,{roughness:0.5});craneObj.mlink=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.032,8,18),sm);craneObj.mlink.castShadow=true;craneObj.mlink.userData.noCollide=true;craneObj.shk=[];
+ for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.16,0.07),rm2);m.castShadow=true;m.userData.noCollide=true;craneObj.shk.push(m);scene.add(m);m.visible=false;}
+ scene.add(craneObj.mlink);craneObj.mlink.visible=false;
+ craneObj.mlHide=()=>{craneObj.mlink.visible=false;for(const m of craneObj.shk)m.visible=false;};}
 // KOUKUN MALLI ISOLLE PYLPYRALLE (jatko 4, g): korkeus = BLOCK (suunnittelun pylpyran korkeus), mutta leveys/syvyys kasvavat vain hitaasti (ei tasaista venytysta); rullia ceil(kaydet/2) rinnakkain akselilla, kayden kuvaus omina koysinaan puomin karjesta rullille (nf kpl, max 12), koukku ja kaula omassa mittakaavassaan
-function hkFallsHide(){for(const m of craneObj.hkFall)m.visible=false;}
+function hkFallsHide(){for(const m of craneObj.hkFall)m.visible=false;if(craneObj.hkTip)craneObj.hkTip.visible=false;}
 function hkSet(h,nf){const hk=craneObj.hook;nf=Math.max(1,Math.round(nf||1));
  if(craneObj.hkBig){hk.remove(craneObj.hkBig);craneObj.hkBig.traverse(o=>{if(o.geometry)o.geometry.dispose();});craneObj.hkBig=null;}
- craneObj.hkN=0;hkFallsHide();
+ craneObj.hkN=0;hkFallsHide();if(craneObj.hkTip){scene.remove(craneObj.hkTip);craneObj.hkTip.traverse(o=>{if(o.geometry)o.geometry.dispose();});craneObj.hkTip=null;}
  if(!h||(h<=1.06&&nf<=1)){for(const c of craneObj.hkOrig)c.visible=true;hk.scale.setScalar(1);return;}
  for(const c of craneObj.hkOrig)c.visible=false;hk.scale.setScalar(1);
+ const B=hkMakeBlock(h,nf);hk.add(B.g);craneObj.hkBig=B.g;craneObj.hkNs=B.n;craneObj.hkSp=B.ds;craneObj.hkRs=B.Rs;craneObj.hkN=nf>1?Math.min(12,nf):0;
+ if(craneObj.hkN){craneObj.hkTip=hkTipMake(B);craneObj.hkTip.visible=false;scene.add(craneObj.hkTip);}}
+// koukkulohkon malli (korkeus h, nf käytyä): palauttaa {g,n,ds,Rs}; käytössä pääkoukulle (hkSet) ja apunosturin koukulle (klBuildHelper)
+function hkMakeBlock(h,nf){nf=Math.max(1,Math.round(nf||1));
  const s=Math.max(1,h/1.05),W=0.42*(1+0.5*(s-1)),n=Math.max(1,Math.min(6,Math.ceil(nf/2))),ds=0.1+0.035*s,tp=0.05+0.015*(s-1),D=Math.max(0.32,(n-1)*ds+ds+2*tp),Rs=W*0.46,bh=Math.min(h-0.3,0.75*(1+0.42*(s-1)));
  const g=new THREE.Group(),Y=stdM(0xf2c200),Dk=stdM(0x333333,{metalness:0.6}),Gr=stdM(0x666666,{metalness:0.6}),cy=-0.06-Rs;
  const bx=(w,hh,d,x,y,z,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);q.position.set(x,y,z);q.castShadow=true;g.add(q);return q;};
@@ -1579,14 +1588,23 @@ function hkSet(h,nf){const hk=craneObj.hook;nf=Math.max(1,Math.round(nf||1));
  if(top-bot>0.03)cl(nr,top-bot,0,(top+bot)/2,0,Gr);
  cl(nr*1.8,Math.min(0.2*s,Math.max(0.05,(top-bot)*0.5)),0,top-Math.min(0.1*s,(top-bot)*0.25)-0.03,0,Dk);
  const hook=new THREE.Mesh(new THREE.TorusGeometry(Rh,0.055*(1+0.5*(s-1)),8,16,Math.PI*1.5),Dk);hook.position.set(0,hy,0);hook.rotation.z=Math.PI*0.25;hook.castShadow=true;g.add(hook);
- hk.add(g);craneObj.hkBig=g;craneObj.hkNs=n;craneObj.hkSp=ds;craneObj.hkRs=Rs;craneObj.hkN=nf>1?Math.min(12,nf):0;}
-const _hkY=new THREE.Vector3(0,-1,0),_hkA=new THREE.Vector3(),_hkB=new THREE.Vector3();
+ return {g,n,ds,Rs,s,h};}
+// puomin kärjen kärkirullapää (jatko 5, g' käysien reeving): n kärkirullaa (lohkon rullien kanssa samalla akselivälillä), sivulevyt ja kuolleenpään kiila; käydet kulkevat lohkon rullilta (vasen/oikea tangentti) kärkirullille puomin tason suuntaisina
+function hkTipMake(B){const g=new THREE.Group(),Dk=stdM(0x333333,{metalness:0.6}),Gr=stdM(0x8a9097,{metalness:0.6,roughness:0.5}),Y=stdM(0xf2c200),n=B.n,ds=B.ds,Rt=B.Rs*1.18,D=Math.max(0.3,(n-1)*ds+ds*1.4);
+ for(let j=0;j<n;j++){const q=new THREE.Mesh(new THREE.CylinderGeometry(Rt,Rt,Math.max(0.04,ds*0.8),16),Gr);q.rotation.x=Math.PI/2;q.position.set(0,0,(j-(n-1)/2)*ds);q.castShadow=true;g.add(q);}
+ const ax=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,D+0.1,8),Dk);ax.rotation.x=Math.PI/2;g.add(ax);
+ for(const sd of[-1,1]){const pl=new THREE.Mesh(new THREE.BoxGeometry(Rt*2.5,Rt*1.3,0.03),Y);pl.position.set(0,Rt*0.35,sd*(D/2+0.02));pl.castShadow=true;g.add(pl);}
+ const dk=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.16,0.1),Dk);dk.position.set(-Rt*1.2,Rt*0.6,0);g.add(dk);g.userData.noCollide=true;return g;}
+const _hkY=new THREE.Vector3(0,-1,0),_hkA=new THREE.Vector3(),_hkB=new THREE.Vector3(),_hkS=new THREE.Vector3();
 function hkFallsUpd(tip){const N=craneObj.hkN;if(!N){hkFallsHide();return;}
- const hk=craneObj.hook,n=craneObj.hkNs,ds=craneObj.hkSp,Rs=craneObj.hkRs,th=hk.rotation.y,c=Math.cos(th),s=Math.sin(th);
+ const hk=craneObj.hook,n=craneObj.hkNs,ds=craneObj.hkSp,Rs=craneObj.hkRs,Rt=Rs*1.18;
+ // jatko 5 (g'): reeving – koukkulohko käännetään puomin atsimuuttiin, jolloin rullien akselit ovat kohtisuorassa puomin tasoon nähden ja käydet puomin tason suuntaisia
+ let az=0;try{rigUd().slew.getWorldPosition(_hkS);az=Math.atan2(tip.z-_hkS.z,tip.x-_hkS.x);}catch(e){}
+ hk.rotation.y=-az;const th=-az,c=Math.cos(th),s=Math.sin(th);if(craneObj.hkTip){craneObj.hkTip.position.set(tip.x,tip.y,tip.z);craneObj.hkTip.rotation.y=th;craneObj.hkTip.visible=hk.visible;}
  while(craneObj.hkFall.length<N){const m=new THREE.Mesh(craneObj.rope.geometry,craneObj.rope.material);m.frustumCulled=false;scene.add(m);craneObj.hkFall.push(m);}
  craneObj.rope.scale.y=0.0001;
  for(let i=0;i<craneObj.hkFall.length;i++){const m=craneObj.hkFall[i];if(i>=N){m.visible=false;continue;}
-  const j=i>>1,sd=(i&1)?1:-1,lz=(j-(n-1)/2)*ds,lx=sd*Rs*0.92,tx=lx*0.3,tz=lz*0.7;
+  const j=i>>1,sd=(i&1)?1:-1,lz=(j-(n-1)/2)*ds,lx=sd*Rs*0.92,tx=sd*Rt*0.96,tz=lz;
   _hkA.set(hk.position.x+lx*c+lz*s,hk.position.y-0.02,hk.position.z-lx*s+lz*c);_hkB.set(tip.x+tx*c+tz*s,tip.y,tip.z-tx*s+tz*c);
   _hkA.sub(_hkB);const L=_hkA.length();m.position.copy(_hkB);m.scale.set(1,Math.max(0.01,L),1);if(L>0.01)m.quaternion.setFromUnitVectors(_hkY,_hkA.normalize());m.visible=hk.visible;}}
 // crane types: LTM 1060-3.1 ('ltm') and LTM 1095-5.1 'Syömähammas' ('ltm1095'). Load charts are simplified game models.
@@ -1605,7 +1623,7 @@ function boomLen(){const c=CS();return c.L0+CR.tele*c.Lt+JIBL;}
 function capAt(r,L){return CS().cap(r,L)*(CR.balOn?1:0.05);}
 function craneActive(){return isCrane(vk)&&CR.state!=='drive';}
 function craneReset(){if(CR.load)CR.load.att=false;Object.assign(CR,{state:'drive',out:0,jack:0,slew:0,luff:0.02,tele:0,rope:4,load:null,landed:true,util:0,defl:0,overT:0,tip:null,shake:0,maxU:0,ax:{slew:0,luff:0,tele:0,hoist:0},a2b:false,a2bWarn:false,
-  balOn:false,balDir:0,balP:0,balFast:false,cwAtt:false,cwY:cwDeck(),rodBot:ROD0,sink:0,sinkI:0,grabbed:false});JOY.l.x=JOY.l.y=JOY.r.x=JOY.r.y=0;craneObj.rope.visible=craneObj.hook.visible=craneObj.slings.visible=false;}
+  balOn:false,balDir:0,balP:0,balFast:false,cwAtt:false,cwY:cwDeck(),rodBot:ROD0,sink:0,sinkI:0,grabbed:false});JOY.l.x=JOY.l.y=JOY.r.x=JOY.r.y=0;craneObj.rope.visible=craneObj.hook.visible=craneObj.slings.visible=false;if(craneObj.mlHide)craneObj.mlHide();hkFallsHide();}
 function craneToggle(){if(!isCrane(vk)||!running||CR.tip)return;
  if(JOB.active&&JOB.kind==='k1750'&&LR.ctl){say('Apunosturi on valmiiksi tuettu ja ballastoitu – nosta 1750:n osat. Siirryt 1750:een, kun kokoaminen on valmis.',2.6);return;}
  if(vk==='ltm1750'&&CR.state==='drive'&&!K17.ready){say('LTM 1750 on kuljetuskunnossa: tukijalkapalkit, vastapainon pohjalaatta, powerpack ja vastapainolevyt puuttuvat.\nAja nosturikeikalle – apunosturi kokoaa sen työmaalla.',3);return;}
@@ -1699,7 +1717,7 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
   o.jack.position.set(jx,bot/2,jz);o.jack.scale.set(1,Math.max(0.05,-bot),1);o.pad.position.set(jx,bot,jz);o.jack.visible=o.pad.visible=CR.out>0.05||!!o.star;});if(ud.afterPose)ud.afterPose();}
  craneObj.rope.visible=craneObj.hook.visible=CR.state==='ready'||(CR.state==='stowing'&&CR.balOn&&CR.balDir===0)||!!CR.tip;
  {const hs=(LR.ctl&&LR.root?LR.root:model).userData.hookStow;if(hs)hs.visible=!craneObj.hook.visible;}
- if(!craneObj.hook.visible){CR.util=0;CR.defl=0;craneObj.slings.visible=false;hkFallsHide();return;}
+ if(!craneObj.hook.visible){CR.util=0;CR.defl=0;craneObj.slings.visible=false;hkFallsHide();if(craneObj.mlHide)craneObj.mlHide();return;}
  ud.tip.getWorldPosition(_v1);ud.slew.getWorldPosition(_v2);
  if(!CR.tip){CR.rnom=Math.hypot(_tn.x-_v2.x,_tn.z-_v2.z);CR.radius=Math.hypot(_v1.x-_v2.x,_v1.z-_v2.z);CR.droop=_tn.y-_v1.y;}
  // ---- rope pendulum ----
@@ -1730,8 +1748,9 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
  bmUpdate(dt,ud,ld);   // taakka ↔ puomi (62-boomcol.js)
  _v4.subVectors(CR.P,_v1);const pl=_v4.length()||1;CR.hook.copy(_v1).addScaledVector(_v4,Math.min(CR.rope,pl)/pl);
  craneObj.hook.position.copy(CR.hook);craneObj.hook.rotation.y=-(ld?ld.yaw:0);const rd=_v3.copy(CR.hook).sub(_v1);const rl=rd.length();craneObj.rope.position.copy(_v1);craneObj.rope.scale.set(1,Math.max(0.01,rl),1);if(rl>0.01)craneObj.rope.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),rd.normalize());hkFallsUpd(_v1);
- const sg=craneObj.slings;sg.visible=!!ld;if(ld){const a=sg.geometry.attributes.position.array;const hx=CR.hook.x,hy=CR.hook.y-BLOCK,hz=CR.hook.z;const c=Math.cos(ld.yaw),s=Math.sin(ld.yaw),p=ld.mesh.position,ty=ldTop(ld);let k=0;
-  const pv=ld.piv&&!ld.up;for(let i=0;i<4;i++){if(pv){a.set([hx,hy,hz,CR.P.x,CR.P.y,CR.P.z],k);k+=6;continue;}const q=ld.sl[i%ld.sl.length];const wx=p.x+q[0]*c-q[1]*s,wz=p.z+q[0]*s+q[1]*c;a.set([hx,hy,hz,wx,ty+(q[2]||0),wz],k);k+=6;}sg.geometry.attributes.position.needsUpdate=true;}
+ const sg=craneObj.slings;sg.visible=!!ld;if(ld){const a=sg.geometry.attributes.position.array;const hx=CR.hook.x,hy=CR.hook.y-BLOCK-0.05,hz=CR.hook.z;const c=Math.cos(ld.yaw),s=Math.sin(ld.yaw),p=ld.mesh.position,ty=ldTop(ld);let k=0;
+  const pv=ld.piv&&!ld.up;for(let i=0;i<4;i++){if(pv){a.set([hx,hy,hz,CR.P.x,CR.P.y,CR.P.z],k);k+=6;continue;}const q=ld.sl[i%ld.sl.length];const wx=p.x+q[0]*c-q[1]*s,wz=p.z+q[0]*s+q[1]*c;a.set([hx,hy,hz,wx,ty+(q[2]||0),wz],k);k+=6;const sk=craneObj.shk[i];if(sk){sk.visible=true;sk.position.set(wx,ty+(q[2]||0)+0.04,wz);sk.rotation.y=-Math.atan2(wz-hz,wx-hx);sk.scale.setScalar(Math.max(0.8,Math.min(2.4,0.7+Math.sqrt(ld.mass||1)*0.14)));}}
+  sg.geometry.attributes.position.needsUpdate=true;const ml=craneObj.mlink;ml.visible=!pv;ml.position.set(hx,hy+0.14,hz);ml.rotation.y=craneObj.hook.rotation.y+Math.PI/2;ml.scale.setScalar(Math.max(0.9,Math.min(2.2,0.75+Math.sqrt(ld.mass||1)*0.1)));if(pv)for(const m of craneObj.shk)m.visible=false;}else if(craneObj.mlHide)craneObj.mlHide();
  // ---- load moment: utilisation at the ACTUAL (deflected) radius ----
  if(CR.tip)return;
  CR.capN=capAt(CR.rnom,boomLen());CR.cap=capAt(CR.radius,boomLen());const load=(ld?(!CR.landed?ld.mass+(ld.rig||0.1):(ld.pl||0)):0)+HOOKT;CR.util=load/CR.cap*100;
@@ -3144,7 +3163,8 @@ function klBuildHelper(K,key){const g=makeModel(key),ud=g.userData,o=LTMO[key],W
  const pose0=t=>{ud.slew.rotation.y=0;ud.luff.rotation.z=0;ud.secs.forEach(q=>{q.position.x=t*cs.secX;q.rotation.z=0;});if(ud.afterPose)ud.afterPose();g.updateMatrixWorld(true);};
  pose0(0);ud.slew.getWorldPosition(V0);ud.luff.getWorldPosition(V1);ud.tip.getWorldPosition(V2);pose0(1);ud.tip.getWorldPosition(V3);
  h.px=(V1.x-V0.x)*ex+(V1.z-V0.z)*ez;h.pyAbs=V1.y;h.ty0=V2.y-V1.y;h.tx0=(V2.x-V1.x)*ex+(V2.z-V1.z)*ez;h.tx1=(V3.x-V1.x)*ex+(V3.z-V1.z)*ez;
- const hk=new THREE.Group(),yb=stdM(0xf2c200);{const bl=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.75,0.32),yb);bl.position.y=-0.38;hk.add(bl);const hook=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.055,8,16,Math.PI*1.5),stdM(0x333333,{metalness:0.6}));hook.position.y=-0.95;hook.rotation.z=Math.PI*0.25;hk.add(hook);hk.scale.setScalar(1.5);}
+ const hk=new THREE.Group();{const B=hkMakeBlock(1.35,4);hk.add(B.g);h.hkB=B;}   // jatko 5 (g'): apunosturin koukku = oikea koukkulohko (2 rullaa, 4 käyttä, koukku, kaula) + puomin kärjen kärkirullapää; liinat pääsilmukan (rengas) kautta sakkeleille nostokorviin
+ {const sm=stdM(0x9aa3ad,{metalness:0.7,roughness:0.4}),rm2=stdM(0xd32f2f,{roughness:0.5});h.ring=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.03,8,16),sm);h.ring.userData.noCollide=true;jobAdd(h.ring);h.shk=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.16,0.07),rm2);m.userData.noCollide=true;jobAdd(m);return m;});}
  hk.traverse(q=>{if(q.isMesh)q.castShadow=true;});jobAdd(hk);h.hook=hk;
  const rg=new THREE.CylinderGeometry(0.04,0.04,1,6);rg.translate(0,-0.5,0);h.rope=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x222222,roughness:0.6,metalness:0.5}));h.rope.userData.noCollide=true;jobAdd(h.rope);
  const sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(12),3));h.sl=new THREE.LineSegments(sgeo,new THREE.LineBasicMaterial({color:0x111111}));h.sl.frustumCulled=false;h.sl.userData.noCollide=true;jobAdd(h.sl);
@@ -3231,13 +3251,19 @@ function kolHelper(K,dt){const H=K.H,l=K.load,A=K.A,psi=K.psi,ca=Math.cos(psi),s
  const E=s=>({x:A.x+dx*(s-K.a)*ca+px*zo,y:A.y+(s-K.a)*sa,z:A.z+dz*(s-K.a)*ca+pz*zo});
  const E1=E(0.45),E2=E(1.9),mid={x:(E1.x+E2.x)/2,y:(E1.y+E2.y)/2,z:(E1.z+E2.z)/2};
  const t=Math.max(0,Math.min(1,(psi-KOL.PSI1)/(Math.PI/2-KOL.PSI1))),slack=t*t*(3-2*t);
- if(!H.released){H.bx=mid.x;H.bz=mid.z;H.by=mid.y+2.4-1.4*slack;H.E1=E1;H.E2=E2;}
+ if(!H.released){H.bx=mid.x;H.bz=mid.z;H.by=mid.y+(H.hkB?3.4:2.4)-1.4*slack;H.E1=E1;H.E2=E2;}
  else K.rel=Math.min(1,K.rel+dt/3.5);
  const ht=Math.max(K.hTip,(H.by||0)+6.5);klHelperAim(H,H.bx,H.bz,ht);
  let by=H.by;if(H.released){const ty=H.tip.y-1.8,e=K.rel*K.rel*(3-2*K.rel);by=H.by+(ty-H.by)*e;}
  H.hook.position.set(H.bx,by,H.bz);const tip=H.tip;
  {const rx=H.bx-tip.x,ry=by-tip.y,rz=H.bz-tip.z,rl=Math.hypot(rx,ry,rz)||1;H.rope.position.set(tip.x,tip.y,tip.z);H.rope.scale.set(1,Math.max(0.01,rl),1);_kld.set(rx/rl,ry/rl,rz/rl);H.rope.quaternion.setFromUnitVectors(_klu,_kld);}
- {const a=H.sl.geometry.attributes.position.array,e1=H.E1,e2=H.E2;a.set([H.bx,by-1.0,H.bz,e1.x,e1.y,e1.z,H.bx,by-1.0,H.bz,e2.x,e2.y,e2.z]);H.sl.geometry.attributes.position.needsUpdate=true;H.sl.visible=!H.released;}
+ if(H.hkB){   // reeving: 4 käyttä lohkon rullilta kärkirullille (puomin tason suuntaisina), lohko käännetty puomin atsimuuttiin
+  const B=H.hkB,n=B.n,ds=B.ds,Rs=B.Rs,Rt=Rs*1.18,az=Math.atan2(tip.z-H.ws.z,tip.x-H.ws.x),th=-az,c=Math.cos(th),s=Math.sin(th);H.hook.rotation.y=th;H.rope.scale.set(1,0.0001,1);
+  if(!H.falls){H.falls=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(H.rope.geometry,H.rope.material);m.frustumCulled=false;m.userData.noCollide=true;jobAdd(m);H.falls.push(m);}H.tipG=hkTipMake(B);jobAdd(H.tipG);}
+  H.tipG.position.set(tip.x,tip.y,tip.z);H.tipG.rotation.y=th;
+  for(let i=0;i<4;i++){const m=H.falls[i],j=i>>1,sd=(i&1)?1:-1,lz=(j-(n-1)/2)*ds,lx=sd*Rs*0.92,tx=sd*Rt*0.96;_hkA.set(H.bx+lx*c+lz*s,by-0.02,H.bz-lx*s+lz*c);_hkB.set(tip.x+tx*c+lz*s,tip.y,tip.z-tx*s+lz*c);_hkA.sub(_hkB);const L=_hkA.length();m.position.copy(_hkB);m.scale.set(1,Math.max(0.01,L),1);if(L>0.01)m.quaternion.setFromUnitVectors(_hkY,_hkA.normalize());}}
+ {const a=H.sl.geometry.attributes.position.array,e1=H.E1,e2=H.E2;const sy=by-(H.hkB?1.4:1.0);a.set([H.bx,sy,H.bz,e1.x,e1.y,e1.z,H.bx,sy,H.bz,e2.x,e2.y,e2.z]);H.sl.geometry.attributes.position.needsUpdate=true;H.sl.visible=!H.released;
+   if(H.ring){H.ring.position.set(H.bx,sy+0.12,H.bz);H.ring.rotation.y=H.hook.rotation.y+Math.PI/2;H.ring.visible=!H.released;H.shk[0].position.set(e1.x,e1.y+0.04,e1.z);H.shk[1].position.set(e2.x,e2.y+0.04,e2.z);for(const m of H.shk){m.visible=!H.released;m.scale.setScalar(1.3);}}}
  // assist crane utilisation: tail share of the load at its actual radius / boom
  const cs=CRS['apu_'+K.key],tail=Math.max(0,(1-K.share)*K.m),cap=cs.cap(H.r,H.Lb);K.hu=tail>0?(tail+HOOKT+0.5)/cap*100:0;K.tail=tail;
  if(!H.released&&K.hu>100&&!K.warnedH){K.warnedH=true;say('⚠ Apunosturi ylikuormittuu ('+Math.round(K.hu)+' %) – pidä kolonnin alapää lähellä apunosturia: laske kolonni takaisin ja nosta suoraan ylös',3.4);}
@@ -3953,14 +3979,15 @@ const PLN_TASKS=[
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=['vihreä','keltainen','punainen'];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-17 22:35').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-17 23:35').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
  const gy=plnGuys(d,c.s);if(gy.indexOf(c.y)<0)c.y=gy[0];const jb=plnJibs(d,c.s,c.y);if(jb.indexOf(c.jl)<0)c.jl=jb.indexOf(0)>=0?0:jb[0];
  const f=plnFam(c);if(!f.booms.some(b=>b.ti+':'+b.bi===c.bk)){c.bk=f.booms[f.booms.length-1].ti+':'+f.booms[f.booms.length-1].bi;}
  const [ti,bi]=c.bk.split(':').map(Number);const an=plnAngles(d,ti,bi);if(an.indexOf(c.ang)<0)c.ang=an[0];
- if(!d.hb.some(h=>h.capacity_t===c.hbc))c.hbc=95;const hb=d.hb.find(h=>h.capacity_t===c.hbc);c.falls=Math.max(1,Math.min(hb.max_lines,Math.round(c.falls||1)));if(['auto','ltm1095','ltm1160'].indexOf(c.aux)<0)c.aux='auto';return c;}
+ if(!d.hb.some(h=>h.capacity_t===c.hbc))c.hbc=95;const hb=d.hb.find(h=>h.capacity_t===c.hbc);c.falls=Math.max(1,Math.min(hb.max_lines,Math.round(c.falls||1)));if(['auto','ltm1095','ltm1160'].indexOf(c.aux)<0)c.aux='auto';
+ if(['auto','inv'].indexOf(c.apSd)<0)c.apSd='auto';if(['l','n','f'].indexOf(c.apDs)<0)c.apDs='n';if(['j','m','p'].indexOf(c.apAl)<0)c.apAl='m';return c;}   // apSd/apDs/apAl = apunosturin sijainti (jatko 5, a'')
 function plnDefaultCfg(){return plnFix({s:'T',y:0,jl:0,bk:'',ang:0,hbc:95,falls:6});}
 function plnCurEval(){const c=PLN.cfg,[ti,bi]=c.bk.split(':').map(Number),hb=PLN.d.hb.find(h=>h.capacity_t===c.hbc);return {ti:ti,bi:bi,hb:hb,ev:plnEvalAll(PLN.d,PLN.task,ti,bi,c.ang,hb,c.falls)};}
 function plnOptFor(task){if(!PLN.opts[task.id])PLN.opts[task.id]=plnOptimize(PLN.d,task);return PLN.opts[task.id];}
@@ -3988,7 +4015,7 @@ function plnBuildDom(){if(PLN.el)return;plnCss();const el=document.createElement
  '<div id="plAr"><label id="plAl">Kärkikulma</label><select id="plA"></select></div>'+
  '<label>Koukkupylpyrä</label><select id="plH"></select>'+
  '<label>Köysikerroin (köysiä pylpyrässä)</label><select id="plF"></select>'+
-  '<div id="plAuxr"><label>Apunosturi (tandem-nostot)</label><select id="plAux"></select><div class="nt">Tandem-nostoissa (kolonni, reaktori, tornin alaosa/keskiosa) apunosturi kantaa 60 % kuormasta. Valitse LTM 1095 "Syömähammas" tai LTM 1160 – tai jätä valinta automaatille. Jos valittu apunosturi ei riitä (taulukon 80 % raja), pääkoukun osuus kasvaa ja pisteistä vähennetään 30 p; vaativa tandem antaa lisäpisteitä (+10 / +20 p).</div></div>'+
+  '<div id="plAuxr"><label>Apunosturi (tandem-nostot)</label><select id="plAux"></select><label>Apunosturin paikka (kylki · etäisyys · pituussuunta)</label><div><select id="plApS"></select> <select id="plApD"></select> <select id="plApA"></select></div><div class="nt">Apunosturin paikka vaikuttaa sen työsäteeseen (suurempi säde = pienempi kantavuus): keskellä osan kylkeä säde on pienin; lähellä oleva paikka (3,4 m) pienentää sädettä, mutta 3D:ssä paikan pitää olla vapaa (muuten apunosturi asetetaan oletuspaikkaan). Huonompi paikka kuin oletus vähentää 10 p / vaikeustaso.</div><div class="nt">Tandem-nostoissa (kolonni, reaktori, tornin alaosa/keskiosa) apunosturi kantaa 60 % kuormasta. Valitse LTM 1095 "Syömähammas" tai LTM 1160 – tai jätä valinta automaatille. Jos valittu apunosturi ei riitä (taulukon 80 % raja), pääkoukun osuus kasvaa ja pisteistä vähennetään 30 p; vaativa tandem antaa lisäpisteitä (+10 / +20 p).</div></div>'+
  '<div class="nt" style="margin-top:6px">Vastapaino 204 t, kääntösektori 360°, tukijalat esitteen mukaisesti (12 × 12 m tähti): esitteen kuormitustaulukot pätevät vain tälle asetukselle, joten vastapainoa ja tukijalkaleveyttä ei voi vielä muuttaa.</div>'+
  '<div><span class="bt" id="plEv">✔ Arvioi kokoonpano</span><span class="bt g" id="plTry">▶ Kokeile nostoa</span><span class="bt g" id="plTryAll">▶▶ Kokeile koko työ</span><span class="bt" id="plRun" title="Selain ajaa valitun noston itse suunnitellulla kokoonpanolla: esimerkillinen simulaatio (tauko, nopeus, ohitus)">🏗 Suorita valittu nosto 3D:ssä</span><span class="bt" id="plRunAll" title="Selain ajaa koko työn itse suunnitellulla kokoonpanolla: esimerkillinen simulaatio (tauko, nopeus, ohitus)">🏗 Suorita koko työ 3D:ssä</span><span class="bt g" id="plDrive" title="Ohjaat valittua nostoa itse pelimaailmassa suunnitellulla kokoonpanolla">🕹 Aja itse: valittu nosto</span><span class="bt g" id="plDriveAll" title="Ohjaat koko työn itse pelimaailmassa suunnitellulla kokoonpanolla">🕹 Aja itse: koko työ</span><span class="bt g" id="plBack">← Valikkoon</span></div>'+
  '</div><div class="pr"><canvas id="plCv" width="760" height="470"></canvas><div class="box" id="plSum"></div>'+
@@ -3997,9 +4024,9 @@ function plnBuildDom(){if(PLN.el)return;plnCss();const el=document.createElement
  el.addEventListener('keydown',e=>e.stopPropagation());el.addEventListener('keyup',e=>e.stopPropagation());
  const q=id=>el.querySelector('#'+id);
  q('plT').onchange=()=>{PLN.task=PLN_TASKS.find(t=>t.id===q('plT').value)||PLN_TASKS[0];PLN.sel=0;PLN.anim=null;PLN.z=null;PLN.msg='';q('plScore').style.display='none';plnRefresh();};
- const onCfg=()=>{const c=PLN.cfg;c.s=q('plS').value;if(!q('plYr').hidden)c.y=+q('plY').value||c.y;c.jl=+q('plJ').value||0;c.bk=q('plB').value||c.bk;c.ang=+q('plA').value||0;c.hbc=+q('plH').value;c.falls=+q('plF').value;c.aux=q('plAux').value||'auto';
+ const onCfg=()=>{const c=PLN.cfg;c.s=q('plS').value;if(!q('plYr').hidden)c.y=+q('plY').value||c.y;c.jl=+q('plJ').value||0;c.bk=q('plB').value||c.bk;c.ang=+q('plA').value||0;c.hbc=+q('plH').value;c.falls=+q('plF').value;c.aux=q('plAux').value||'auto';c.apSd=q('plApS').value||'auto';c.apDs=q('plApD').value||'n';c.apAl=q('plApA').value||'m';
   PLN.anim=null;PLN.z=null;PLN.msg='';plnFix(c);q('plScore').style.display='none';plnRefresh();};
- ['plS','plY','plJ','plB','plA','plH','plF','plAux'].forEach(id=>q(id).onchange=()=>{if(id==='plS'){PLN.cfg.y=999;PLN.cfg.jl=-1;PLN.cfg.bk='';}if(id==='plY'){PLN.cfg.jl=-1;PLN.cfg.bk='';}if(id==='plJ'){PLN.cfg.bk='';}if(id==='plB'){PLN.cfg.ang=-1;}onCfg();});
+ ['plS','plY','plJ','plB','plA','plH','plF','plAux','plApS','plApD','plApA'].forEach(id=>q(id).onchange=()=>{if(id==='plS'){PLN.cfg.y=999;PLN.cfg.jl=-1;PLN.cfg.bk='';}if(id==='plY'){PLN.cfg.jl=-1;PLN.cfg.bk='';}if(id==='plJ'){PLN.cfg.bk='';}if(id==='plB'){PLN.cfg.ang=-1;}onCfg();});
  q('plEv').onclick=plnEvaluate;q('plTry').onclick=()=>plnTry(false);q('plTryAll').onclick=()=>plnTry(true);q('plBack').onclick=plnClose;q('plRun').onclick=()=>plrFromPlan(false,true);q('plRunAll').onclick=()=>plrFromPlan(true,true);q('plDrive').onclick=()=>plrFromPlan(false);q('plDriveAll').onclick=()=>plrFromPlan(true);
  PLN.q=q;}
 function plnFill(sel,items,val){sel.innerHTML='';for(const it of items){const o=document.createElement('option');o.value=it[0];o.textContent=it[1];sel.appendChild(o);}sel.value=String(val);}
@@ -4011,7 +4038,7 @@ function plnRefresh(){if(!PLN.d||!PLN.el)return;const q=PLN.q,d=PLN.d,c=PLN.cfg=
  plnFill(q('plB'),f.booms.map(b=>[b.ti+':'+b.bi,plnBoomLbl(b)]),c.bk);
  const [ti,bi]=c.bk.split(':').map(Number),an=plnAngles(d,ti,bi);q('plAr').style.display=jt?'':'none';q('plAl').textContent=jt==='NZF'?'Ristikkopuomin kärkikulma (taittokulma puomiin nähden)':'Teleskooppipuomin kulma (ristikkopuomi kiikkuu sen päässä)';plnFill(q('plA'),an.map(a=>[a,a+'°']),c.ang);
  plnFill(q('plH'),d.hb.map(h=>[h.capacity_t,h.capacity_t+' t ('+h.sheaves+' rullaa, enintään '+h.max_lines+' köyttä)']),c.hbc);
- const hb=d.hb.find(h=>h.capacity_t===c.hbc),fl=[];for(let i=1;i<=hb.max_lines;i++)fl.push([i,i+' köyttä – pylpyrän paino '+plnF(plnBlockW(hb,i),2)+' t']);plnFill(q('plF'),fl,c.falls);plnFill(q('plAux'),[['auto','Automaattinen (3D valitsee sopivan)'],['ltm1095','LTM 1095 "Syömähammas"'],['ltm1160','LTM 1160']],c.aux);q('plAuxr').style.display=PLN.task.lifts.some(l=>l.tandem)?'':'none';
+ const hb=d.hb.find(h=>h.capacity_t===c.hbc),fl=[];for(let i=1;i<=hb.max_lines;i++)fl.push([i,i+' köyttä – pylpyrän paino '+plnF(plnBlockW(hb,i),2)+' t']);plnFill(q('plF'),fl,c.falls);plnFill(q('plAux'),[['auto','Automaattinen (3D valitsee sopivan)'],['ltm1095','LTM 1095 "Syömähammas"'],['ltm1160','LTM 1160']],c.aux);plnFill(q('plApS'),[['auto','Oletuskylki'],['inv','Vastakkainen kylki']],c.apSd);plnFill(q('plApD'),[['l','Lähellä (3,4 m)'],['n','Normaali (4,9 m)'],['f','Kaukana (8 m)']],c.apDs);plnFill(q('plApA'),[['j','Jalan puolella'],['m','Keskellä'],['p','Nostoakselin puolella']],c.apAl);q('plAuxr').style.display=PLN.task.lifts.some(l=>l.tandem)?'':'none';
  q('plNote').textContent='Kuormitustaulukot: Liebherr LTM 1750-9.1 -esite (EN 13000, tuuli 9 m/s, vastapaino 204 t, 360°). Taulukosta luetaan kantavuus seuraavan suuremman säteen riviltä, ei interpoloida. Taakkaan lasketaan mukaan koukkupylpyrä ja nostovälineet. Puomin geometria on yksinkertaistettu sivukuva (nivel ~3,5 m, ei vaijereita/haruksia).';
  const ce=PLN.cur=plnCurEval(),ev=ce.ev;if(PLN.sel>=ev.lifts.length)PLN.sel=0;
  const w=ev.worst,col=PLN_COL[w];
@@ -4060,19 +4087,24 @@ function plnStop(R){const l=R.lift,st=R.st;if(st.reach===2)return {z:0,why:'Puom
 // TANDEMIN APUNOSTURI (jatko 4): pelaaja valitsee suunnittelunäkymässä apunosturin (cfg.aux: 'auto' = 3D valitsee, 'ltm1095' = LTM 1095 "Syömähammas", 'ltm1160' = LTM 1160). Laskenta (plrTdmHelper) on sama kuin 3D:ssä: apunosturi kantaa 60 % (kuormitus <= 80 % taulukosta), jos ei riitä, pääkoukun osuus kasvaa.
 // Pisteet (kevyesti, optimit ennallaan: plnScore ei muutu, lisäys vasta plnScoreFull:ssa): tandemin vaikeus keskiraskas +10 p / vaativa +20 p (kun nosto on ilmeinen onnistuva), pelaajan valitsema apunosturi joka EI riitä vaikka toinen riittäisi -30 p / tandem-nosto.
 const PLN_AUXN={ltm1095:'LTM 1095 "Syömähammas"',ltm1160:'LTM 1160'};
-function plnAuxCalc(R,aux){const lf=R&&R.lift;if(!lf||!lf.tandem||typeof plrTdmHelper!=='function'||typeof CRS==='undefined'||!CRS.apu_ltm1095||!CRS.apu_ltm1160||typeof KOL==='undefined')return null;
- try{const L=lf.h,Rd=lf.w/2,a=Math.round((L-KOL.TOP)*2)/2,rH=Math.hypot(a/2,Rd+4.9),SH0=0.6,m=lf.m;
+function plnAuxCalc(R,aux,cfg){const lf=R&&R.lift;if(!lf||!lf.tandem||typeof plrTdmHelper!=='function'||typeof CRS==='undefined'||!CRS.apu_ltm1095||!CRS.apu_ltm1160||typeof KOL==='undefined')return null;
+ try{const L=lf.h,Rd=lf.w/2,a=Math.round((L-KOL.TOP)*2)/2,ag=(cfg&&typeof plrAuxGeom==='function')?plrAuxGeom(a,Rd,{sd:cfg.apSd,ds:cfg.apDs,al:cfg.apAl}):null,rH=ag?ag.rH:Math.hypot(a/2,Rd+4.9),SH0=0.6,m=lf.m;
   const li=plrTdmHelper(m,rH,12.5,SH0,true).map(o=>({key:o.key,u:Math.round((m*(1-o.SHn)+0.95)/o.cap*100),SH:Math.round(o.SHn*100),ok:o.SHn<=SH0+1e-9})),ok=li.filter(o=>o.ok);
   const umin=ok.length?Math.min(...ok.map(o=>o.u)):0,df=!ok.length?'vaativa':umin<=60?'helppo':'keskiraskas';
   const man=aux==='ltm1095'||aux==='ltm1160',pick=man?li.find(o=>o.key===aux):(ok.length?ok.slice().sort((p,q)=>p.u-q.u)[0]:li.slice().sort((p,q)=>p.SH-q.SH)[0]);
-  return {li,ok,umin,df,pick,man,bad:!!(man&&pick&&!pick.ok&&ok.length>0)};}catch(e){return null;}}
+  return {li,ok,umin,df,pick,man,rH,def:ag?ag.def:true,ag,bad:!!(man&&pick&&!pick.ok&&ok.length>0)};}catch(e){return null;}}
 function plnAuxAdj(ev,c){c=c||PLN.cfg||{};let adj=0;const tx=[];if(!ev||ev.worst>=2)return {adj:0,txt:''};
- for(const R of ev.lifts){const a=plnAuxCalc(R,c.aux);if(!a)continue;const b=R.worst<2?(a.df==='vaativa'?20:a.df==='keskiraskas'?10:0):0,p=a.bad?-30:0;adj+=b+p;tx.push(R.lift.n+': '+a.df+(b?' +'+b+' p':'')+(p?', valittu apunosturi ei riitä '+p+' p':''));}
+ for(const R of ev.lifts){const a=plnAuxCalc(R,c.aux,c);if(!a)continue;
+  // jatko 5 (a''): apunosturin paikka – huonompi vaikeustaso kuin oletuspaikalla: -10 p / taso eikä vaikeusbonusta huonommasta paikasta (ei voi farmata huonolla paikalla); sama tai parempi paikka: bonus valitun paikan vaikeuden mukaan
+  const a0=a.def?a:(plnAuxCalc(R,c.aux,null)||a),rk={helppo:0,keskiraskas:1,vaativa:2},wr=Math.max(0,rk[a.df]-rk[a0.df]),dfE=wr?a0.df:a.df;
+  const b=R.worst<2?(dfE==='vaativa'?20:dfE==='keskiraskas'?10:0):0,pp=(R.worst<2&&wr)?-10*wr:0,p=a.bad?-30:0;adj+=b+p+pp;tx.push(R.lift.n+': '+a.df+(b?' +'+b+' p':'')+(pp?', apunosturin paikka huonompi kuin oletus '+pp+' p':'')+(p?', valittu apunosturi ei riitä '+p+' p':''));}
  return {adj,txt:tx.join('; ')};}
 function plnScoreFull(ev,opt){const sc=plnScore(ev,opt);if(sc<=0)return sc;return Math.max(100,sc+plnAuxAdj(ev).adj);}
-function plnAuxInfo(R){const A=plnAuxCalc(R,PLN.cfg&&PLN.cfg.aux);if(!A)return null;
+function plnAuxPosTxt(c){c=c||{};return (c.apSd==='inv'?'vastakkainen kylki':'oletuskylki')+', '+({l:'lähellä 3,4 m',f:'kaukana 8 m'}[c.apDs]||'normaali 4,9 m')+', '+({j:'jalan puolella',p:'nostoakselin puolella'}[c.apAl]||'keskellä');}
+function plnAuxInfo(R){const A=plnAuxCalc(R,PLN.cfg&&PLN.cfg.aux,PLN.cfg);if(!A)return null;
  try{const nm=k=>PLN_AUXN[k]||k,li=A.li,ok=A.ok;
   let s='<b>Tandem – apunosturi '+(A.man?'(pelaajan valinta: '+nm(A.pick.key)+')':'(automaattinen: 3D valitsee sopivan, nyt '+nm(A.pick.key)+')')+':</b> '+li.map(o=>nm(o.key)+': '+(o.ok?'riittää, kuormitus ~'+o.u+' %':'ei riitä 60/40-jaolla (1750 kantaisi ~'+o.SH+' %)')).join('; ')+'. Tandemin vaikeus: <b>'+A.df+'</b>'+(A.df==='keskiraskas'?' (+10 p)':A.df==='vaativa'?' (+20 p)':'')+(!ok.length?' – apunosturit ylikuormittuisivat 60/40-jaolla, pääkoukun osuus kasvaa ('+Math.min(...li.map(o=>o.SH))+' %) ja kuormitus nousee':'')+'.';
+  s+=' Apunosturin paikka: <b>'+(A.def?'oletus (osan kyljessä keskellä, 4,9 m)':plnAuxPosTxt(PLN.cfg))+'</b>, työsäde ~'+(A.rH||0).toFixed(1)+' m.';
   if(A.bad)s+=' <b style="color:#ff9a4d">Valittu apunosturi ei riitä (toinen riittäisi): pääkoukku joutuu kantamaan ~'+A.pick.SH+' % ja pisteistä vähennetään 30 p.</b>';
   if(R.needT!==undefined&&R.hmT!==undefined)s+=' Kallistuksen korkeusvara '+plnF(R.hmT)+' m'+(R.hmT<1?' (niukka)':'')+'.';
   return s;}catch(e){return null;}}
@@ -5152,7 +5184,7 @@ const simaClamp=(v,a)=>Math.max(-a,Math.min(a,v));
 function simaZero(){const I=SIMA.inp;I.slew=I.tele=I.luff=I.hoist=0;I.K=I.L=false;}
 function simaPrepare(auto){const S=SIMA;S.want=!!auto;S.on=false;S.paused=false;S.halt=null;S.ref=null;S.ovT=0;S.jump=0;S.fin=false;if(typeof PLN!=='undefined')PLN.hl=null;S.Q=null;S.st='';S.sub='';S.cur=-1;S.t=0;S.stT=0;S.speed=1;S.cam.init=false;S.rPrev=null;S.boost=false;S.log=[];simaZero();simaUIUpd(0,true);}
 function simaGo(st,sub){const S=SIMA;S.st=st;S.sub=sub||'';S.stT=0;S.okT=0;S.pgD=1e9;S.pgT=0;S.direct=false;S.tiltEnd=0;S.boost=false;S.yawDone=false;S.path=null;S.pi=0;S.log.push(st+(sub?'/'+sub:'')+'@'+S.t.toFixed(0));if(S.log.length>40)S.log.shift();}
-function simaStop(silent){const S=SIMA;const was=S.on||S.want;S.on=false;S.want=false;S.paused=false;S.halt=null;S.ref=null;S.Q=null;simaZero();if(S.rec)S.rec.stop();if(was&&!silent)say('Simulaatio lopetettu – ohjaat nyt itse',3);simaUIUpd(0,true);}
+function simaStop(silent){const S=SIMA;const was=S.on||S.want;if(S.on)simaCpSave();S.on=false;S.want=false;S.paused=false;S.halt=null;S.ref=null;S.Q=null;simaZero();if(S.rec)S.rec.stop();if(was&&!silent)say('Simulaatio lopetettu – ohjaat nyt itse',3);simaUIUpd(0,true);}
 const SIMA_NM=['vihreä','keltainen','punainen'];
 const SIMA_TIP={cap:'Valitse kokoonpano jonka kantavuus on suurempi tällä säteellä (toinen puomipituus tai kulma, taitto) tai pienennä työsädettä.',clr:'Valitse pidempi puomi tai kokoonpano jossa puomi on pystympänä, jotta taakan ja puomin väliin jää vähintään 1 m.',hgt:'Valitse pidempi puomi tai taitto (kärkikorkeus riittää), vähemmän köysikertoja tai pienempi pylpyrä.',rope:'Lisää köysikertoja tai vaihda isompi pylpyrä.'};
 // suunnittelun tarkistusrivi, johon pysähdys liittyy (nostot-taulukon sarake + arvot), jotta pelaaja näkee suoraan mistä keltainen/punainen kohta tulee
@@ -5163,11 +5195,11 @@ function simaRef(it,key){const Q=JOB.plr,R=Q&&Q.ev&&it&&Q.ev.lifts[it.pi];if(!R|
   rope:{c:8,col:'Köysi',s:Math.max(st.rope,st.blk),v:()=>'köysivoima '+F(R.pull)+' kN ('+Math.round(R.pu*100)+' % köyden kantavuudesta)'}};
  let k=key;if(!K[k]){k=null;let w=-1;for(const q of ['cap','clr','hgt','rope'])if(K[q].s>w){w=K[q].s;k=q;}}
  const o=K[k];return {i:it.pi,c:o.c,key:k,s:o.s,txt:'Suunnittelun tarkistusrivi: "'+R.lift.n+'", sarake "'+o.col+'" – '+o.v()+' ('+SIMA_NM[o.s]+(o.s===0?': suunnitelma ei näe ongelmaa, ero tulee 3D-fysiikasta: puomin taipuma, heilunta, tuuli':o.s===1?': pienet varat, juuri tämä keltainen kohta pysäytti simulaation':'')+'). '+SIMA_TIP[k]};}
-function simaHalt(msg,key,it){const S=SIMA;if(S.halt)return;S.halt=msg;S.ref=simaRef(it,key);if(S.ref)msg+='\n↳ '+S.ref.txt;S.paused=true;simaZero();say('⛔ Simulaatio pysähtyi\n'+msg,9);simaUIUpd(0,true);}
-function simaFinish(){const S=SIMA;if(S.rec)S.rec.stop();S.on=false;S.fin=true;S.paused=false;simaZero();
+function simaHalt(msg,key,it){const S=SIMA;if(S.halt)return;S.halt=msg;simaCpSave();S.ref=simaRef(it,key);if(S.ref)msg+='\n↳ '+S.ref.txt;S.paused=true;simaZero();say('⛔ Simulaatio pysähtyi\n'+msg,9);simaUIUpd(0,true);}
+function simaFinish(){const S=SIMA;simaCpSave();if(S.rec)S.rec.stop();S.on=false;S.fin=true;S.paused=false;simaZero();
  score=S.score0;gold=S.medals[0];silver=S.medals[1];bronze=S.medals[2];   // esimerkkisuorituksesta ei pisteitä
  say('✔ Simulaatio valmis – kaikki nostot tehty suunnitellulla kokoonpanolla (pisteitä ei lasketa).\nVoit palata suunnitteluun tai ajaa saman noston itse.',8);simaUIUpd(0,true);}
-function simaBegin(Q){const S=SIMA;S.Q=Q;S.cur=-1;S.t=0;S.stT=0;S.score0=score;S.medals=[gold,silver,bronze];S.off.x=0;S.off.z=0;S.sw=0;S.gr=2;S.rPrev=null;
+function simaBegin(Q){const S=SIMA;simaCpReset();S.Q=Q;S.cur=-1;S.t=0;S.stT=0;S.score0=score;S.medals=[gold,silver,bronze];S.off.x=0;S.off.z=0;S.sw=0;S.gr=2;S.rPrev=null;
  say('🏗 Automaattinen simulaatio alkaa: selain ajaa noston suunnitellulla kokoonpanolla.\nTauko, nopeus, ohitus ja lopetus ruudun yläreunan painikkeista.',6);}
 function simaGeo(){const ud=model.userData;ud.tip.getWorldPosition(_sv);ud.slew.getWorldPosition(_sa);return {tx:_sv.x,ty:_sv.y,tz:_sv.z,ax:_sa.x,az:_sa.z};}
 // puomin kärki kohti pistettä (tx,tz): kääntö + säde (luffi tai taitto), pehmeä nopeusrajoitus
@@ -5189,11 +5221,11 @@ function simaYaw(l,sl){const I=SIMA.inp;if(!l.sym||CR.load!==l)return true;const
 // napakoordinaattiruudukossa (kulma x säde nosturin akselin ympäri) leveyshaulla; suora väli jos näköyhteys vapaa. supportAt = pelin oma tukikorkeus (SUPS + muut kuormat).
 const SIMA_RM=2.5;   // reitin marginaali LICCON-säderajoista (m): LICCON lukitsee liikkeen rajalla, joten reitti pidetään vähintään näin kaukana (ennen 1,8 m)
 // radiaalinen kuljetus: jos säde muuttuu ja välillä ei ole esteitä, ensin säde (nykyisellä atsimuutilla, säteen marginaalin sisällä), sitten kääntö kaarena kohteen atsimuuttiin (kaari 20° välein) – ei kulmittaista suoraa jonka aikana säde ajautuu LICCON-rajalle
-function simaRadial(g,it,pts){const l=it.load,ax=g.ax,az=g.az,sP=CR.P,gP=pts[pts.length-1];if(!gP||pts.length!==1)return pts;
+function simaRadial(g,it,pts,cYo){const l=it.load,ax=g.ax,az=g.az,sP=CR.P,gP=pts[pts.length-1];if(!gP||pts.length!==1)return pts;
  const rS=Math.hypot(sP.x-ax,sP.z-az),rG=Math.hypot(gP.x-ax,gP.z-az),aS=Math.atan2(sP.z-az,sP.x-ax),aG=Math.atan2(gP.z-az,gP.x-ax),da=wrapA(aG-aS);
  if(Math.abs(rG-rS)<1.5||Math.abs(da)<0.4)return pts;
  const lo=PLR.on?PLR.rLo+SIMA_RM:3.5,hi=PLR.on?PLR.rHi-SIMA_RM:60;if(hi<=lo+1)return pts;
- const rT=Math.max(lo,Math.min(hi,rG)),cY=SIMA.carryY-1.0,clear=(x,z)=>supportAt(x,z,l)<=cY,P=(a,r)=>({x:ax+Math.cos(a)*r,z:az+Math.sin(a)*r});
+ const rT=Math.max(lo,Math.min(hi,rG)),cY=cYo!==undefined?cYo:SIMA.carryY-1.0,clear=(x,z)=>supportAt(x,z,l)<=cY,P=(a,r)=>({x:ax+Math.cos(a)*r,z:az+Math.sin(a)*r});
  const n1=Math.max(1,Math.ceil(Math.abs(rT-rS)));for(let k=1;k<=n1;k++){const q=P(aS,rS+(rT-rS)*k/n1);if(!clear(q.x,q.z))return pts;}
  const n2=Math.max(1,Math.ceil(Math.abs(da)*rT));for(let k=1;k<=n2;k++){const q=P(aS+da*k/n2,rT);if(!clear(q.x,q.z))return pts;}
  const out=[P(aS,rT)],nw=Math.floor(Math.abs(da)/0.35);for(let j=1;j<=nw;j++)out.push(P(aS+da*j/(nw+1),rT));out.push(gP);return out;}
@@ -5204,7 +5236,13 @@ function simaPath(g,it,hookY,gx,gz){const l=it.load,emp=hookY!==undefined,ax=g.a
  const near=(x,z)=>Math.hypot(x-sP.x,z-sP.z)<Rf*1.2+2||Math.hypot(x-gP.x,z-gP.z)<Rf*1.2+2;
  const okXY=(x,z)=>{const r=Math.hypot(x-ax,z-az);return r>=rMin-0.2&&r<=rMax+0.2&&(near(x,z)||free(x,z));};
  const los=(a,b)=>{const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/1.0));for(let k=0;k<=n;k++){if(!okXY(a.x+(b.x-a.x)*k/n,a.z+(b.z-a.z)*k/n))return false;}return true;};
- if(los(sP,gP))return [gP];
+ // jatko 5 (d): RADIAALINEN KULJETUS ESTEIDEN KIERROSSA: napakoordinaattireitti – siirto lineaarisesti (säde, kulma) -avaruudessa (nosturin luonnollinen liike: kääntö + säteen muutos), säde pysyy päätepisteiden välillä (ei oikaise sisäkautta säderajalle) ja kaarelle lisätään välipisteitä 0,3 rad välein; suora Cartesian-jana vain jos napareitti ei ole vapaa
+ const PS=SIMA.pstat||(SIMA.pstat={calls:0,polar:0,straight:0,direct:0,maxR:0,minR:1e9});PS.calls++;
+ const polLerp=(a,b)=>{const ra=Math.hypot(a.x-ax,a.z-az),rb=Math.hypot(b.x-ax,b.z-az),t0=Math.atan2(a.z-az,a.x-ax),dt=wrapA(Math.atan2(b.z-az,b.x-ax)-t0);return {ra,rb,t0,dt,n:Math.max(1,Math.ceil(Math.max(Math.abs(rb-ra),Math.abs(dt)*Math.max(ra,rb))/1.0))};};
+ const losP=(a,b)=>{const q=polLerp(a,b);for(let k=0;k<=q.n;k++){const f=k/q.n,r=q.ra+(q.rb-q.ra)*f,t=q.t0+q.dt*f;if(!okXY(ax+Math.cos(t)*r,az+Math.sin(t)*r))return false;}return true;};
+ const arcPts=(a,b)=>{const q=polLerp(a,b),nw=Math.max(0,Math.floor(Math.max(Math.abs(q.dt)/0.3,Math.abs(q.rb-q.ra)/8))),o=[];for(let j=1;j<=nw;j++){const f=j/(nw+1),r=q.ra+(q.rb-q.ra)*f,t=q.t0+q.dt*f;o.push({x:ax+Math.cos(t)*r,z:az+Math.sin(t)*r});}o.push(b);if(Math.abs(q.dt)*Math.max(q.ra,q.rb)>1.5)PS.polar++;else PS.straight++;PS.maxR=Math.max(PS.maxR,q.ra,q.rb);PS.minR=Math.min(PS.minR,q.ra,q.rb);return o;};
+ if(los(sP,gP)){PS.direct++;return [gP];}
+ if(losP(sP,gP))return arcPts(sP,gP);
  const nR=Math.max(2,Math.round((rMax-rMin)/1.5)+1),rm=(rMin+rMax)/2,nT=Math.min(240,Math.max(24,Math.ceil(2*Math.PI*Math.max(rm,5)/1.5))),dth=2*Math.PI/nT;
  const cx=(i,j)=>{const r=rMin+(rMax-rMin)*i/(nR-1),a=j*dth;return {x:ax+Math.cos(a)*r,z:az+Math.sin(a)*r};};
  const cell=(p)=>{const r=Math.hypot(p.x-ax,p.z-az);let a=Math.atan2(p.z-az,p.x-ax);if(a<0)a+=2*Math.PI;return [Math.max(0,Math.min(nR-1,Math.round((r-rMin)/(rMax-rMin)*(nR-1)))),Math.round(a/dth)%nT];};
@@ -5214,7 +5252,8 @@ function simaPath(g,it,hookY,gx,gz){const l=it.load,emp=hookY!==undefined,ax=g.a
  if(!found)return [gP];
  const cells=[];for(let k=gi*nT+gj,gd=0;k>=0&&gd<5000;k=prev[k],gd++)cells.push(k);cells.reverse();
  const pts=cells.map(k=>cx((k/nT)|0,k%nT));pts.push(gP);
- const out=[];let a=0;while(a<pts.length-1&&out.length<500){let b=pts.length-1;while(b>a+1&&!los(pts[a],pts[b]))b--;out.push(pts[b]);a=b;}
+ const out=[];let a=0;while(a<pts.length-1&&out.length<500){let b=pts.length-1,md=0;while(b>a+1){if(losP(pts[a],pts[b])){md=2;break;}if(los(pts[a],pts[b])){md=1;break;}b--;}
+  if(md===2){for(const w of arcPts(pts[a],pts[b]))out.push(w);}else{out.push(pts[b]);PS.straight++;}a=b;}
  return out;}
 function simaD(g,tx,tz){return Math.hypot(tx-g.tx,tz-g.tz);}
 // ohita vaihe: sijoittaa koukun/kuorman suoraan kohdalle
@@ -5276,7 +5315,7 @@ function simaTick0(dt){const S=SIMA;if(!S.want&&!S.on)return;const Q=JOB.plr;
   case 'approach':{const gp=ldGrab(l),top=gp.top,dxy=Math.hypot(CR.P.x-gp.x,CR.P.z-gp.z),hi=hy(top+5);
    if(S.sub==='raise'){if(CR.rope>hi+0.5)simaRope(hi,1.0);else simaGo('approach','move');break;}
    const tx=gp.x-S.off.x,tz=gp.z-S.off.z;
-   if(S.sub==='move'){if(!S.path){S.path=simaPath(g,it,Math.min(CR.hook.y,top+5)-0.5,gp.x,gp.z);S.pi=0;}
+   if(S.sub==='move'){if(!S.path){const hY=Math.min(CR.hook.y,top+5)-0.5;S.path=simaRadial(g,it,simaPath(g,it,hY,gp.x,gp.z),hY-1.0);S.pi=0;}   // jatko 5 (d): myös tyhjän koukun reitti on radiaalinen/napakoordinaattireitti
     if(dxy<S.pgD-0.5){S.pgD=dxy;S.pgT=S.stT;}   // etenemisvahti: ei etene 20 s -> ensin suora reitti, sitten koukku kuorman päälle kerralla
     if(S.stT-S.pgT>20&&dxy>1.5){if(!S.direct){S.direct=true;S.path=[{x:gp.x,z:gp.z}];S.pi=0;S.pgT=S.stT;S.pgD=dxy;}else{simaPlace(gp.x,gp.z,gp.top+5,false);simaGo('approach','move');break;}}
     const lastWp=S.pi>=S.path.length-1,wp=lastWp?{x:gp.x,z:gp.z}:S.path[S.pi];if(!lastWp&&Math.hypot(CR.P.x-wp.x,CR.P.z-wp.z)<2.5)S.pi++;
@@ -5333,7 +5372,24 @@ function simaCam(dt){const S=SIMA;if(!S.on||!S.cine||CR.tip||!model||!model.user
  const tgx=fx*0.8+g.tx*0.2,tgz=fz*0.8+g.tz*0.2,tgy=Math.max(groundH(fx,fz)+1,fy)+(CR.load?0:0.5);
  if(!S.cam.init){S.cam.p.set(cx,cy,cz);S.cam.t.set(tgx,tgy,tgz);S.cam.init=true;}
  else{const kp=1-Math.exp(-dt*1.1),kt=1-Math.exp(-dt*2.4);S.cam.p.x+=(cx-S.cam.p.x)*kp;S.cam.p.y+=(cy-S.cam.p.y)*kp;S.cam.p.z+=(cz-S.cam.p.z)*kp;S.cam.t.x+=(tgx-S.cam.t.x)*kt;S.cam.t.y+=(tgy-S.cam.t.y)*kt;S.cam.t.z+=(tgz-S.cam.t.z)*kt;}
+ S.camPlayOn=false;if(S.camPlay&&S.camSaved){S.camPlayOn=simaCpAt(S.camSaved,S.t,_cpP,_cpT);if(S.camPlayOn){S.cam.p.copy(_cpP);S.cam.t.copy(_cpT);}}   // jatko 5 (c'): tallennetun kamerapolun uudelleentoisto (sim-ajan mukaan); polun päätyttyä elokuvakamera jatkaa
+ if(!S.camPlayOn)simaCpAdd(S);
  cam.position.copy(S.cam.p);cam.lookAt(S.cam.t);}
+// ---------- kamerapolun tallennus + uudelleentoisto (jatko 5, c') ----------
+// Elokuvakameran paikka + kohde tallennetaan 0,25 s välein (sim-aika) muistiin; simulaation loppuessa/pysähtyessä polku talletetaan selaimen localStorageen (nosturi_kamerapolku_v1) ja voidaan viedä/ladata JSON-tiedostona. Uudessa ajossa nappi 'Kamerapolku' toistaa tallennetun polun sim-ajan mukaan (esim. videon uusinta samalla kuvauksella).
+const SIMA_CPK='nosturi_kamerapolku_v1',_cpP=new THREE.Vector3(),_cpT=new THREE.Vector3();
+SIMA.camRec={pts:[],last:-9,task:''};SIMA.camSaved=null;SIMA.camPlay=false;SIMA.camPlayOn=false;
+function simaCpTask(){return (typeof PLN!=='undefined'&&PLN.task&&PLN.task.id)||'';}
+function simaCpLoad(){try{const s=localStorage.getItem(SIMA_CPK);if(s){const o=JSON.parse(s);if(o&&o.v===1&&o.pts&&o.pts.length>2)SIMA.camSaved=o;}}catch(e){}}
+function simaCpReset(){SIMA.camRec={pts:[],last:-9,task:simaCpTask()};}
+function simaCpAdd(S){const R=S.camRec;if(S.t-R.last<0.25&&R.pts.length)return;R.last=S.t;const p=S.cam.p,t=S.cam.t,r=v=>Math.round(v*100)/100;R.pts.push([Math.round(S.t*10)/10,r(p.x),r(p.y),r(p.z),r(t.x),r(t.y),r(t.z)]);}
+function simaCpSave(){const R=SIMA.camRec;if(!R||R.pts.length<8)return false;let pts=R.pts;while(pts.length>6000)pts=pts.filter((q,i)=>i%2===0);
+ const o={v:1,task:R.task,area:(typeof AREA!=='undefined'?String(AREA):''),dur:pts[pts.length-1][0],n:pts.length,pts,saved:new Date().toISOString()};SIMA.camSaved=o;try{localStorage.setItem(SIMA_CPK,JSON.stringify(o));}catch(e){}return true;}
+function simaCpAt(o,t,P,T){const a=o&&o.pts;if(!a||a.length<2||t<a[0][0]||t>a[a.length-1][0])return false;let lo=0,hi=a.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(a[m][0]<=t)lo=m;else hi=m;}
+ const A=a[lo],B=a[hi],f=B[0]>A[0]?(t-A[0])/(B[0]-A[0]):0;P.set(A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f,A[3]+(B[3]-A[3])*f);T.set(A[4]+(B[4]-A[4])*f,A[5]+(B[5]-A[5])*f,A[6]+(B[6]-A[6])*f);return true;}
+function simaCpExport(){const o=SIMA.camSaved;if(!o){say('Ei tallennettua kamerapolkua – aja ensin simulaatio elokuvakameralla',3);return;}const b=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nosturi-kamerapolku.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);say('💾 Kamerapolku tallennettu: nosturi-kamerapolku.json ('+o.n+' pistettä, '+Math.round(o.dur)+' s)',4);}
+function simaCpImport(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!(o&&o.v===1&&Array.isArray(o.pts)&&o.pts.length>2&&o.pts[0].length===7))throw new Error('väärä muoto');SIMA.camSaved=o;try{localStorage.setItem(SIMA_CPK,JSON.stringify(o));}catch(e){}say('📂 Kamerapolku ladattu ('+o.n+' pistettä, '+Math.round(o.dur)+' s)',3);simaUIUpd(0,true);}catch(e){say('Kamerapolun lataus ei onnistunut: '+e.message,4);}};rd.readAsText(f);};inp.click();}
+simaCpLoad();
 // ---------- videotallennus (kameran kuva WebM-tiedostoksi; selaimen MediaRecorder) ----------
 function simaRec(){const S=SIMA;if(S.rec){S.rec.stop();return;}
  try{const cv=renderer.domElement,mt=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt||!cv.captureStream){say('Videon tallennus ei toimi tässä selaimessa',3);return;}
@@ -5351,7 +5407,7 @@ function simaUIBuild(){const S=SIMA;if(S.el)return;const el=document.createEleme
  for(const v of [1,2,4])mk('simaX'+v,()=>{S.speed=v;simaUIUpd(0,true);});
  mk('simaSkip',()=>simaSkip());mk('simaCam',()=>{S.cine=!S.cine;S.cam.init=false;simaUIUpd(0,true);});
  mk('simaStop',()=>{simaStop(false);});
- mk('simaRec',()=>simaRec());
+ mk('simaRec',()=>simaRec());mk('simaCamP',()=>{if(!S.camSaved){say('Ei tallennettua kamerapolkua',2.5);return;}S.camPlay=!S.camPlay;S.cam.init=false;simaUIUpd(0,true);});mk('simaCamS',()=>simaCpExport());mk('simaCamL',()=>simaCpImport());
  mk('simaPlan',()=>{const rf=S.ref;simaStop(true);if(rf&&typeof PLN!=='undefined'){PLN.sel=rf.i;PLN.hl={i:rf.i,c:rf.c};PLN.msg='⛔ 3D-simulaatio pysähtyi tähän nostoon. '+rf.txt;}else if(typeof PLN!=='undefined')PLN.hl=null;const m=document.getElementById('menuB');if(m&&m.onclick)m.onclick();setTimeout(()=>{if(typeof plnOpen==='function')plnOpen();},50);});
  mk('simaClose',()=>{S.fin=false;S.halt=null;S.ref=null;simaUIUpd(0,true);});}
 function simaUIUpd(dt,force){const S=SIMA;if(!S.el&&!(S.want||S.on||S.fin||S.halt))return;simaUIBuild();const el=S.el;
@@ -5363,10 +5419,10 @@ function simaUIUpd(dt,force){const S=SIMA;if(!S.el&&!(S.want||S.on||S.fin||S.hal
  if(S.on&&CR.state==='ready'){const ld=CR.load,deg=licSlew();$s('simaV').textContent='Kuormitus '+Math.round(CR.util)+' % · säde '+f1(CR.radius)+' m · puomi '+Math.round(CR.luff*180/Math.PI)+'° · kääntö '+deg+'° · kuorma '+(ld?f1(ld.mass)+' t':'–')+(ld&&BM.d<30?' · väli puomiin '+f1(Math.max(0,BM.d))+' m':'');}else $s('simaV').textContent=S.fin?'Pisteitä ei lasketa esimerkkisuorituksesta.':'';
  $s('simaH').textContent=S.halt||'';$s('simaR').textContent=S.ref?'↳ '+S.ref.txt:'';
  const show=(id,on)=>{$s(id).style.display=on?'':'none';};
- show('simaPause',run);show('simaX1',run);show('simaX2',run);show('simaX4',run);show('simaSkip',run);show('simaCam',run);show('simaRec',run||!!S.rec);show('simaStop',S.on||S.want||!!S.halt);show('simaPlan',true);show('simaClose',S.fin||!!S.halt);
+ show('simaPause',run);show('simaX1',run);show('simaX2',run);show('simaX4',run);show('simaSkip',run);show('simaCam',run);show('simaRec',run||!!S.rec);show('simaCamP',run&&S.cine&&!!S.camSaved);show('simaCamS',(run||S.fin||!!S.halt)&&!!S.camSaved);show('simaCamL',run||S.fin||!!S.halt);show('simaStop',S.on||S.want||!!S.halt);show('simaPlan',true);show('simaClose',S.fin||!!S.halt);
  $s('simaPause').textContent=S.paused?'▶ Jatka':'⏸ Tauko';for(const v of [1,2,4]){const b=$s('simaX'+v);b.textContent='×'+v;b.style.background=S.speed===v?'#3b6ea5':'#24384f';}
- $s('simaSkip').textContent='⏭ Ohita vaihe';$s('simaCam').textContent=S.cine?'🎥 Kamera: elokuva':'🎥 Kamera: oma';$s('simaStop').textContent='⏹ Lopeta · aja itse';$s('simaPlan').textContent=S.ref?'📐 Suunnitteluun (näytä tarkistusrivi)':'📐 Suunnitteluun';$s('simaRec').textContent=S.rec?'⏹ Lopeta video':'⏺ Tallenna video';$s('simaClose').textContent='✖ Sulje';}
-setTimeout(()=>{if(window.TA){window.TA.sima=SIMA;window.TA.simaSkip=simaSkip;window.TA.simaHalt=simaHalt;window.TA.simaRef=simaRef;window.TA.licSlew=licSlew;}},0);
+ $s('simaSkip').textContent='⏭ Ohita vaihe';$s('simaCam').textContent=S.cine?'🎥 Kamera: elokuva':'🎥 Kamera: oma';$s('simaStop').textContent='⏹ Lopeta · aja itse';$s('simaPlan').textContent=S.ref?'📐 Suunnitteluun (näytä tarkistusrivi)':'📐 Suunnitteluun';$s('simaRec').textContent=S.rec?'⏹ Lopeta video':'⏺ Tallenna video';$s('simaCamP').textContent=S.camPlay?'🎞 Kamerapolku: toistetaan tallennettu'+(S.camPlayOn?'':' (päättyi)'):'🎞 Kamerapolku: uusi (tallentuu)';$s('simaCamS').textContent='💾 Tallenna kamerapolku';$s('simaCamL').textContent='📂 Lataa kamerapolku';$s('simaClose').textContent='✖ Sulje';}
+setTimeout(()=>{if(window.TA){window.TA.sima=SIMA;window.TA.simaFn={cam:simaCam,camera:()=>cam,stop:simaStop,path:simaPath,radial:simaRadial,geo:simaGeo,cpAt:simaCpAt,cpSave:simaCpSave,cpLoad:simaCpLoad,cpAdd:simaCpAdd};window.TA.simaSkip=simaSkip;window.TA.simaHalt=simaHalt;window.TA.simaRef=simaRef;window.TA.licSlew=licSlew;}},0);
 
 // ==== 69-zsuoritus.js ====
 // ==== NOSTOSUUNNITTELU osa (c): suunnitelman SUORITUS pelimaailmassa (LTM 1750) ====
@@ -5525,19 +5581,24 @@ function plrTdmFix(it){const K=it.K,l=it.load;l.h=K.L;l.mesh.position.y=it.slot.
 function plrTdmDims(lf){const L=lf.h,R=lf.w/2,a=Math.round((L-KOL.TOP)*2)/2;return {L,R,a,slg:lf.sl+(L-a)};}   // nostoakselit a = L - 3 m, nostoliinat: koukku osan yläreunan yläpuolella lf.sl kuten suunnittelussa
 function plrTdmMl(taskId,lf){const d=plrTdmDims(lf),R=d.R;d.rad=plrKind(taskId,lf)==='tower';return {mesh:null,kind:plrKind(taskId,lf)==='tower'?'tower':taskId==='kolonni'?'column':'vessel',round:true,hx:R+0.3,hz:R+0.3,sl:[[0,R+0.6,0],[0,-(R+0.6),0]],lane:true,tandem:d};}
 function plrTdmYaw(it,W){const sp=it.pick,w0=W(sp.u,sp.v),w1=W(sp.u-sp.tu,sp.v-sp.tv);return Math.atan2(w1.z-w0.z,w1.x-w0.x);}   // jalka -> pää (maailman kulma); jalka on kaistan +t-päässä, pää (3 m) -t-päässä
+// APUNOSTURIN SIJAINTI (jatko 5, a''): pos = {sd:'auto'|'inv' (kylki: oletus / vastakkainen), ds:'l'|'n'|'f' (sivuetäisyys osan kyljestä 3,4 / 4,9 / 8,0 m), al:'j'|'m'|'p' (paikka osan pituussuunnassa: jalan puolella / keskellä / nostoakselin puolella)}. Apunosturi seisoo kohdassa p (nostoakselista jalan suuntaan) ja d (sivusiirto); etäisyys jalan nostokorviin kallistuksen alussa on hypot(a-p, d) ja pystyssä (jalka nostoakselin alla) hypot(p, d) -> tarvittava apunosturin säde rH = suurempi näistä (oletus: p = a/2, d = R + 4,9 -> sama kuin ennen). Sama laskenta suunnittelunäkymässä (plnAuxCalc).
+function plrAuxGeom(a,R,pos){pos=pos||{};const d=R+({l:3.4,n:4.9,f:8.0}[pos.ds]||4.9),p=a*({j:0.68,m:0.5,p:0.32}[pos.al]||0.5),rS=Math.hypot(a-p,d),rE=Math.hypot(p,d);return {d,p,sg:pos.sd==='inv'?-1:1,rS,rE,rH:Math.max(rS,rE),def:(!pos.sd||pos.sd==='auto')&&(!pos.ds||pos.ds==='n')&&(!pos.al||pos.al==='m')};}
+// vapaa tila apunosturille (tukijalkojen ala ~8,4 x 8,4 m): ei rakennusta/vettä/tietä, tasainen maa, ei telineitä tai muita osia
+function plrAuxFree(hp){try{let g0=1e9,g1=-1e9;for(const [dx,dz] of [[0,0],[3.8,0],[-3.8,0],[0,3.8],[0,-3.8],[3.8,3.8],[-3.8,3.8],[3.8,-3.8],[-3.8,-3.8]]){const x=hp.x+dx,z=hp.z+dz;if(hitBuilding(x,z))return 'rakennus';if(inWater(x,z))return 'vesi';const g=groundH(x,z);g0=Math.min(g0,g);g1=Math.max(g1,g);if(supportAt(x,z,null)>g+0.5)return 'este';}if(g1-g0>1.3)return 'rinne';return null;}catch(e){return null;}}
 // apunosturin valinta: kuormitus <= 80 % taulukosta, jos ei riitä, pääkoukun osuutta (SH) kasvatetaan
 function plrTdmHelper(m,rH,hTip,SH0,list,pref){const out=[];for(const key of ['ltm1095','ltm1160']){const cs=CRS['apu_'+key],D=Math.hypot(rH-1.0,hTip-3.0),Lb=Math.max(cs.L0,Math.min(cs.L0+cs.Lt,D)),cap=cs.cap(rH,Lb),maxTail=0.8*cap-0.45-0.5;out.push({key,cap,SHn:Math.max(SH0,1-maxTail/m)});}
  if(list)return out;   // list: kaikki ehdokkaat (suunnittelunäkymän apunosturi-info, plnAuxInfo)
  const ok=out.filter(o=>o.SHn<=SH0+1e-9),pf=pref&&out.find(x=>x.key===pref),o=pf||(ok.length?ok[Math.floor(Math.random()*ok.length)]:out.slice().sort((p,q)=>p.SHn-q.SHn)[0]);   // pref = pelaajan valitsema apunosturi (cfg.aux); jos ei riita, paakoukun osuus (SH) kasvaa
  return {key:o.key,SH:Math.min(0.92,Math.round(o.SHn*100)/100),cap:o.cap};}
 function plrTdmCreate(it,W){const lf=it.lf,ml=it.ml,td=ml.tandem,sp=it.pick,{L,R,a,slg}=td,m=lf.m,yawP=it.yawP,th=sp.th*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),gP=groundH(sp.x,sp.z),A0y=gP+KOL.Hc+R,dx=Math.cos(yawP),dz=Math.sin(yawP);
- const pxu=td.rad?-sn*sp.hs:c,pxv=td.rad?c*sp.hs:sn,hp=W(sp.u+sp.tu*a/2+pxu*(R+4.9),sp.v+sp.tv*a/2+pxv*(R+4.9)),rH=Math.hypot(a/2,R+4.9),SH0=Math.round((0.58+0.05*Math.random())*100)/100,pk=plrTdmHelper(m,rH,12.5,SH0,false,PLR.auxPref||null),tag=(ml.kind==='tower'?'T-':ml.kind==='column'?'C-':'R-')+(20+Math.floor(Math.random()*60));
+ const pxu=td.rad?-sn*sp.hs:c,pxv=td.rad?c*sp.hs:sn,ag=plrAuxGeom(a,R,PLR.auxPos),hpA=W(sp.u+sp.tu*a/2+pxu*(R+4.9),sp.v+sp.tv*a/2+pxv*(R+4.9)),hpP=ag.def?hpA:W(sp.u+sp.tu*ag.p+ag.sg*pxu*ag.d,sp.v+sp.tv*ag.p+ag.sg*pxv*ag.d),posWhy=ag.def?null:plrAuxFree(hpP),posOk=!posWhy,hp=posOk?hpP:hpA,rH=posOk?ag.rH:Math.hypot(a/2,R+4.9),SH0=Math.round((0.58+0.05*Math.random())*100)/100,pk=plrTdmHelper(m,rH,12.5,SH0,false,PLR.auxPref||null),tag=(ml.kind==='tower'?'T-':ml.kind==='column'?'C-':'R-')+(20+Math.floor(Math.random()*60));
  const K={m,L,R,a,SH:pk.SH,g0:gP,A0y,Hc:KOL.Hc,key:pk.key,hTip:12.5,rH,psi:0,share:pk.SH,free:false,vert:false,rel:0,hu:0,tail:0,tag,sub:'tilt',hx:hp.x,hz:hp.z};
  const outer=new THREE.Group(),colG=new THREE.Group(),col=ml.kind==='tower'?plrMkTowerLying(L,R,a,tag,m):klMakeColumn(L,R,a,tag,m);col.position.x=-a;colG.add(col);colG.position.set(0,R/2,0);outer.add(colG);ml.mesh=outer;
  const l=addLoad({name:lf.n+' ('+jt1(lf.m)+' t)',mass:m*pk.SH,mesh:outer,h:R,hx:R+0.3,hz:R+0.3,x:sp.x,y:A0y-R/2,z:sp.z,yaw:yawP,sym:Math.PI*2,damp:0.28,wind:0.015,grab:2.6,rig:lf.rig,sl:ml.sl});l.slg=slg;l.bmShape=()=>klShape(K);Object.assign(K,{load:l,colG,outer});
  const cg=klMakeCradles(L,R,a);cg.position.set(sp.x-dx*a,gP,sp.z-dz*a);cg.rotation.y=-yawP;jobAdd(cg);K.cradle=addSup({kind:'kcradle',x:sp.x+dx*(L/2-a),z:sp.z+dz*(L/2-a),yaw:yawP,hx:L/2,hz:R,top:gP+KOL.Hc},null);
  K.H=klBuildHelper({C:{x:hp.x,z:hp.z},yaw:yawP+Math.PI,uH:0,vH:0},pk.key);K.H.released=false;
- {const s=labelSpr('Apunosturi '+(pk.key==='ltm1160'?'LTM 1160-5.1':'LTM 1095-5.1 ”Syömähammas”')+' – '+(PLR.auxPref?'valittu':'automaatti'),1.0,0);s.position.set(hp.x,13.5,hp.z);jobAdd(s);K.helpLab=s;}
+ K.auxPos={def:ag.def,ok:posOk,why:posWhy,rH:Math.round(rH*10)/10,d:Math.round(ag.d*10)/10,p:Math.round(ag.p*10)/10,sg:ag.sg};if(!posOk)say('Apunosturin valittu paikka ei ole vapaa ('+posWhy+') – apunosturi asetettiin oletuspaikkaan osan kylkeen',4);
+ {const s=labelSpr('Apunosturi '+(pk.key==='ltm1160'?'LTM 1160-5.1':'LTM 1095-5.1 "Syömähammas"')+' – '+(PLR.auxPref?'valittu':'automaatti')+(ag.def||!posOk?'':' · paikka valittu'),1.0,0);s.position.set(hp.x,13.5,hp.z);jobAdd(s);K.helpLab=s;}
  it.K=K;it.load=l;plrTdmUpd(it,0,true);return l;}
 // kuvakohtainen päivitys: kallistus (nostoakselin korkeus -> kulma psi), kuorman jako, vaiheet lift(tilt) -> unhook -> lift(carry); apunosturi seuraa (kolHelper)
 function plrTdmUpd(it,dt,init){const K=it.K,l=it.load,p=l.mesh.position,att=!!l.att,Q=JOB.plr,cur=!!Q&&Q.lifts[Q.cur]===it;
@@ -5573,7 +5634,7 @@ function setupSuoritus(){if(vk!=='ltm1750')return false;const Q0=PLR.pend;if(!Q0
  for(const noTw of twT&&!PLR.noFb?[false,true]:[false]){let nTry=0;PLR.tdmFall=noTw;for(const S of sites){if(nTry++>=8)break;PLR.why='';if(setupSuoritus1(Q0,task,S,noTw))return true;}}PLR.tdmFall=false;return false;}   // tornin osien tandem-kaista on pitkä: jos mikään 8 työmaasta ei riitä, torni nostetaan pystynostoina (PLR.tdmFall)   // pitkä tandem-kaista ei välttämättä mahdu joka työmaalle -> kokeillaan useampaa
 function setupSuoritus1(Q0,task,S,noTw){
  K17.full=true;K17.box=[1,1,1,1];K17.pl=1;K17.pp=1;K17.cw=K17NS;K17.hook=1;K17.ready=true;CR.cwAtt=true;CR.cwY=CWA;CR.rodBot=CWA+CWH/2;CR.balOn=false;
- const C={x:S.C.x,z:S.C.z},yaw=S.yaw,K={C,yaw},W=(u,v)=>klW(K,u,v),sx=(LTMO.ltm1750&&LTMO.ltm1750.slewX)||0,g0=groundH(C.x,C.z),cfg=plrCfgFrom(Q0.cfg),auxP=(PLR.auxPref=(Q0.cfg&&Q0.cfg.aux&&Q0.cfg.aux!=='auto')?Q0.cfg.aux:null);
+ const C={x:S.C.x,z:S.C.z},yaw=S.yaw,K={C,yaw},W=(u,v)=>klW(K,u,v),sx=(LTMO.ltm1750&&LTMO.ltm1750.slewX)||0,g0=groundH(C.x,C.z),cfg=plrCfgFrom(Q0.cfg),auxP=(PLR.auxPref=(Q0.cfg&&Q0.cfg.aux&&Q0.cfg.aux!=='auto')?Q0.cfg.aux:null);PLR.auxPos=(Q0.cfg&&(Q0.cfg.apSd||Q0.cfg.apDs||Q0.cfg.apAl))?{sd:Q0.cfg.apSd||'auto',ds:Q0.cfg.apDs||'n',al:Q0.cfg.apAl||'m'}:null;   // jatko 5 (a''): apunosturin SIJAINTI pelaajan valinnan mukaan
  const lifts=(Q0.all?task.lifts.slice():[task.lifts[Q0.sel||0]]).map(lf=>noTw&&lf.tandem?Object.assign({},lf,{tandem:false}):lf);
  // paikat: kaikki varastot ja asennuskohdat ovat työsäteellä r kääntöakselin ympärillä (u,v = työmaan koordinaatit, kääntöakseli u = sx)
  const pads=[[-6.2,-6.2],[6.2,-6.2],[-6.2,6.2],[6.2,6.2]],used=[],D=Math.PI/180;
