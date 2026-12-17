@@ -33,7 +33,7 @@ CDN:stä, joten käynnistys vaatii nettiyhteyden. Toimii tietokoneella ja puheli
 ## LTM 1750-9.1 ja kokoaminen apunosturilla
 
 LTM 1750 (max 750 t, 52 m teleskooppipuomi, 9 akselia, vastapaino max 204 t) ajetaan työmaalle kuljetuskunnossa ilman
-tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Jokainen 1750-keikka alkaa kokoamisella**:
+tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Kokoamiskeikka alkaa kokoamisella** (1750:llä on kaksi keikkatyyppiä: kokoaminen + raskas nosto ja kolonnin tandemnosto):
 
 1. 1750 rullaa merkitylle pystytyspaikalle. Sen vieressä odottaa valmiiksi tuettu **apunosturi** (LTM 1095-5.1 ”Syömähammas”
    tai LTM 1160-5.1 – ei koskaan LTM 1060), ja pelaaja siirtyy apunosturin ohjaamoon. Apunosturi seisoo valitulle nosturille sopivalla paikalla: powerpackin (23,6 t) nosto on noin 85-90 % kuormitus (1095: ~12,7 m säde, 1160: ~20,5 m).
@@ -55,6 +55,29 @@ tukijalkapalkkeja, pohjalaattaa, powerpackia ja vastapainoja. **Jokainen 1750-ke
 
 Pelin kuormitustaulukko 1750:lle: noin 215 t / 12 m täydellä vastapainolla, skaalattuna asennetun vastapainon mukaan
 (pohjalaatta + powerpack + levyt, yhteensä noin 115 t). Taulukko on yksinkertaistettu pelimalli, ei valmistajan virallinen taulukko.
+
+## Kolonnin tandemnosto (LTM 1750 + apunosturi)
+
+LTM 1750:n toinen keikkatyyppi (arvotaan kokoamiskeikan kanssa, molemmilla alueilla; Porvoossa jalostamon/teollisuusalueen työmaille, Raahessa
+terästehtaan ja sataman teollisuusalueille). Tässä keikassa 1750 on **valmiiksi koottu** (kaikki tukijalkapalkit, powerpack ja täysi 204 t vastapaino
+ovat paikallaan), joten ei kokoamisosuutta. Vain LTM 1750 on pelaajan nosturi; apunosturi (LTM 1160-5.1 tai 1095-5.1 ”Syömähammas”, valitaan
+kuormitustaulukosta sen mukaan, kumpi kantaa alapään osuuden) on **automaatti**, joka seuraa pelaajan nostoa.
+
+1. Pitkä pystykolonni (36–46 m, halkaisija 2,7–3,6 m, **70–110 t**, kuormitustaulukosta mitoitettu) makaa kahdella kuljetustelineellä (kyltit,
+   VAARA-kyltti, asentajat). Ankkuripulttijalusta (betonipylväs + 12 pulttia) on 1750:n työsäteellä (~15–16 m) ja merkitty keltaisella renkaalla.
+2. Pelaaja tukee 1750:n (T), nostaa puomin pystyyn (kärki yli ~35 m, tarvittava puomin kärkikorkeus näkyy HUD:ssa) ja kiinnittää koukun (G)
+   kolonnin **nostoakseleihin** (n. 70 % pituudesta alapäästä). Alapäässä on **apunosturin tukisilmukat** (köysi + valjaat).
+3. Kun vinssi nostaa (nuoli ↓), kolonni kääntyy pystyyn: nostoakselin nousu h antaa kallistuksen sin(ψ) = h / (a − R). Kuorma jakautuu
+   tasapainon mukaan **noin 60 % 1750:lle ja 40 % apunosturille** (nostoakselin ja painopisteen momenttivarret). Apunosturi seuraa alapäätä
+   (puomi kääntyy, nousee ja teleskoopit automaattisesti) ja LICCON näyttää 1750:n kuormitusosuuden (noin 45 % alussa), HUD myös apunosturin osuuden ja käyttöasteen.
+4. Viimeisen ~15° aikana apunosturi **laskee alapään** ja 1750 ottaa 100 % kuormasta (kuormitus noin 55–85 % valitulla säteellä). Kun kolonni roikkuu pystyssä,
+   asentajat **irrottavat apuköyden** (7 s, H nopeuttaa) ja apunosturin koukku nousee puomin kärkeen.
+5. Pelaaja vie roikkuvan kolonnin jalustalle (K/L kääntää: 12 pultin kuvio, ±15° riittää), laskee hitaasti ja irrottaa koukun (G). Sijoitustoleranssi
+   0,45 m / 8° / 0,3 m. Asentajat kiristävät ankkuripultit ja mutterit (14 s) – keikka valmis. Merkinantaja ohjaa radiolla.
+
+Fysiikka: kolonni on tavallinen nosturikoodin heiluva kuorma (ripustuspiste = nostoakseli); kallistus ja massaosuus lasketaan joka ruudulla nostoakselin korkeudesta
+(src/69-kolonni.js), apunosturi käyttää omaa 1095/1160-mallia (makeModel) ilman LR-kokoamiskoneiston tilaa, puomin asento ratkaistaan käänteiskinematiikalla.
+Jos apunosturin kuormitus ylittää 100 % (kolonnin alapää vedetty liian kauas), peli varoittaa. Savutesti: test/kolonni_smoke.js (+ test/smoke.js).
 
 ## Muut keikat
 
