@@ -106,6 +106,16 @@ Muuntajan mitat (tankki, säleiköt, bushingit) skaalautuvat massan mukaan; vanh
 tarkistetaan vapaaksi rakennuksista, säiliöistä, teistä, vedestä ja nosturin omasta alasta. Tiedostot: `src/69-muuntaja.js` (+ koukut 65-jobs.js, 66-jobs2.js,
 67-radio.js, 69-reaktori.js, 90-frame.js). Savutesti: `test/muuntaja_smoke.js` (+ `test/smoke.js`, kind 'muuntaja').
 
+## Nostosuunnittelu (LTM 1750-9.1, osa b)
+Valikon nappi **📐 Nostosuunnittelu** (näkyy kun LTM 1750 on valittu; osoite `?plan=1` avaa suoraan). Erillinen suunnittelunäkymä ilman ajoa:
+- **Data**: `data/ltm1750_charts.json` (kaikki 108 esitteen kuormitustaulukkoa, 32 233 kantavuussolua, s. 26-112) tiivistetään build.mjs:ssä tiedostoon `data/ltm1750_plan.json` (~330 kt), joka ladataan vasta suunnittelunäkymää avattaessa.
+- **Haku** (`src/69-nostosuunnittelu.js`, `plnCap`): järjestelmä (T/TY/TNZF/TYNZF/TN/TYVEN/TYV2EN/TYV23EN), Y-kulma, ristikkopuomin pituus, teleskooppipuomin pituus, kärkikulma (NZF 0/10/20/38°, N-puomin kulma 84/76/66°) + säde -> kantavuus. Luetaan **seuraavan suuremman säteen riviltä** (ei interpolointia, kuten esitteessä); tyhjä solu = ei sallittu. T 16,3 m:n "vain taakse" -sarake jätetään pois. Esitteen taulukot pätevät vain vastapainolle 204 t / 360° / EN 13000, joten vastapainoa ja tukijalkaleveyttä ei voi vielä valita (R2-kohta).
+- **Geometria**: puomin sivukuva (nivel 1,45 m kääntökeskiön takana, ~3,5 m korkealla; arvio) ratkaistaan työsäteelle: T/TY pelkkä puomi, NZF taittokulma, N kiikkuva ristikkopuomi. Kärkikorkeus + väli puomiin (puomin keskiviiva miinus puolipaksuus 0,8/0,7 m, taipumavara 0,8 % puomin pituudesta) lasketaan nostettavan osan laatikosta.
+- **Tarkistukset** (vihreä/keltainen/punainen): kuormitus (taakka + nostovälineet + pylpyrä <= kantavuus; keltainen > 85 %), väli puomiin (>= 1 m; punainen < 0,3 m), koukkukorkeus (osa + vaijerit + pylpyrä + 1,5 m A2B), köysivoima (taakka / köydet x 9,81 <= 142 kN) ja pylpyrän kantavuus. Pylpyrän paino riippuu köysikertoimesta (arvio esitteen painovaihtoehdoista).
+- **Pisteet**: 200 p kun ei punaisia + 800 p x (pienin täysin vihreä kokoonpano / oma koko)^2, -60 p / keltainen nosto, punaisella 0. Kokoonpanon koko = puomien pituudet + järjestelmän lisäosat (Y, V-jatkeet) + pylpyrä + köydet. Pienin riittävä / vihreä kokoonpano etsitään kaikista taulukoista (~3 000-30 000 vaihtoehtoa, ~0,2 s). Parhaat pisteet tallentuvat selaimeen.
+- **Tehtävät**: tuulimylly 80 m (3 MW) ja 55 m (1,5 MW) (tornin 3 osaa, naselli, napa), kolonnin pystytys + putkisillan palkki, reaktorin asennus. **Kokeile nostoa** animoi noston sivukuvassa ja pysähtyy ensimmäiseen esteeseen (ylikuorma, köysi, törmäys, korkeus).
+- Rajaukset: puomin harukset/V-jatkeet, roottorin lavat, vastapaino/VarioBase, tuuli ja nostokorkeuskaaviot (vektorikäyrät) eivät ole mukana; kolonni/reaktori ovat yhden nosturin nostoina (ei tandem). Tarkistus: `node test/plan_check.mjs`.
+
 ## Muut keikat
 
 Kontti, huoltokatos, siilo, ontelolaatat, kattoristikot, kiuas ja palju (sokkonosto), rekka ojasta, joulukuusi, työveneen
