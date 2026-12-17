@@ -83,7 +83,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading">Ladataan karttaa…</div><div id="osmattr">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 01:51 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
+<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 02:00 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
 <p>Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas sekä Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera, M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> kokoamiskeikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1095 Syömähammas tai LTM 1160): ohjaat sitä ja nostat 1750:n neljä tukijalkapalkkia (2 × 4,9 t ja 2 × 4,6 t) kylkiin, pohjalaatan (11 t), powerpackin (23,6 t), vastapainolevyt (10 t, pinotaan powerpackiin) ja koukkupylpyrän (5,35 t) paikalleen rekoista. T kääntää tukijalkapalkit tähdeksi (12 × 12 m). Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %! Toinen 1750-keikka on <b>kolonnin tandemnosto</b>: 1750 on valmiiksi koottu (vastapaino 204 t), makaava 70–110 t kolonni nostetaan nostoakseleista (n. 60 %) ja automaattinen apunosturi (LTM 1160 tai Syömähammas) pitää alapäätä – kun nostat, kolonni kääntyy pystyyn. Apuköysi irrotetaan, kolonni viedään jalustalle ja asentajat kiristävät ankkuripultit. Kolmas 1750-keikka on <b>muuntajan vaihto</b>: 1750 on valmiiksi koottu, asentajat irrottavat vanhan voimamuuntajan, nostat sen (60–90 t, neljä köyttä nostokorvakkeista) purkualustalle ja sitten uuden lavetilta perustukselle (toleranssi 0,3 m / 5°, lasku alle 0,3 m/s). Muuntajan vaihto on keikka myös muille nostureille: LTM 1060 ≈ 8–10 t, Syömähammas ≈ 14–18 t, LTM 1160 ≈ 25–35 t.</p>
@@ -112,7 +112,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue"};
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent='Ladataan karttaa: '+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 01:51')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 02:00')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -3489,10 +3489,10 @@ function mnFree(B,yw,G,cr){
 // radii of the three spots (foundation, pad, trailer) from the crane's slew centre P0
 function mnRadii(P0,B,yw,G){const a=mnW(B,yw,0,0),b=mnW(B,yw,0,-G.Zs),c=mnW(B,yw,0,G.Zs),f=p=>Math.hypot(p.x-P0.x,p.z-P0.z);const rF=f(a),rO=f(b),rN=f(c);return {rF,rO,rN,max:Math.max(rF,rO,rN)};}
 function mnFind(G){const t0=performance.now();const sites=mnSites(60);const CL=V.len/2,sx=(LTMO[vk]&&LTMO[vk].slewX)||0;
- for(const c of sites){if(performance.now()-t0>3500)break;const S=craneStand({x:c.x,y:c.y,h:c.h},[0,-3,3]);if(!S)continue;const P0={x:S.x+Math.cos(S.h)*sx,z:S.y+Math.sin(S.h)*sx},cr={x:S.x,z:S.y,yaw:S.h,hx:CL+2,hz:6.2};
+ for(const c of sites){if(performance.now()-t0>5000)break;const S=craneStand({x:c.x,y:c.y,h:c.h},[0,-3,3]);if(!S)continue;const P0={x:S.x+Math.cos(S.h)*sx,z:S.y+Math.sin(S.h)*sx},cr={x:S.x,z:S.y,yaw:S.h,hx:CL+2,hz:6.2};
   const cand=[];for(let rho=9;rho<=17;rho+=1.5)for(let k=0;k<24;k++){const a=k/24*Math.PI*2,bx=S.x+Math.cos(a)*rho,bz=S.y+Math.sin(a)*rho;
    for(let q=0;q<4;q++){const yw=S.h+q*Math.PI/2,rr=mnRadii(P0,{x:bx,z:bz},yw,G);if(rr.max>16.2||rr.max<12.2)continue;cand.push({sc:Math.abs(rr.max-14.2)+Math.random()*1.5,B:{x:bx,z:bz},yw,rr});}}
-  cand.sort((a,b)=>a.sc-b.sc);let n=0;for(const q of cand){if(n++>80)break;if(mnFree(q.B,q.yw,G,cr))return Object.assign({S,c,P0,road:{x:S.x,y:S.y,h:S.h},zone:c.zone,name:c.name},q);}}
+  cand.sort((a,b)=>a.sc-b.sc);let n=0;for(const q of cand){if(n++>45)break;if(mnFree(q.B,q.yw,G,cr))return Object.assign({S,c,P0,road:{x:S.x,y:S.y,h:S.h},zone:c.zone,name:c.name},q);}}
  return null;}
 // LTM 1750: open R-frame site (69-zk1750.js), the yard sits on the working circle on the road side (v < 0); pads at +-Zs along the frame's u axis
 function mnFind1750(G){const sites=k17Sites();if(!sites.length)return null;const sx=(LTMO.ltm1750&&LTMO.ltm1750.slewX)||0;const order=sites.slice().sort(()=>Math.random()-0.5);
