@@ -83,7 +83,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading">Ladataan karttaa…</div><div id="osmattr">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 10:59 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
+<div id="menu"><h1>Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px">versio 2026-12-17 11:41 · nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</div>
 <p>Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas sekä Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, B ohita osa (LTM 1750 -kokoaminen: seuraava osa siirtyy itsestään paikalleen, pisteet pienenevät), N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera (ohjaamonäkymässä kamera seuraa koukkua; hiiren veto = katsele, V = keskitä koukkuun), M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> kokoamiskeikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1095 Syömähammas tai LTM 1160): ohjaat sitä ja nostat 1750:n neljä tukijalkapalkkia (2 × 4,9 t ja 2 × 4,6 t) kylkiin, pohjalaatan (11 t), powerpackin (23,6 t), vastapainolevyt (10 t, pinotaan powerpackiin) ja koukkupylpyrän (5,35 t) paikalleen rekoista. T kääntää tukijalkapalkit tähdeksi (12 × 12 m). Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %! Toinen 1750-keikka on <b>kolonnin tandemnosto</b>: 1750 on valmiiksi koottu (vastapaino 204 t), makaava 70–110 t kolonni nostetaan nostoakseleista (n. 60 %) ja automaattinen apunosturi (LTM 1160 tai Syömähammas) pitää alapäätä – kun nostat, kolonni kääntyy pystyyn. Apuköysi irrotetaan, kolonni viedään jalustalle ja asentajat kiristävät ankkuripultit. Kolmas 1750-keikka on <b>muuntajan vaihto</b>: 1750 on valmiiksi koottu, asentajat irrottavat vanhan voimamuuntajan, nostat sen (60–90 t, neljä köyttä nostokorvakkeista) purkualustalle ja sitten uuden lavetilta perustukselle (toleranssi 0,3 m / 5°, lasku alle 0,3 m/s). Muuntajan vaihto on keikka myös muille nostureille: LTM 1060 ≈ 8–10 t, Syömähammas ≈ 14–18 t, LTM 1160 ≈ 25–35 t.</p>
@@ -113,7 +113,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue"};
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent='Ladataan karttaa: '+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 10:59')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-17 11:41')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -3876,21 +3876,23 @@ function plnScore(ev,opt){if(ev.worst>=2)return 0;const ref=opt&&opt.green?opt.g
 // Tehtävät: lift = {id,n,m taakka t,w leveys m,h korkeus m,z0 asennuskorkeus (osan alareuna) m,sl vaijerit/vaakapalkki koukusta osan yläreunaan m,rig nostovälineiden paino t,r työsäde kääntökeskiöstä m}
 const PLN_TASKS=[
  {id:'tuuli80',n:'Tuulimyllyn kasaus, napakorkeus 80 m (3 MW)',lvl:'vaikea',
-  d:'Pystytä 80 m tuulimylly kolmesta tornin osasta, nasellista ja navasta. Vain yksi nosturikokoonpano koko työhön: raskain nosto ja suurin korkeus ratkaisevat. Torni kaatuu puomiin, jos osa ei mahdu puomin ja tornin väliin.',
+  d:'Pystytä 80 m tuulimylly kolmesta tornin osasta, nasellista, navasta ja roottorin lavasta (yksi 28 m:n lapa mallina). Lapa nostetaan VAAKAAN traverssilla: pitkä ja kapea osa makaa maassa säteen suuntaisena ja se käännetään ilmassa (K/L) poikittaiseksi eli kohtisuoraan puomia vastaan, jotta se ei osu puomiin. Vain yksi nosturikokoonpano koko työhön: raskain nosto ja suurin korkeus ratkaisevat.',
   lifts:[
   {id:'a',n:'Tornin alaosa',m:52,w:4.4,h:26,z0:0.5,sl:4,rig:1.4,r:20},
   {id:'b',n:'Tornin keskiosa',m:40,w:4.0,h:26,z0:26.5,sl:4,rig:1.2,r:20},
   {id:'c',n:'Tornin yläosa',m:28,w:3.5,h:25.5,z0:52.5,sl:3.5,rig:1.0,r:20},
   {id:'d',n:'Naselli',m:66,w:5.0,h:3.6,z0:78,sl:3.2,rig:1.5,r:20},
-  {id:'e',n:'Napa (roottorin runko)',m:30,w:4.2,h:4.2,z0:78,sl:3.0,rig:1.0,r:20}]},
+  {id:'e',n:'Napa (roottorin runko)',m:30,w:4.2,h:4.2,z0:78,sl:3.0,rig:1.0,r:20},
+  {id:'f',n:'Roottorin lapa (vaakaan, traversi)',m:9,w:3.6,h:2.4,z0:78.6,sl:4.2,rig:1.6,r:20,len:28,trav:5}]},
  {id:'tuuli55',n:'Tuulimyllyn kasaus, napakorkeus 55 m (1,5 MW)',lvl:'keskitaso',
-  d:'Pienempi tuulimylly: kolme tornin osaa, naselli ja napa. Pienin riittävä kokoonpano on selvästi kevyempi kuin 80 m:n myllyssä.',
+  d:'Pienempi tuulimylly: kolme tornin osaa, naselli, napa ja roottorin lapa (20 m, vaakaan traverssilla, käännetään ilmassa poikittaiseksi). Pienin riittävä kokoonpano on selvästi kevyempi kuin 80 m:n myllyssä.',
   lifts:[
   {id:'a',n:'Tornin alaosa',m:34,w:3.4,h:18,z0:0.5,sl:3.5,rig:1.0,r:16},
   {id:'b',n:'Tornin keskiosa',m:26,w:3.0,h:18,z0:18.5,sl:3.5,rig:1.0,r:16},
   {id:'c',n:'Tornin yläosa',m:17,w:2.6,h:17.5,z0:36.5,sl:3.0,rig:0.8,r:16},
   {id:'d',n:'Naselli',m:48,w:4.2,h:3.2,z0:54,sl:3.0,rig:1.2,r:16},
-  {id:'e',n:'Napa (roottorin runko)',m:18,w:3.4,h:3.6,z0:54,sl:2.8,rig:0.8,r:16}]},
+  {id:'e',n:'Napa (roottorin runko)',m:18,w:3.4,h:3.6,z0:54,sl:2.8,rig:0.8,r:16},
+  {id:'f',n:'Roottorin lapa (vaakaan, traversi)',m:5.5,w:2.8,h:1.9,z0:54.4,sl:3.8,rig:1.2,r:16,len:20,trav:4}]},
  {id:'kolonni',n:'Kolonnin pystytys ja putkisillan palkki',lvl:'keskitaso',
   d:'Nosta pystyyn 38 m:n kolonni ankkuripulteille yhdellä nosturilla ja asenna sen jälkeen 12 m:n putkisillan palkki. Kolonni on pitkä ja ohut: tarkista väli puomiin.',
   lifts:[
@@ -3908,7 +3910,7 @@ const PLN_TASKS=[
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=['vihreä','keltainen','punainen'];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-17 10:59').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-17 11:41').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -3972,7 +3974,7 @@ function plnRefresh(){if(!PLN.d||!PLN.el)return;const q=PLN.q,d=PLN.d,c=PLN.cfg=
  q('plSum').innerHTML='<b style="color:'+col+'">'+(w===2?'● Nosto EI onnistu tällä kokoonpanolla':w===1?'● Nosto onnistuu, mutta varat ovat pienet':'● Kaikki nostot onnistuvat hyvällä varalla')+'</b><br>Kokoonpano: '+plnCfgTxt(c)+'<br>Kokoonpanon koko (pienempi = parempi): <b>'+plnF(ev.cost)+'</b> · punaisia nostoja '+ev.red+', keltaisia '+ev.yellow;
  let h='<tr><th></th><th>Nosto</th><th>Säde</th><th>Taakka + koukku</th><th>Kantavuus</th><th>Kuorma</th><th>Väli puomiin</th><th>Kärki / tarve</th><th>Köysi</th></tr>';
  ev.lifts.forEach((r,i)=>{const l=r.lift,st=r.st,cell=(x,k)=>'<td><span class="dot" style="background:'+PLN_COL[k]+'"></span>'+x+'</td>';
-  h+='<tr class="lf'+(i===PLN.sel?' sel':'')+'" data-i="'+i+'"><td><span class="dot" style="background:'+PLN_COL[r.worst]+'"></span></td><td><b>'+l.n+'</b><br><span style="opacity:.65">'+plnF(l.m)+' t · '+plnF(l.h)+' m @ '+plnF(l.z0)+' m</span></td><td>'+plnF(l.r)+' m</td><td>'+plnF(r.mTot)+' t</td>'+
+  h+='<tr class="lf'+(i===PLN.sel?' sel':'')+'" data-i="'+i+'"><td><span class="dot" style="background:'+PLN_COL[r.worst]+'"></span></td><td><b>'+l.n+'</b><br><span style="opacity:.65">'+plnF(l.m)+' t · '+plnF(l.h)+' m @ '+plnF(l.z0)+' m'+(l.len?' · pituus '+plnF(l.len)+' m, traversi '+plnF(l.trav)+' m':'')+'</span></td><td>'+plnF(l.r)+' m</td><td>'+plnF(r.mTot)+' t</td>'+
   cell(r.cap===undefined?'–':plnF(r.cap)+' t',st.cap)+cell(r.util===undefined?'–':Math.round(r.util*100)+' %',st.cap)+cell(r.clr===undefined?'–':plnF(r.clr)+' m',st.clr)+cell(r.H===undefined?'ei ulotu':plnF(r.H)+' / '+plnF(r.need)+' m',Math.max(st.hgt,st.reach))+cell(plnF(r.pull,0)+' kN ('+Math.round(r.pu*100)+' %)',Math.max(st.rope,st.blk))+'</tr>';});
  q('plTb').innerHTML=h;q('plTb').querySelectorAll('tr.lf').forEach(tr=>tr.onclick=()=>{PLN.sel=+tr.dataset.i;PLN.anim=null;PLN.z=null;plnRefresh();});
  const R=ev.lifts[PLN.sel];q('plMsg').innerHTML='<b>'+R.lift.n+':</b> '+(R.msg.length?R.msg.map(m=>'<div class="ms">• '+m+'</div>').join(''):'<div class="ms" style="color:#3fbf4f">Ei huomautettavaa: kuormitus, väli puomiin, koukkukorkeus ja köysi ovat kunnossa.</div>')+(PLN.msg?'<div class="ms" style="color:#ffd400;margin-top:6px">'+PLN.msg+'</div>':'');
@@ -3993,7 +3995,9 @@ function plnDraw(){const cv=PLN.cv;if(!cv||!PLN.cur)return;const ctx=cv.getConte
   if(pts.length>2){ctx.strokeStyle='#d96b1c';ctx.lineWidth=Math.max(3,sc*1.2);ctx.beginPath();ctx.moveTo(X(pts[1][0]),Z(pts[1][1]));ctx.lineTo(X(pts[2][0]),Z(pts[2][1]));ctx.stroke();}
   ctx.lineCap='butt';const zl=PLN.z===null?l.z0:PLN.z,hookY=zl+l.h+l.sl,blkTop=hookY+R.bh;
   ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(g.tip[0]),Z(g.tip[1]));ctx.lineTo(X(l.r),Z(blkTop));ctx.stroke();
-  ctx.fillStyle='#444';ctx.fillRect(X(l.r-0.8),Z(blkTop),sc*1.6,sc*R.bh);ctx.strokeStyle='#555';ctx.beginPath();ctx.moveTo(X(l.r),Z(hookY));ctx.lineTo(X(l.r-l.w/2),Z(zl+l.h));ctx.moveTo(X(l.r),Z(hookY));ctx.lineTo(X(l.r+l.w/2),Z(zl+l.h));ctx.stroke();
+  ctx.fillStyle='#444';ctx.fillRect(X(l.r-0.8),Z(blkTop),sc*1.6,sc*R.bh);ctx.strokeStyle='#555';ctx.beginPath();
+ if(l.trav){const by=zl+l.h+Math.min(2.0,l.sl*0.5);ctx.moveTo(X(l.r),Z(hookY));ctx.lineTo(X(l.r),Z(by));ctx.moveTo(X(l.r),Z(by));ctx.lineTo(X(l.r),Z(zl+l.h));ctx.stroke();ctx.fillStyle='#e6b800';ctx.fillRect(X(l.r)-sc*0.45,Z(by)-sc*0.3,sc*0.9,sc*0.6);ctx.strokeRect(X(l.r)-sc*0.45,Z(by)-sc*0.3,sc*0.9,sc*0.6);ctx.fillStyle='#222';ctx.font='11px sans-serif';ctx.fillText('traversi ('+plnF(l.trav)+' m) ja '+plnF(l.len)+' m lapa poikittain (kuva päästä)',X(l.r)+sc*1.2,Z(by)+4);}
+ else{ctx.moveTo(X(l.r),Z(hookY));ctx.lineTo(X(l.r-l.w/2),Z(zl+l.h));ctx.moveTo(X(l.r),Z(hookY));ctx.lineTo(X(l.r+l.w/2),Z(zl+l.h));ctx.stroke();}
   ctx.fillStyle=PLN_COL[R.worst]+'cc';ctx.strokeStyle='#111';ctx.lineWidth=1.5;ctx.fillRect(X(l.r-l.w/2),Z(zl+l.h),sc*l.w,sc*l.h);ctx.strokeRect(X(l.r-l.w/2),Z(zl+l.h),sc*l.w,sc*l.h);
   if(R.at&&PLN.z===null){ctx.strokeStyle=PLN_COL[R.st.clr];ctx.lineWidth=2;ctx.beginPath();const bx=Math.max(l.r-l.w/2,Math.min(l.r+l.w/2,R.at[0])),bz=Math.max(l.z0,Math.min(l.z0+l.h,R.at[1]));ctx.moveTo(X(R.at[0]),Z(R.at[1]));ctx.lineTo(X(bx),Z(bz));ctx.stroke();
    ctx.fillStyle='#111';ctx.font='bold 12px sans-serif';ctx.fillText('väli '+plnF(R.clr)+' m',X(R.at[0])-62,Z(R.at[1])+4);}
@@ -5092,7 +5096,8 @@ function plrColumns(){const P=PLR,t=P.t,idx=a=>t.c.findIndex(c=>c[0]===P.bi&&c[1
  return [idx(P.ang)];}
 function plrLimits(){const P=PLR,t=P.t;let lo=0,hi=999;for(const ci of plrColumns()){const R=plrColRange(t,ci);lo=Math.max(lo,R.lo);hi=Math.min(hi,R.hi);}P.rLo=lo;P.rHi=hi;}
 // LICCON-kantavuus (t) säteellä r: SAMA taulukko kuin nostosuunnittelussa (pienempi kahdesta vierekkäisestä kulmasarakkeesta NZF-taitolla)
-function plrCapR(r){const P=PLR;let v=1e9;for(const ci of plrColumns())v=Math.min(v,plrColCap(P.t,ci,r));return v;}
+function plrCapR(r){const P=PLR,cols=plrColumns();if(cols.length<2)return cols.length?plrColCap(P.t,cols[0],r):1e9;   // NZF-taitto kulmasarakkeiden välillä: kantavuus interpoloidaan lineaarisesti kulman mukaan (kuten LICCON), ei enää pienempää sarakkeista
+ const c0=plrColCap(P.t,cols[0],r),c1=plrColCap(P.t,cols[1],r);if(c0<=0.2||c1<=0.2)return Math.min(c0,c1);const a0=P.t.c[cols[0]][1],a1=P.t.c[cols[1]][1],w=a1===a0?0:Math.max(0,Math.min(1,(P.delta-a0)/(a1-a0)));return c0+(c1-c0)*w;}
 {const c0=CRS.ltm1750.cap;CRS.ltm1750.cap=(r,L)=>PLR.on?plrCapR(r):c0(r,L);}
 // ---------- puomin lisäosat: adapteri/V-jatke (suora) + ristikkopuomi (NZF: kulma alaspäin, N: kiikkuu) ----------
 function plrRigOff(ud){if(!ud)return;if(ud.kjibT&&ud.tip){ud.kjibT.p.add(ud.tip);ud.tip.position.copy(ud.kjibT.pos);}
@@ -5136,10 +5141,23 @@ function plrLiccon(){const P=PLR;if(!P.on)return '';const row=(k,v)=>'<div class
  let h=row('Kokoonp.',P.s+(P.y?' Y'+P.y+'°':'')+' · '+f1(P.main)+(P.add?'+'+f1(P.add):'')+' m');
  if(P.jibMode==='fix')h+=row('Taitto',Math.round(P.delta)+'° ('+P.angs[0]+'–'+P.angs[P.angs.length-1]+'°) · NZF '+f1(P.jl)+' m');
  else if(P.jibMode==='luff')h+=row('Taitto',deg(P.jibG)+'° · N '+f1(P.jl)+' m · puomi '+P.ang+'°');
+ if(P.jibMode==='fix'&&plrColumns().length>1)h+=row('Kantavuus','interpoloitu kulmien välillä');
  return h+row('Taulukon säde',f1(P.rLo)+'–'+f1(P.rHi)+' m')+row('Pylpyrä',P.hb.capacity_t+' t · '+P.falls+' k.');}
 // ---------- mallit ----------
-function plrKind(taskId,lf){if(taskId.indexOf('tuuli')===0)return lf.id==='d'?'nacelle':lf.id==='e'?'hub':'tower';if(taskId==='kolonni')return lf.id==='a'?'column':'beam';return 'vessel';}
-function plrMkLoad(taskId,lf){const kind=plrKind(taskId,lf),g=new THREE.Group(),yel=stdM(0xf2c200,{roughness:0.5}),dk=stdM(0x2b2f33,{roughness:0.8});const R=lf.w/2,h=lf.h;let round=true,hx=R,hz=R;const sl=[];
+function plrKind(taskId,lf){if(taskId.indexOf('tuuli')===0)return lf.id==='d'?'nacelle':lf.id==='e'?'hub':lf.id==='f'?'blade':'tower';if(taskId==='kolonni')return lf.id==='a'?'column':'beam';return 'vessel';}
+// roottorin lapa: pitkä, kapea osa, local x = pituus, origo = painopiste (juuri -L/3, kärki +2L/3); traversi (vaakapalkki) + 2 nostoliinaa + kannatinhihnat; sl = silmukat traversin päissä
+function plrMkBlade(lf){const g=new THREE.Group(),L=lf.len,ca=L/3,cb=L*2/3,N=16,H=lf.h,cm=lf.w,T=lf.trav,wh=stdM(0xf1f3f3,{roughness:0.42,metalness:0.1}),rd=stdM(0xc62828,{roughness:0.5}),yel=stdM(0xf2c200,{roughness:0.5}),dk=stdM(0x2b2f33,{roughness:0.8});
+ const rootL=L*0.07,thF=t=>t<0.2?H*(1-0.6*t/0.2):Math.max(0.14,0.4*H*(1-0.85*(t-0.2)/0.8)),chF=t=>t<0.2?H*0.95+(cm-H*0.95)*(t/0.2):cm*(1-0.88*((t-0.2)/0.8));
+ const root=new THREE.Mesh(new THREE.CylinderGeometry(H*0.5,H*0.5,rootL,20),stdM(0xd7dadb,{roughness:0.5,metalness:0.3}));root.rotation.z=Math.PI/2;root.position.x=-ca+rootL/2;g.add(root);
+ const fl=new THREE.Mesh(new THREE.CylinderGeometry(H*0.56,H*0.56,0.14,20),dk);fl.rotation.z=Math.PI/2;fl.position.x=-ca;g.add(fl);
+ for(let i=0;i<N;i++){const s0=rootL+(L-rootL)*i/N,s1=rootL+(L-rootL)*(i+1)/N,t=((s0+s1)/2-rootL)/(L-rootL);mkBox(g,Math.max(0.1,(s1-s0)*1.04),thF(t),chF(t),-ca+(s0+s1)/2,0,0,t>0.9?rd:wh);}
+ const by=H/2+2.0;mkBox(g,T,0.32,0.5,0,by,0,yel);
+ for(const sx of [-1,1]){const x=sx*T/2,t=(ca+x-rootL)/(L-rootL),top=thF(t)/2,len=by-top;mkBox(g,0.08,len,0.08,x,top+len/2,0,dk);mkBox(g,0.9,0.14,chF(t)*0.7,x,top+0.04,0,dk);}
+ for(const sx of [-1,1])mkBox(g,0.5,0.3,0.5,sx*(T/2+0.25),by,0,yel);
+ for(const x of [-ca*0.55,cb*0.5])mkBox(g,0.5,0.22,Math.max(1.0,cm*0.6),x,-H/2+0.11,0,stdM(0x8a6a3c,{roughness:0.95}));   // alustapuut
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ return {mesh:g,kind:'blade',round:false,hx:cb,hz:cm/2,sl:[[-T/2,0,2.0],[T/2,0,2.0]],blade:true,ca:ca,cb:cb};}
+function plrMkLoad(taskId,lf){if(plrKind(taskId,lf)==='blade')return plrMkBlade(lf);const kind=plrKind(taskId,lf),g=new THREE.Group(),yel=stdM(0xf2c200,{roughness:0.5}),dk=stdM(0x2b2f33,{roughness:0.8});const R=lf.w/2,h=lf.h;let round=true,hx=R,hz=R;const sl=[];
  const lugs=(rr,y)=>{for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;mkBox(g,0.5,0.35,0.3,Math.cos(a)*rr,y,Math.sin(a)*rr,yel);}};
  if(kind==='tower'||kind==='column'||kind==='vessel'){const col=kind==='tower'?0xe9ebec:kind==='column'?0xc3c9ce:0x9aa4ad,m=stdM(col,{roughness:0.45,metalness:kind==='tower'?0.15:0.55});
   const Rt=kind==='tower'?R*0.84:R,ch=kind==='vessel'?h-R*0.9:h,cyl=new THREE.Mesh(new THREE.CylinderGeometry(Rt,R,ch,32),m);cyl.castShadow=true;g.add(cyl);
@@ -5157,6 +5175,9 @@ function plrMkLoad(taskId,lf){const kind=plrKind(taskId,lf),g=new THREE.Group(),
  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return {mesh:g,kind,round,hx,hz,sl};}
 function plrMkStub(taskId,lf,kind,hx,hz){const g=new THREE.Group(),H=Math.max(0.2,lf.z0),conc=stdM(0xa9a59c,{roughness:0.95}),steel=stdM(0x6b7480,{roughness:0.6,metalness:0.4}),wh=stdM(0xe9ebec,{roughness:0.5,metalness:0.15}),yel=stdM(0xf2c200);
  const round=kind==='tower'||kind==='column'||kind==='vessel'||kind==='hub';
+ if(kind==='blade'){const base=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.6,0.7,24),conc);base.position.y=0.35;g.add(base);const mast=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.8,H,16),steel);mast.position.y=H/2;g.add(mast);
+  for(let y=6;y<H-1;y+=6){const rg=new THREE.Mesh(new THREE.TorusGeometry(0.78-0.25*y/H,0.07,6,16),yel);rg.rotation.x=Math.PI/2;rg.position.y=y;g.add(rg);}
+  mkBox(g,3.2,0.3,1.7,0,H-0.15,0,yel);mkBox(g,0.4,0.9,1.7,-1.4,H-0.6,0,steel);mkBox(g,0.4,0.9,1.7,1.4,H-0.6,0,steel);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return g;}
  if(H<=1.05){const rr=Math.min(4.2,lf.w/2+1.0);if(round){const c=new THREE.Mesh(new THREE.CylinderGeometry(rr,rr,H,36),conc);c.position.y=H/2;c.receiveShadow=true;g.add(c);for(let k=0;k<12;k++){const a=k/12*Math.PI*2;mkBox(g,0.14,0.45,0.14,Math.cos(a)*lf.w*0.4,H+0.2,Math.sin(a)*lf.w*0.4,yel);}}else mkBox(g,hx*2+1.2,H,hz*2+1.2,0,H/2,0,conc);}
  else if(taskId.indexOf('tuuli')===0){const R=Math.max(1.0,lf.w/2*0.96),c=new THREE.Mesh(new THREE.CylinderGeometry(R*0.9,R,H,32),wh);c.position.y=H/2;c.castShadow=true;g.add(c);const base=new THREE.Mesh(new THREE.CylinderGeometry(R+0.8,R+0.8,0.6,32),conc);base.position.y=0.3;g.add(base);
   const tr=new THREE.Mesh(new THREE.TorusGeometry(R*0.9+0.03,0.09,6,32),stdM(0x7a828a));tr.rotation.x=Math.PI/2;tr.position.y=H-0.05;g.add(tr);}
@@ -5173,31 +5194,41 @@ function setupSuoritus(){if(vk!=='ltm1750')return false;const Q0=PLR.pend;if(!Q0
  // paikat: kaikki varastot ja asennuskohdat ovat työsäteellä r kääntöakselin ympärillä (u,v = työmaan koordinaatit, kääntöakseli u = sx)
  const pads=[[-6.2,-6.2],[6.2,-6.2],[-6.2,6.2],[6.2,6.2]],used=[],D=Math.PI/180;
  const ring=c=>{const a=[c];for(let d=3;d<=180;d+=3)a.push(c-d,c+d);return a;};
- const spot=(r,rad,ths0)=>{const ths=ths0.concat(ring(ths0[0]));const dbg=PLR.dbg={ang:0,veh:0,pad:0,used:0,bld:0,ok:0,r,rad,sx};for(let thd of ths){if(thd<-180)thd+=360;if(!((thd<=-5&&thd>=-178)||(thd>=8&&thd<=75))){dbg.ang++;continue;}const th=thd*D,u=sx+r*Math.cos(th),v=r*Math.sin(th);if(Math.abs(u)<13&&Math.abs(v)<8){dbg.veh++;continue;}if(pads.some(p=>Math.hypot(u-p[0],v-p[1])<rad+2.4)){dbg.pad++;continue;}if(used.some(o=>Math.hypot(u-o.u,v-o.v)<rad+o.rad+1.6)){dbg.used++;continue;}
-   const w=W(u,v);if(hitBuilding(w.x,w.z)||inWater(w.x,w.z)){dbg.bld++;continue;}dbg.ok++;used.push({u,v,rad});return {u,v,x:w.x,z:w.z,th:thd};}return null;};
+ const DENSE=[];for(let t=-177;t<=-5;t++)DENSE.push(t);for(let t=9;t<=74;t++)DENSE.push(t);   // tiivis pakkaus: kulmat järjestyksessä (käytetään jos tavallinen sijoittelu ei mahdu)
+ const spot=(r,rad,ths0,seg,dn)=>{const ths=dn?DENSE:ths0.concat(ring(ths0[0]));const dbg=PLR.dbg={ang:0,veh:0,pad:0,used:0,bld:0,ok:0,r,rad,sx};for(let thd of ths){if(thd<-180)thd+=360;if(!((thd<=-5&&thd>=-178)||(thd>=8&&thd<=75))){dbg.ang++;continue;}const th=thd*D,c=Math.cos(th),sn=Math.sin(th),u=sx+r*c,v=r*sn,pts=[];
+  if(seg){for(let q=-seg.a;q<=seg.b+1e-6;q+=2)pts.push([sx+(r+q)*c,(r+q)*sn]);}else pts.push([u,v]);
+  if(pts.some(p=>Math.abs(p[0])<(seg?13.6:13)&&Math.abs(p[1])<(seg?8.6:8))){dbg.veh++;continue;}if(pads.some(p=>pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<rad+2.4))){dbg.pad++;continue;}if(used.some(o=>o.pts.some(a=>pts.some(q=>Math.hypot(q[0]-a[0],q[1]-a[1])<rad+o.rad+1.6)))){dbg.used++;continue;}
+  if(pts.some(q=>{const w=W(q[0],q[1]);return hitBuilding(w.x,w.z)||inWater(w.x,w.z);})){dbg.bld++;continue;}dbg.ok++;used.push({u,v,rad,pts});const w=W(u,v);return {u,v,x:w.x,z:w.z,th:thd};}return null;};
  const items=[],placed=[];
- for(let k=0;k<lifts.length;k++){const lf=lifts[k],ml=plrMkLoad(task.id,lf),rad=Math.max(ml.hx,ml.hz)+(ml.round?0:1);
-  // asennuskohta ensin (pinottava aiemman osan päälle? sama säde, osan alareuna = aiemman yläreuna, ei vielä peitetty), varastopaikat sen jälkeen
-  const below=placed.find(p=>!p.covered&&Math.abs(p.top-lf.z0)<0.35&&Math.abs(p.lf.r-lf.r)<0.6&&p.round&&ml.round);let tg,top;
-  if(below){below.covered=true;tg=below.tg;top=below.slotTop+below.lf.h;}
-  else{tg=spot(lf.r,rad,[-55,-40,-70,-25,-85,-12,-100,-120]);if(!tg){PLR.why='asennuskohtaa ei löytynyt: '+lf.n;return false;}top=g0+lf.z0;}
-  const it={k,lf,ml,rad,pick:null,tg,round:ml.round,top,stack:!!below,tol:ml.round?0.8:0.55,fixT:Math.max(6,Math.min(14,lf.m/6+5)),slotTop:top};placed.push({lf,round:ml.round,tg,top:lf.z0+lf.h,slotTop:top,covered:false});items.push(it);}
- for(const it of items){const pk=spot(it.lf.r,it.rad,[-100-14*it.k,-97-14*it.k,-103-14*it.k,-106-14*it.k,-110-14*it.k,-94-14*it.k,-180,-165,-150,170,150]);if(!pk){PLR.why='varastopaikkaa ei löytynyt: '+it.lf.n;return false;}it.pick=pk;}
+ for(let k=0;k<lifts.length;k++){const lf=lifts[k],ml=plrMkLoad(task.id,lf),rad=ml.blade?2.6:ml.round?Math.max(ml.hx,ml.hz):Math.max(ml.hz+1,ml.hx-0.6);
+  // pinottava aiemman osan päälle? (sama säde, osan alareuna = aiemman yläreuna, ei vielä peitetty) -> sama asennuskohta
+  const below=placed.find(p=>!p.covered&&Math.abs(p.top-lf.z0)<0.35&&Math.abs(p.lf.r-lf.r)<0.6&&p.round&&ml.round);if(below)below.covered=true;
+  const it={k,lf,ml,rad,pick:null,tg:null,baseIt:below?below.it:null,round:ml.round,stack:!!below,tol:ml.round?0.8:ml.blade?0.7:0.55,fixT:Math.max(6,Math.min(14,lf.m/6+5)),top:0,slotTop:0};placed.push({lf,round:ml.round,top:lf.z0+lf.h,covered:false,it});items.push(it);}
+ // sijoittelu: ensin tavallinen (kiinteät suosikkikulmat), jos ei mahdu niin tiivis pakkaus (suurimmat ensin, kulmat järjestyksessä); lapa = säteen suuntainen kaista (a = sisäpuoli, b = ulkopuoli)
+ const layout=dn=>{used.length=0;const jl=[];for(const it of items){if(!it.stack)jl.push({it,t:'tg'});}for(const it of items)jl.push({it,t:'pk'});
+  if(dn){const sz=j=>j.it.ml.blade&&j.t==='pk'?99:j.it.rad;jl.sort((p,q)=>sz(q)-sz(p));}else jl.sort((p,q)=>(p.t==='tg'?0:1)-(q.t==='tg'?0:1)||((q.it.ml.blade&&q.t==='pk'?1:0)-(p.it.ml.blade&&p.t==='pk'?1:0)));
+  for(const j of jl){const it=j.it,ml=it.ml,lf=it.lf;let sp;
+   if(j.t==='tg'){sp=spot(lf.r,it.rad,[-55,-40,-70,-25,-85,-12,-100,-120],null,dn);if(!sp)return 'asennuskohtaa ei löytynyt: '+lf.n;it.tg=sp;}
+   else{sp=ml.blade?spot(lf.r,ml.hz+0.9,[-92,-80,-105,-68,-118,-55,-130,-42,-150,-165],{a:ml.ca,b:ml.cb},dn):spot(lf.r,it.rad,[-100-14*it.k,-97-14*it.k,-103-14*it.k,-106-14*it.k,-110-14*it.k,-94-14*it.k,-180,-165,-150,170,150],null,dn);if(!sp)return 'varastopaikkaa ei löytynyt: '+lf.n;it.pick=sp;}}
+  return '';};
+ {let err=layout(false);if(err)err=layout(true);if(err){PLR.why=err;return false;}}
+ {const sxW0=W(sx,0);for(const it of items){if(it.baseIt){it.tg=it.baseIt.tg;it.top=it.baseIt.slotTop+it.baseIt.lf.h;}else it.top=g0+it.lf.z0;it.slotTop=it.top;const bl=it.ml.blade;
+  it.yawP=bl?Math.atan2(it.pick.z-sxW0.z,it.pick.x-sxW0.x):0;it.yawT=bl?Math.atan2(it.tg.z-sxW0.z,it.tg.x-sxW0.x)+Math.PI/2:0;}}
  const Q={task,lifts:items,cur:0,all:!!Q0.all,planScore:Q0.score||0,planWorst:Q0.worst||0,yaw,C,stand:W(0,0),sxW:W(sx,0),cfgTxt:plnCfgTxt(Q0.cfg),cfg,cfg0:Q0.cfg};
  for(const it of items){const lf=it.lf,ml=it.ml,pw=it.pick;
-  const gP=groundH(pw.x,pw.z)+0.12;it.load=addLoad({name:lf.n+' ('+jt1(lf.m)+' t)',mass:lf.m,mesh:ml.mesh,h:lf.h,hx:ml.hx,hz:ml.hz,x:pw.x,y:gP+lf.h/2,z:pw.z,yaw:0,sym:ml.round?0:Math.PI,damp:0.25,wind:0.02,grab:3.4,rig:lf.rig,sl:ml.sl});it.load.slg=lf.sl;it.load.plr=it;
-  it.pmk=placeMk(rectMarker(Math.max(ml.hx*2,2.6)+1.0,Math.max(ml.hz*2,2.6)+1.0,null,{posts:false,cross:false,t:0.18}),pw.x,pw.z,0,gP+0.04);
+  const gP=groundH(pw.x,pw.z)+0.12;it.load=addLoad({name:lf.n+' ('+jt1(lf.m)+' t)',mass:lf.m,mesh:ml.mesh,h:lf.h,hx:ml.hx,hz:ml.hz,x:pw.x,y:gP+lf.h/2,z:pw.z,yaw:it.yawP,sym:ml.round?0:Math.PI,damp:0.25,wind:ml.blade?0.05:0.02,grab:3.4,rig:lf.rig,sl:ml.sl});it.load.slg=lf.sl;it.load.plr=it;
+  it.pmk=placeMk(rectMarker((ml.blade?ml.ca+ml.cb:Math.max(ml.hx*2,2.6))+1.0,Math.max(ml.hz*2,2.6)+1.0,null,{posts:false,cross:false,t:0.18}),pw.x+(ml.blade?(ml.cb-ml.ca)/2*Math.cos(it.yawP):0),pw.z+(ml.blade?(ml.cb-ml.ca)/2*Math.sin(it.yawP):0),it.yawP,gP+0.04);
   {const s=labelSpr((it.k+1)+'/'+items.length+' '+lf.n+' · '+jt1(lf.m)+' t',1.15,0);s.position.set(pw.x,gP+Math.min(lf.h+3.4,9),pw.z);jobAdd(s);it.lab=s;}
   const tw=it.tg;
   if(!it.stack){const gT=groundH(tw.x,tw.z),stub=plrMkStub(task.id,lf,ml.kind,ml.hx,ml.hz);stub.position.set(tw.x,gT,tw.z);jobAdd(stub);it.stubObj=stub;
-   const hxS=ml.round?lf.w/2+0.3:ml.hx+0.4,hzS=ml.round?lf.w/2+0.3:ml.hz+0.4;it.sup=addSup({kind:'ptop',x:tw.x,z:tw.z,yaw:0,hx:hxS,hz:hzS,top:gT+lf.z0},null);it.top=gT+lf.z0;it.slotTop=it.top;}
-  it.slot={x:tw.x,z:tw.z,yaw:0,top:it.slotTop};
-  it.mk=placeMk(ml.round?ringMarker(Math.max(1.2,lf.w/2+0.35),'Nosto '+(it.k+1)+': '+lf.n+(lf.z0>1?' (alareuna '+f1(lf.z0)+' m)':''),5):rectMarker(ml.hx*2+0.8,ml.hz*2+0.8,'Nosto '+(it.k+1)+': '+lf.n,{posts:true,ly:5}),tw.x,tw.z,0,it.slotTop+0.05);it.mk.visible=it.k===0;}
+   const hxS=ml.blade?1.7:ml.round?lf.w/2+0.3:ml.hx+0.4,hzS=ml.blade?1.7:ml.round?lf.w/2+0.3:ml.hz+0.4;it.sup=addSup({kind:'ptop',x:tw.x,z:tw.z,yaw:0,hx:hxS,hz:hzS,top:gT+lf.z0},null);it.top=gT+lf.z0;it.slotTop=it.top;}
+  it.slot={x:tw.x,z:tw.z,yaw:it.yawT,top:it.slotTop};
+  it.mk=placeMk(ml.round?ringMarker(Math.max(1.2,lf.w/2+0.35),'Nosto '+(it.k+1)+': '+lf.n+(lf.z0>1?' (alareuna '+f1(lf.z0)+' m)':''),5):rectMarker((ml.blade?ml.ca+ml.cb:ml.hx*2)+0.8,ml.hz*2+0.8,'Nosto '+(it.k+1)+': '+lf.n,{posts:true,ly:5}),tw.x+(ml.blade?(ml.cb-ml.ca)/2*Math.cos(it.yawT):0),tw.z+(ml.blade?(ml.cb-ml.ca)/2*Math.sin(it.yawT):0),it.yawT,it.slotTop+0.05);it.mk.visible=it.k===0;}
  Q.standMk=placeMk(rectMarker(21,4.2,'LTM 1750 – pystytyspaikka',{posts:false,ly:5}),Q.stand.x,Q.stand.z,yaw);
- JOB.keepOut=[Object.assign(W(0,0),{yaw,hx:12.5,hz:7})].concat(items.map(it=>({x:it.pick.x,z:it.pick.z,yaw:0,hx:it.ml.hx+1,hz:it.ml.hz+1})),items.map(it=>({x:it.tg.x,z:it.tg.z,yaw:0,hx:it.ml.hx+1.5,hz:it.ml.hz+1.5})));
+ JOB.keepOut=[Object.assign(W(0,0),{yaw,hx:12.5,hz:7})].concat(items.map(it=>({x:it.pick.x,z:it.pick.z,yaw:it.yawP,hx:it.ml.hx+1,hz:it.ml.hz+1})),items.map(it=>({x:it.tg.x,z:it.tg.z,yaw:0,hx:it.ml.blade?2.5:it.ml.hx+1.5,hz:it.ml.blade?2.5:it.ml.hz+1.5})));
  JOB.workers=j3Workers(3,i=>({x:items[0].tg.x+(i-1)*2.4,z:items[0].tg.z+4.5}));
  JOB.drop=items[0].slot;JOB.F={x:items[0].tg.x,z:items[0].tg.z,yaw:0};
- {const q=W(sx+9,-10);clearTrees(q.x,q.z,42);for(const it of items){clearTrees(it.pick.x,it.pick.z,9);clearTrees(it.tg.x,it.tg.z,10);}}
+ {const q=W(sx+9,-10);clearTrees(q.x,q.z,42);for(const it of items){clearTrees(it.pick.x,it.pick.z,9);clearTrees(it.tg.x,it.tg.z,10);if(it.ml.blade)for(let q=-it.ml.ca;q<=it.ml.cb;q+=5)clearTrees(it.pick.x+q*Math.cos(it.yawP),it.pick.z+q*Math.sin(it.yawP),6);}}
  JOB.plr=Q;JOBBASE.suoritus=240+items.length*320;
  const place=S.zone+(S.name?', '+S.name:'');
  jobTail('suoritus',{x:S.road.x,y:S.road.y,h:S.road.h},place,'Suoritus pelimaailmassa: '+task.n+' – '+(Q0.all?'koko työ ('+items.length+' nostoa)':'nosto: '+items[0].lf.n)+'. LTM 1750 on valmiiksi koottu ja tuettava suunnitelman kokoonpanolla: '+Q.cfgTxt+'. Teleskooppi on lukittu suunnitelman pituuteen'+(cfg.jt?', taittoa ajetaan vasemman ohjaimen ↑↓ (teleskooppauksen ohjain)':'')+'. LICCON lukee kantavuuden esitteen taulukoista säteen mukaan.');
@@ -5222,10 +5253,11 @@ function plrUpdate(dt){const Q=JOB.plr;if(!Q)return;const ud=model&&model.userDa
  const cur=Q.lifts[Q.cur];if(JOB.phase==='fix'&&cur){JOB.bp=Math.min(1,JOB.bp+dt/cur.fixT*(JOB.fast?6:1));
   if(JOB.bp>=1){JOB.fast=false;JOB.workers.forEach(w=>{w.work=false;});cur.done=true;if(cur.lab)cur.lab.visible=false;if(cur.pmk)cur.pmk.visible=false;
    if(Q.cur+1<Q.lifts.length){Q.cur++;const nx=Q.lifts[Q.cur];nx.mk.visible=true;JOB.drop=nx.slot;JOB.F={x:nx.tg.x,z:nx.tg.z,yaw:0};JOB.phase='lift';
-    say('Osa kiinni – seuraavaksi '+(Q.cur+1)+'/'+Q.lifts.length+': '+nx.lf.n+' ('+jt1(nx.lf.m)+' t, säde '+f1(nx.lf.r)+' m, alareuna '+f1(nx.lf.z0)+' m)',4);}
+    say('Osa kiinni – seuraavaksi '+(Q.cur+1)+'/'+Q.lifts.length+': '+nx.lf.n+' ('+jt1(nx.lf.m)+' t, säde '+f1(nx.lf.r)+' m, alareuna '+f1(nx.lf.z0)+' m)'+(nx.ml.blade?' - lapa nostetaan vaakaan traverssilla: käännä se K/L poikittaiseksi':''),4);}
    else{const bonus=Math.round(Q.planScore*0.4);score+=bonus;finishJob(Q.task.n+': kaikki '+Q.lifts.length+' nostoa tehty suunnitellulla kokoonpanolla'+(bonus?' (suunnitelman pisteet '+Q.planScore+' → bonus +'+bonus+')':'')+'!');}}}}
 function plrHud(ph,crane){const Q=JOB.plr;if(!Q||JOB.phase==='drive'||JOB.phase==='done')return ph;const cur=Q.lifts[Q.cur];if(!cur)return ph;
  let h=ph+'<br>Nosto <b>'+(Q.cur+1)+'/'+Q.lifts.length+'</b>: <b>'+cur.lf.n+'</b> · '+jt1(cur.lf.m)+' t + välineet <b>'+jt1(cur.lf.rig+PLR.bw)+' t</b> · säde <b>'+f1(cur.lf.r)+' m</b> · osan alareuna <b>'+f1(cur.lf.z0)+' m</b>';
+ if(cur.ml.blade&&!cur.load.fixed){h+='<br>Lapa: käännä K/L poikittaiseksi (suuntavirhe <b>'+Math.round(yawErr(cur.load.yaw,cur.slot.yaw,cur.load.sym)*180/Math.PI)+'°</b>, sallittu 11°)';}
  if(crane&&PLR.on){h+='<br>Taulukko: kantavuus <b>'+f1(CR.cap)+' t</b> säteellä '+f1(CR.radius)+' m (sallittu '+f1(PLR.rLo)+'–'+f1(PLR.rHi)+' m)'+(PLR.jibMode==='fix'?' · taitto <b>'+Math.round(PLR.delta)+'°</b>':PLR.jibMode==='luff'?' · taitto <b>'+Math.round(PLR.jibG*180/Math.PI)+'°</b>':'')+(CR.load&&BM.d<30?' · väli puomiin <b>'+f1(Math.max(0,BM.d))+' m</b>':'');}
  return h;}
 // ---------- käynnistys suunnitelmasta (nappi) ----------
@@ -5234,7 +5266,7 @@ function plrFromPlan(all){if(!PLN.d||!PLN.cur)return false;const ce=PLN.cur=plnC
  const opt=plnOptFor(PLN.task),sc=plnScore(ev,opt);PLR.pend={task:PLN.task.id,all:!!all,sel:PLN.sel,cfg:Object.assign({},PLN.cfg),score:sc,worst:ev.worst};
  plnClose();if(typeof startGame==='function')startGame();return true;}
 function plrInfo(){const P=PLR,Q=JOB.plr;return {kind:JOB.kind,phase:JOB.phase,on:P.on,init:P.init,s:P.s,jt:P.jt,main:P.main,add:P.add,jl:P.jl,y:P.y,ang:P.ang,angs:P.angs,jibMode:P.jibMode,delta:+P.delta.toFixed(1),jibGdeg:+(P.jibG*180/Math.PI).toFixed(1),tele:+P.tele.toFixed(3),CRtele:+CR.tele.toFixed(3),luff:+(CR.luff*180/Math.PI).toFixed(1),rLo:+P.rLo.toFixed(2),rHi:+P.rHi.toFixed(2),bw:P.bw,hookt:HOOKT,JIBL,boomLen:+boomLen().toFixed(1),radius:+CR.radius.toFixed(2),cap:+CR.cap.toFixed(1),capTbl:P.on&&P.t?+plrCapR(CR.radius).toFixed(1):null,util:+CR.util.toFixed(1),
-  cur:Q&&Q.cur,n:Q&&Q.lifts.length,lifts:Q&&Q.lifts.map(it=>({n:it.lf.n,m:it.lf.m,r:it.lf.r,z0:it.lf.z0,stack:it.stack,top:+it.slotTop.toFixed(2),pick:[+it.pick.x.toFixed(1),+it.pick.z.toFixed(1)],tg:[+it.tg.x.toFixed(1),+it.tg.z.toFixed(1)],fixed:!!it.load.fixed,rp:+Math.hypot(it.pick.x-Q.sxW.x,it.pick.z-Q.sxW.z).toFixed(2),rt:+Math.hypot(it.tg.x-Q.sxW.x,it.tg.z-Q.sxW.z).toFixed(2)})),cfgTxt:Q&&Q.cfgTxt};}
+  cur:Q&&Q.cur,n:Q&&Q.lifts.length,lifts:Q&&Q.lifts.map(it=>({n:it.lf.n,m:it.lf.m,r:it.lf.r,z0:it.lf.z0,stack:it.stack,top:+it.slotTop.toFixed(2),pick:[+it.pick.x.toFixed(1),+it.pick.z.toFixed(1)],tg:[+it.tg.x.toFixed(1),+it.tg.z.toFixed(1)],fixed:!!it.load.fixed,blade:!!it.ml.blade,yp:+(it.yawP||0).toFixed(3),yt:+(it.yawT||0).toFixed(3),ly:+(it.load.yaw||0).toFixed(3),rp:+Math.hypot(it.pick.x-Q.sxW.x,it.pick.z-Q.sxW.z).toFixed(2),rt:+Math.hypot(it.tg.x-Q.sxW.x,it.tg.z-Q.sxW.z).toFixed(2)})),cfgTxt:Q&&Q.cfgTxt};}
 setTimeout(()=>{if(window.TA){window.TA.plr={PLR,from:plrFromPlan,info:plrInfo,capR:plrCapR,limits:plrLimits,aim:plrAim,rigBuild:plrRigBuild,cfgFrom:plrCfgFrom,colRange:plrColRange};}},0);
 
 // ==== 70-game.js ====
