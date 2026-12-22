@@ -91,7 +91,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt" data-t="joyL">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt" data-t="joyR">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading" data-t="loading">Ladataan karttaa…</div><div id="osmattr" data-t="osm">© OpenStreetMap-tekijät</div>
-<div id="menu"><div id="langB" title="Kieli / Language" data-t="langB" tabindex="0">🌐 Kieli / Language</div><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-22 00:05 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
+<div id="menu"><div id="langB" title="Kieli / Language" data-t="langB" tabindex="0">🌐 Kieli / Language</div><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-22 01:28 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
 <p data-t="intro">Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten sekä Limingan Tupos. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <p data-t="ctl" style="font-size:13px;opacity:.85"><b>Ohjaimet kuin Liebherrin joystickeissä:</b> ajo nuolilla tai WASD, välilyönti jarru, Shift kaikkipyöräohjaus. Pysähdy ja paina <b>T</b> (tukijalat). <b>Vasen ohjain = WASD</b>: A/D kääntö vasemmalle/oikealle, W teleskooppi ulos, S sisään. <b>Oikea ohjain = nuolet</b>: ↓ (taakse) vinssi ylös eli nosto, ↑ (eteen) vinssi alas eli lasku, ← puomi ylös, → puomi alas. G koukku kiinni/irti, K/L kuorman kääntö, H nopeuta, B ohita osa (LTM 1750 -kokoaminen: seuraava osa siirtyy itsestään paikalleen, pisteet pienenevät), N merkinantaja, J ⏭ suoraan keikalle, O kieltäydy keikasta, C kamera (ohjaamonäkymässä kamera seuraa koukkua; hiiren veto = katsele, V = keskitä koukkuun), M kartta. Kosketusnäytöllä kaksi virtuaalista ohjainta.</p>
 <p data-t="k1750" style="font-size:13px;opacity:.85"><b>LTM 1750-9.1:</b> kokoamiskeikka alkaa kokoamisella. Työmaalla odottaa apunosturi (LTM 1095 Syömähammas tai LTM 1160): ohjaat sitä ja nostat 1750:n neljä tukijalkapalkkia (2 × 4,9 t ja 2 × 4,6 t) kylkiin, pohjalaatan (11 t), powerpackin (23,6 t), vastapainolevyt (10 t, pinotaan powerpackiin) ja koukkupylpyrän (5,35 t) paikalleen rekoista. T kääntää tukijalkapalkit tähdeksi (12 × 12 m). Asentajat pulttaavat ja kytkevät jokaisen osan. Sitten siirryt 1750:n ohjaamoon ja teet keikan raskaan noston. Ylikuorma 100 %, kaatuminen yli 115 %! Toinen 1750-keikka on <b>kolonnin tandemnosto</b>: 1750 on valmiiksi koottu (vastapaino 204 t), makaava 70–110 t kolonni nostetaan nostoakseleista (n. 60 %) ja automaattinen apunosturi (LTM 1160 tai Syömähammas) pitää alapäätä – kun nostat, kolonni kääntyy pystyyn. Apuköysi irrotetaan, kolonni viedään jalustalle ja asentajat kiristävät ankkuripultit. Kolmas 1750-keikka on <b>muuntajan vaihto</b>: 1750 on valmiiksi koottu, asentajat irrottavat vanhan voimamuuntajan, nostat sen (60–90 t, neljä köyttä nostokorvakkeista) purkualustalle ja sitten uuden lavetilta perustukselle (toleranssi 0,3 m / 5°, lasku alle 0,3 m/s). Muuntajan vaihto on keikka myös muille nostureille: LTM 1060 ≈ 8–10 t, Syömähammas ≈ 14–18 t, LTM 1160 ≈ 25–35 t.</p>
@@ -2205,6 +2205,85 @@ Object.assign(I18N_EN,{
 "Tuuli: suuri tuulipinta-ala (+{0} % kuormaan) – kuormitus {1} %.":"Wind: large wind area (+{0} % on the load) – utilisation {1} %.",
 });
 
+// ==== 07-i18n-en-nptandem.js ====
+// ---------- EN-käännökset: TANDEMNOSTO LTM 1750 + LR 1200 (69-np-tandem-lr.js, 69-zsuoritus3-tandem.js) ----------
+// Täydentää src/06-i18n-en.js:n sanakirjaa (avain = suomenkielinen alkuteksti).
+Object.assign(I18N_EN,{
+"Lisäehdot":"Extra conditions",
+"{0} t pylpyrä, {1} köyttä":"{0} t hook block, {1} parts of line",
+"Kaukolämpökanaalin tandemnosto: LTM 1750 + LR 1200":"District heating channel tandem lift: LTM 1750 + LR 1200",
+"Kaukolämpölinjan esivalmistettu kanaalielementti (36 m, 120 t, kaksi putkea valmiina betonikanaalissa) nostetaan kasalta kaivantoon KAHDELLA NOSTURILLA: LTM 1750 on pelaajan nosturi ja LR 1200 -telanosturi pitää elementin toista päätä. Elementin painopiste on 2,4 m keskeltä venttiilipään suuntaan, joten kuorma jakautuu epätasaisesti; tandem-käytännön mukaan kumpikin nosturi saa käyttää enintään 75 % (keltainen) – 80 % (punainen) omasta taulukon kantavuudestaan. Valitse nostopisteiden väli (elementin taivutus: ideaali noin 0,207 × pituus päistä), kumpi nosturi ottaa raskaamman pään, LR 1200:n kokoonpano ja sijainti (säteet pidettävä taulukon rajoissa) sekä nostoliinat (liinojen pituusero kallistaa elementtiä). Suorituksessa 3D:ssä molemmat nosturit näkyvät: LR 1200 seuraa automaattisesti LTM 1750:n nostoa (synkroninen nosto) ja elementti siirretään kaivantoon.":"A prefabricated district heating channel element (36 m, 120 t, two pipes pre-installed in a concrete channel) is lifted from the stack into the trench with TWO CRANES: the LTM 1750 is the player's crane and the LR 1200 crawler crane holds the other end of the element. The centre of gravity is 2.4 m from the middle towards the valve end, so the load is shared unevenly; by tandem practice each crane may use at most 75 % (yellow) – 80 % (red) of its own load chart capacity. Choose the spacing of the lifting points (bending of the element: ideal is about 0.207 × length from the ends), which crane takes the heavier end, the LR 1200 configuration and position (the radii must stay within the chart limits) and the slings (a difference in sling length tilts the element). In the 3D run both cranes are visible: the LR 1200 follows the LTM 1750's lift automatically (synchronous lift) and the element is moved into the trench.",
+"Nostopisteiden väli elementissä (m) – pisteet päistä ulokkeen verran sisään":"Spacing of the lifting points on the element (m) – points set in from the ends by the overhang",
+"{0} m (ulokkeet {1} m)":"{0} m (overhangs {1} m)",
+"Kumpi nosturi nostaa raskaampaa päätä (venttiilipää)":"Which crane lifts the heavier end (valve end)",
+"LTM 1750 – raskaampi pää (venttiilipää)":"LTM 1750 – heavier end (valve end)",
+"LR 1200 – raskaampi pää (venttiilipää)":"LR 1200 – heavier end (valve end)",
+"LR 1200:n nostoliinojen pituus (LTM 1750:llä liinat 6 m)":"Length of the LR 1200 slings (the LTM 1750 uses 6 m slings)",
+"{0} m liinat":"{0} m slings",
+"LR 1200:n sijainti: kuinka paljon lähempänä nostolinjaa kuin LTM 1750 (m)":"LR 1200 position: how much closer to the lifting line than the LTM 1750 (m)",
+"{0} m lähempänä (säteet {1} m / {2} m)":"{0} m closer (radii {1} m / {2} m)",
+"LR 1200: vastapaino (takana + keskivastapaino 36 t)":"LR 1200: counterweight (rear + central counterweight 36 t)",
+"{0} t + 36 t":"{0} t + 36 t",
+"LR 1200: pääpuomin pituus":"LR 1200: main boom length",
+"{0} m pääpuomi":"{0} m main boom",
+"LR 1200: koukkupylpyrä ja köysikerroin":"LR 1200: hook block and parts of line",
+"LR 1200: alusmatot (kosketusleveys / tela)":"LR 1200: ground mats (contact width / track)",
+"Ei alusmattoja (kenkä 1,2 m)":"No ground mats (shoe 1.2 m)",
+"Alusmatot, leveys {0} m / tela":"Ground mats, width {0} m / track",
+"Kanaalielementti: 36 m, 120 t (3,3 t/m), painopiste {0} m keskeltä venttiilipään suuntaan. Nostopisteet {1} m välein: LTM 1750 {2} t ({3} %), LR 1200 {4} t ({5} %); elementin taivutusmomentti {6} tm / sallittu {7} tm. Poiminta LTM:n säteellä {8} m (kasa), lasku kaivantoon säteellä {9} m.":"Channel element: 36 m, 120 t (3.3 t/m), centre of gravity {0} m from the middle towards the valve end. Lifting points {1} m apart: LTM 1750 {2} t ({3} %), LR 1200 {4} t ({5} %); bending moment of the element {6} tm / allowed {7} tm. Pick-up at LTM radius {8} m (stack), set down into the trench at radius {9} m.",
+"LR 1200 -kokoonpano {0} p (koko {1} / pienin vihreä {2})":"LR 1200 configuration {0} p (size {1} / smallest green {2})",
+"Vaakasuora nosto (kallistus < 1°): +20 p.":"Level lift (tilt < 1°): +20 p.",
+"Kaukolämpökanaalielementti KL-36":"District heating channel element KL-36",
+"Nostopisteet ja painopiste: toinen nostopiste ei kanna (kuorma kippaa).":"Lifting points and centre of gravity: one lifting point does not carry (the load would tip).",
+"LTM 1750: käyttöaste {0} % ylittää tandem-käytännön 80 % rajan (taulukon arvosta enintään 75–80 %).":"LTM 1750: utilisation {0} % exceeds the tandem practice limit of 80 % (at most 75–80 % of the chart value).",
+"LTM 1750 ylittää tandemin 80 % rajan ({0} %).":"The LTM 1750 exceeds the tandem 80 % limit ({0} %).",
+"LTM 1750: käyttöaste {0} % on yli tandem-käytännön 75 %.":"LTM 1750: utilisation {0} % is above the tandem practice 75 %.",
+"LTM {0} t · {1} %":"LTM {0} t · {1} %",
+"LR 1200 -taulukot latautuvat…":"LR 1200 charts are loading…",
+"LR 1200: ladataan…":"LR 1200: loading…",
+"LR 1200: ":"LR 1200: ",
+"käyttöaste {0} % ylittää tandem-käytännön 80 % rajan.":"utilisation {0} % exceeds the tandem practice limit of 80 %.",
+"LR 1200 ylittää tandemin 80 % rajan ({0} %).":"The LR 1200 exceeds the tandem 80 % limit ({0} %).",
+"käyttöaste {0} % on yli tandem-käytännön 75 %.":"utilisation {0} % is above the tandem practice 75 %.",
+"kokoonpano ei kanna kuormaa.":"the configuration cannot carry the load.",
+"LR {0} t · {1} %":"LR {0} t · {1} %",
+"Elementin taivutus: momentti {0} tm ylittää sallitun {1} tm – siirrä nostopisteet lähemmäs kohtaa 0,207 × pituus päistä (noin 7,5 m).":"Bending of the element: moment {0} tm exceeds the allowed {1} tm – move the lifting points closer to 0.207 × length from the ends (about 7.5 m).",
+"Elementin taivutus {0} % sallitusta: nostopisteiden väli ei ole ideaali.":"Bending of the element is {0} % of the allowed value: the spacing of the lifting points is not ideal.",
+"Elementti taipuu liikaa ({0} tm > {1} tm).":"The element bends too much ({0} tm > {1} tm).",
+"taivutus {0} %":"bending {0} %",
+"Kallistus {0}°: liinojen pituusero {1} m + koukkujen korkeusero {2} m / väli {3} m. Käytä yhtä pitkiä liinoja.":"Tilt {0}°: sling length difference {1} m + hook height difference {2} m / spacing {3} m. Use slings of equal length.",
+"Elementti roikkuu {0}° vinossa – ei laskeudu kaivantoon.":"The element hangs {0}° tilted – it will not settle into the trench.",
+"kallistus {0}°":"tilt {0}°",
+"Nosturien välinen tila vain {0} m (LTM:n tukijalat + LR 1200:n vastapainon pyörähdys): kasvata nostopisteiden väliä tai pienennä alusmattoa.":"Only {0} m of space between the cranes (LTM outriggers + LR 1200 counterweight swing): increase the lifting point spacing or use a smaller mat.",
+"Nosturit osuvat toisiinsa (väli {0} m).":"The cranes would hit each other (gap {0} m).",
+"Tandem – kuorman jako ja käyttöaste":"Tandem – load sharing and utilisation",
+"(painopiste {0} m keskeltä, nostopisteet {1} m välein; epäedullisin jako painopisteen ±{2} m mukaan, tandem-raja 75 % keltainen / 80 % punainen)":"(centre of gravity {0} m from the middle, lifting points {1} m apart; worst-case sharing for a centre of gravity of ±{2} m, tandem limit 75 % yellow / 80 % red)",
+"Nosturi":"Crane",
+"Koukku + liinat":"Hook + slings",
+"ladataan…":"loading…",
+"<b>LR 1200:</b> {0}. Säteet poiminta {1} m (kantavuus {2} t), lasku {3} m (kantavuus {4} t). Väli puomiin {5} m, kärkikorkeuden vara {6} m, köysivoima {7} kN.":"<b>LR 1200:</b> {0}. Radii pick-up {1} m (capacity {2} t), set-down {3} m (capacity {4} t). Clearance to the boom {5} m, tip height margin {6} m, rope force {7} kN.",
+"Maapaine {0} kPa (raja {1}, käyttö {2} %).":"Ground pressure {0} kPa (limit {1}, utilisation {2} %).",
+"<b>Elementti:</b> taivutusmomentti {0} tm (ulokkeet {1} m: {2} tm, kenttä {3} tm) / sallittu {4} tm · kallistus {5}° · nosturien keskipisteiden väli {6} m, puomien välinen vapaa tila ~{7} m, vapaa tila LTM:n tukijalkojen ja LR:n vastapainon välillä {8} m.":"<b>Element:</b> bending moment {0} tm (overhangs {1} m: {2} tm, span {3} tm) / allowed {4} tm · tilt {5}° · distance between the crane centres {6} m, free space between the booms ~{7} m, free space between the LTM outriggers and the LR counterweight {8} m.",
+"kaivanto":"trench",
+"kasa":"stack",
+"yläkuva (nosturit samalla linjalla)":"top view (cranes on the same line)",
+"KAUKOLÄMPÖ KL-36 · 120 t":"DISTRICT HEATING KL-36 · 120 t",
+"RASKAS PÄÄ":"HEAVY END",
+"⚠ LR 1200:n käyttöaste {0} % ylittää tandem-rajan 80 %: pidä elementti lähellä suunniteltua sädettä.":"⚠ LR 1200 utilisation {0} % exceeds the tandem limit of 80 %: keep the element close to the planned radius.",
+"⚠ Elementti kallistuu {0}° – LR 1200 ei pysy mukana tai liinat ovat eripituiset: hidasta nostoa.":"⚠ The element is tilting {0}° – the LR 1200 is not keeping up or the slings are of unequal length: slow the lift down.",
+"Synkronoitu tandem-nosto: suurin kallistus {0}° (+{1} p)":"Synchronised tandem lift: maximum tilt {0}° (+{1} p)",
+"KAIVANTO – KAUKOLÄMPÖKANAALI":"TRENCH – DISTRICT HEATING CHANNEL",
+"ELEMENTTIKASA":"ELEMENT STACK",
+"Tandemnosto: LTM 1750 (sinä) ja LR 1200 (automaatti). Elementin painopiste on lähempänä {0}-päätä; LTM 1750 kantaa {1} t ja LR 1200 {2} t. Kiinnitä koukku (G) elementin LTM-pään nostolenkkeihin, nosta hitaasti – LR 1200 nostaa toista päätä samaan tahtiin – ja vie elementti kaivantoon (säde {3} m). LR 1200:n käyttöaste ja elementin kallistus näkyvät HUDissa.":"Tandem lift: LTM 1750 (you) and LR 1200 (automatic). The centre of gravity of the element is closer to the {0} end; the LTM 1750 carries {1} t and the LR 1200 {2} t. Attach the hook (G) to the lifting lugs at the LTM end of the element, lift slowly – the LR 1200 lifts the other end in step – and take the element to the trench (radius {3} m). The LR 1200 utilisation and the tilt of the element are shown in the HUD.",
+"<br>Tandem: LTM 1750 <b>{0} t</b> (<span style=\"color:{1}\">{2} %</span>) · LR 1200 <b>{3} t</b> (<span style=\"color:{4}\">{5} %</span>, säde {6} m, kantavuus {7} t) · kallistus <b>{8}°</b>":"<br>Tandem: LTM 1750 <b>{0} t</b> (<span style=\"color:{1}\">{2} %</span>) · LR 1200 <b>{3} t</b> (<span style=\"color:{4}\">{5} %</span>, radius {6} m, capacity {7} t) · tilt <b>{8}°</b>",
+" · <b style=\"color:#ff6b6b\">LR 1200:n ulottuma loppuu – palauta elementti</b>":" · <b style=\"color:#ff6b6b\">LR 1200 is out of reach – bring the element back</b>",
+" · <b style=\"color:#ff6b6b\">LR:n puomin kärki ei riitä</b>":" · <b style=\"color:#ff6b6b\">the LR boom tip is not high enough</b>",
+" · <b style=\"color:#ffd400\">LR 1200 jää jälkeen – hidasta</b>":" · <b style=\"color:#ffd400\">LR 1200 is lagging – slow down</b>",
+" · synkronointi OK":" · synchronisation OK",
+" · tandem-raja 75–80 %":" · tandem limit 75–80 %",
+"tandem-nostolle ei löytynyt vapaata aluetta (elementtikasa, kaivanto ja LR 1200)":"no free area found for the tandem lift (element stack, trench and LR 1200)",
+});
+
 // ==== 07-i18n-en-sauna3d.js ====
 // LR 1200.1 -keikka Mökkisauna proomulta: 3D-suorituksen (src/69-np-lr-sauna3d.js) englanninkieliset käännökset. Avain = suomenkielinen alkuteksti.
 Object.assign(I18N_EN,{
@@ -2254,7 +2333,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue","tupos":"Tupos (Liminka) – kylä, Sale ja Ouluntien varsi"};for(const k in AREAS)AREAS[k]=_t(AREAS[k]);
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent=_t('Ladataan karttaa: ')+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-22 00:05')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-22 01:28')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -6128,7 +6207,7 @@ const LRP_TASKS=[
 const LRP={d:null,loading:null,task:LRP_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',zTxt:'',el:null,cv:null,q:null};
 const LRP_COL=['#3fbf4f','#ffd400','#e5453a'];
 function lrpLoad(){if(LRP.d)return Promise.resolve(LRP.d);if(LRP.loading)return LRP.loading;
- LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-22 00:05').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
+ LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-22 01:28').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
 function lrpBest(){CFG.planLr=CFG.planLr||{};return CFG.planLr;}
 function lrpCurEval(){const c=LRP.cfg,hb=LRP.d.hb.find(h=>h.capacity_t===c.hbc);return {hb:hb,ev:lrpEvalAll(LRP.d,LRP.task,c,hb,c.falls)};}
 function lrpOptFor(task){if(!LRP.opts[task.id])LRP.opts[task.id]=lrpOptimize(LRP.d,task);return LRP.opts[task.id];}
@@ -6318,7 +6397,7 @@ function plnLiftBase(d,ti,bi,ang,lift,cache){const key=ti+':'+bi+':'+ang+':'+lif
  if(g.ok){const c=plnClear(g,[lift.r-lift.w/2,lift.z0,lift.r+lift.w/2,lift.z0+lift.h]);clr=c.d;at=c.p;}
  const o={cp:cp,g:g,clr:clr,at:at,Lt:Lm+(t.jt?t.jl:0)};if(cache)cache.set(key,o);return o;}
 // Yhden noston tarkistus. Tila: 0 vihreä, 1 keltainen, 2 punainen.
-function plnEvalLift(d,ti,bi,ang,lift,hb,falls,cache){const o=plnLiftBase(d,ti,bi,ang,lift,cache),bw=plnBlockW(hb,falls),bh=PLN_HBH[hb.capacity_t]||2.5,mTot=lift.m+lift.rig+bw;
+function plnEvalLift(d,ti,bi,ang,lift,hb,falls,cache){const o=plnLiftBase(d,ti,bi,ang,lift,cache),bw=plnBlockW(hb,falls),bh=PLN_HBH[hb.capacity_t]||2.5,mL=lift.mf?lift.mf(!!cache):lift.m,mTot=mL+lift.rig+bw;   // lift.mf(opt): keikan oma taakan osuus (tandem: kuorman jako valintojen mukaan; src/69-np-tandem-lr.js)
  const R={lift:lift,Lt:o.Lt,mTot:mTot,bw:bw,bh:bh,st:{reach:0,cap:0,clr:0,hgt:0,rope:0,blk:0},msg:[],g:o.g,cp:o.cp,at:o.at,hbc:hb.capacity_t,falls:falls};
  if(!o.g.ok){R.st.reach=2;R.msg.push(_t('Ulottuma: ')+o.g.why);}
  if(o.cp.cap===null){R.st.cap=2;R.msg.push(_t('Kantavuus: ')+o.cp.why);}
@@ -6333,7 +6412,7 @@ function plnEvalLift(d,ti,bi,ang,lift,hb,falls,cache){const o=plnLiftBase(d,ti,b
  else{R.needV=lift.z0+lift.h+lift.sl+bh+PLN_A2B;R.need=R.needV;if(lift.tandem)R.needT=PLN_TDM_HC+lift.h+lift.sl+bh+PLN_A2B;R.st.hgt=2;R.st.clr=2;}
  R.pull=mTot*9.81/falls;R.pu=R.pull/PLN_ROPE_KN;R.st.rope=R.pu>1?2:R.pu>0.85?1:0;
  if(R.st.rope===2)R.msg.push(_t('Köysi: ')+falls+_t(' köydellä köysivoima ')+plnF(R.pull,1)+' kN > '+PLN_ROPE_KN+_t(' kN (köysi 25 mm). Lisää köysikertaa tai vaihda pylpyrä.'));else if(R.st.rope===1)R.msg.push(_t('Köysivoima ')+plnF(R.pull,0)+_t(' kN on yli 85 % köyden kantavuudesta.'));
- const bl=lift.m+lift.rig;R.st.blk=bl>hb.capacity_t?2:bl>0.85*hb.capacity_t?1:0;if(R.st.blk===2)R.msg.push(_t('Pylpyrä ')+hb.capacity_t+_t(' t on liian pieni taakalle ')+plnF(bl)+' t.');else if(R.st.blk===1)R.msg.push(_t('Pylpyrän ')+hb.capacity_t+_t(' t kuormitus yli 85 %.'));
+ const bl=mL+lift.rig;R.st.blk=bl>hb.capacity_t?2:bl>0.85*hb.capacity_t?1:0;if(R.st.blk===2)R.msg.push(_t('Pylpyrä ')+hb.capacity_t+_t(' t on liian pieni taakalle ')+plnF(bl)+' t.');else if(R.st.blk===1)R.msg.push(_t('Pylpyrän ')+hb.capacity_t+_t(' t kuormitus yli 85 %.'));
  if(lift.xchk)lift.xchk(R,lift,o,!!cache,{d:d,ti:ti,bi:bi,ang:ang,hb:hb,falls:falls});   // keikkakohtaiset lisätarkistukset (src/69-np-*.js): tuuli, katon este, nostopalkki...; st.x 0/1/2
  R.worst=Math.max(R.st.reach,R.st.cap,R.st.clr,R.st.hgt,R.st.rope,R.st.blk,R.st.x||0);return R;}
 function plnCost(d,ti,bi,hb,falls){const t=d.t[ti],bm=t.b[bi];return Math.round((10+bm[0]*0.5+bm[1]*0.5+t.jl*0.8+PLN_SYS[t.s].x+hb.capacity_t/12+falls*0.6)*10)/10;}
@@ -6405,7 +6484,7 @@ function npAdj(ev){let adj=0;const tx=[];for(const f of NP_HOOKS.adj){const a=f(
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=[_t('vihreä'),_t('keltainen'),_t('punainen')];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-22 00:05').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-22 01:28').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -7411,6 +7490,118 @@ LRP_TASKS.push({id:'lr_tuulihuolto',n:_t('Tuulivoimalan huolto: generaattori ja 
  lifts:[
   {id:'a',n:_t('Generaattori (9 t) nasellin sisään'),m:9.0,w:4.5,h:2.8,z0:86,sl:3.5,rig:1.5,r:16,k3:'gen',ori:'tan',L3:4.5,W3:2.6,stub3:'mast',pu:-6,pv:-16,yp:90,tu:0,tv:16,yt:0,fix3:12,tol3:0.5,wind:0.05},
   {id:'b',n:_t('Roottorin lapa (4,8 t, vaakaan traverssilla)'),m:4.8,w:3.0,h:2.0,z0:86.6,sl:4.2,rig:1.2,r:16,k3:'blade',ori:'tan',len:22,trav:4.5,stub3:'mast',pu:8,pv:-17,yp:90,tu:11.3,tv:11.3,yt:135,fix3:12,tol3:0.6,wind:0.05}]});
+
+// ==== 69-np-tandem-lr.js ====
+// ==== NOSTOSUUNNITTELU: TANDEMNOSTO LTM 1750 + LR 1200 – kaukolämpökanaalin elementti (suunnittelupuoli; 3D: src/69-zsuoritus3-tandem.js, EN: src/07-i18n-en-nptandem.js) ====
+// Keikka rekisteröidään npdReg():llä LTM 1750 -keikaksi (PLN_TASKS + NP_KEIKAT): LTM 1750 on pelaajan nosturi (kokoonpano suunnittelunäkymän tavallisilla valinnoilla), LR 1200 on toinen nosturi,
+// jonka kokoonpano valitaan keikan valinnoissa ("2b. Keikan valinnat"): vastapaino, pääpuomi, pylpyrä + köysikerroin, alusmatot, nostoliinat ja sijainti. Kumpikin nosturi tarkistetaan omista esitteen taulukoistaan
+// (LTM: data/ltm1750_plan.json -> plnEvalLift; LR: data/lr1200_charts.json -> lrpEvalLift), tandemissa käytäntö: kumpikin enintään 75 % (keltainen) – 80 % (punainen) taulukon arvosta.
+// Kuorman jako nostopisteille: npTandemShare (src/69-np-tandem.js) painopisteen mukaan; painopisteen epävarmuus ±0,3 m huomioidaan (epäedullisempi jako tarkistetaan).
+// Geometria (kuvat/yläkuva): kanaalielementti (36 m, 120 t) makaa kasassa (poimintasäde LTM:stä 11,5 m) ja lasketaan kaivantoon 5 m kauemmas (16,5 m); LR 1200 seisoo nostopisteiden välin päässä
+// LTM:stä samalla linjalla mutta eta metriä lähempänä nostolinjaa, joten sen säteet ovat 11,5 − eta ja 16,5 − eta (kumpikin nosturi vain puomia nostamalla/laskemalla, ei kääntöä: elementti siirtyy yhdensuuntaisesti).
+const TDL={L:36,Wd:3.0,H:2.6,m:120,cg:2.4,cgTol:0.3,Msall:130,rp:11.5,rt:16.5,slL:6,rigL:1.8,rigR:1.4,dh:0.3,z0:3.0,lim1:0.75,lim2:0.80,sup:0.6,bedTop:0.3,
+ SP:[18,19,20,21,22,23,24],ETA:[0,1,2,3,3.5,4],SLR:[5,6,7],HB:['80:3','80:4','80:5','80:6','100:4','100:5','100:6','100:8','160:6','160:8','250:8','250:10'],MAT:[1.2,2.4,3.6],CW:[82.3,72.3],
+ DEF:{sp:'22',end:'ltm',slr:'6',eta:'1',lrcw:'72.3',lrmb:'44',lrhb:'100:4',lrmat:'1.2'},ref:{}};
+// kuorman jako: x = kappaleen keskeltä pituusakselilla, LTM-pää x = −s/2, LR-pää x = +s/2; painava pää (venttiilipää) cg metrin päässä keskeltä
+function tdlShare(x,dcg){const s=+x.sp,heavyL=x.end!=='lr',xcg=(heavyL?-1:1)*TDL.cg+(dcg||0),sh=npTandemShare({m:TDL.m,xcg:xcg,pts:[-s/2,s/2]});return {s:s,heavyL:heavyL,xcg:xcg,F:sh.F,share:sh.share,ok:sh.ok,why:sh.why};}
+function tdlShW(x){return {L:tdlShare(x,-TDL.cgTol),R:tdlShare(x,TDL.cgTol),N:tdlShare(x,0)};}   // epäedullisin jako kummallekin nosturille (painopiste ±0,3 m)
+// taivutus: kaksi tukea a metrin päässä päistä (symmetrinen arvio): ulokemomentti w·a²/2 ja kenttämomentti w·L·(L−4a)/8
+function tdlBend(s){const w=TDL.m/TDL.L,a=(TDL.L-s)/2,Mo=w*a*a/2,Mm=Math.abs(w*TDL.L*(TDL.L-4*a)/8),M=Math.max(Mo,Mm);return {a:a,Mo:Mo,Mm:Mm,M:M,u:M/TDL.Msall};}
+// kallistus: nostoliinojen pituusero + koukkujen korkeusero (ohjaus ±0,3 m) / nostopisteiden väli
+function tdlTilt(slR,s){return Math.asin(Math.min(1,(Math.abs(TDL.slL-slR)+TDL.dh)/s))*180/Math.PI;}
+function tdlStU(u){return u>TDL.lim2?2:u>TDL.lim1?1:0;}   // tandem-käytäntö: yli 75 % keltainen, yli 80 % punainen
+function tdlSoil(T){return npdSoil(T);}
+function tdlLRcfg(x){const d=LRP.d,hh=String(x.lrhb||TDL.DEF.lrhb).split(':').map(Number);return lrpFix(d,{s:'M',cw:+x.lrcw,mb:+x.lrmb,ang:0,jl:0,hbc:hh[0],falls:hh[1],mat:+x.lrmat});}
+// LR 1200:n arviointi kahdella säteellä (poiminta + lasku kaivantoon): palauttaa {R0,R1,cfg,hb,u,st,...}
+function tdlLR(T,x){if(typeof LRP==='undefined'||!LRP.d)return null;const area=typeof npdArea==='function'?npdArea():'';const ck=[area,x.sp,x.end,x.slr,x.eta,x.lrcw,x.lrmb,x.lrhb,x.lrmat].join('|'),cc=TDL.lrc||(TDL.lrc=new Map());if(cc.has(ck))return cc.get(ck);
+ const lr0=tdlLR1(T,x);if(cc.size>400)cc.clear();cc.set(ck,lr0);return lr0;}
+function tdlLR1(T,x){const d=LRP.d,cfg=tdlLRcfg(x),hb=d.hb.find(h=>h.capacity_t===cfg.hbc),sw=tdlShW(x),eta=+x.eta,FRw=sw.R.F[1],soil=tdlSoil(T);
+ const mk=(r,id)=>({id:id,n:'LR 1200',m:FRw,w:TDL.Wd,h:TDL.H,z0:TDL.z0,sl:+x.slr,rig:TDL.rigR,r:r}),R1=lrpEvalLift(d,cfg,mk(TDL.rt-eta,'tdlt'),hb,cfg.falls,soil),R0=lrpEvalLift(d,cfg,mk(TDL.rp-eta,'tdlp'),hb,cfg.falls,soil);
+ const u0=R0.util===undefined?9:R0.util,u1=R1.util===undefined?9:R1.util,u=Math.max(u0,u1),stU=tdlStU(u),st=Math.max(R0.worst,R1.worst,stU);
+ return {R0:R0,R1:R1,cfg:cfg,hb:hb,u:u,u0:u0,u1:u1,stU:stU,st:st,FRw:FRw,eta:eta,r0:TDL.rp-eta,r1:TDL.rt-eta};}
+// kokoonpanon "koko" (pisteytys): lrpCost
+function tdlLRcost(lr){return lr?lrpCost(LRP.d,lr.cfg,lr.hb,lr.cfg.falls):0;}
+// pienin täysin vihreä LR-kokoonpano (vihreä: kumpikin nosturi alle 75 %, ei keltaista/punaista) – käytetään xBest-arvoina ja pisteytyksen vertailukokona (alueen maapaine mukana)
+function tdlBestX(T){const area=typeof npdArea==='function'?npdArea():'raahe',has=typeof LRP!=='undefined'&&LRP.d;if(!has)return Object.assign({},TDL.DEF,{sp:'21',end:'ltm',slr:'6',eta:'3',lrcw:'82.3',lrmb:'20',lrhb:'80:5',lrmat:'2.4',mat:'M5'});
+ const key=area+'|'+(T&&T.id);if(TDL.ref[key])return TDL.ref[key];const x0={sp:'21',end:'ltm',slr:'6',eta:'3'};let best=null;
+ for(const cw of TDL.CW)for(const mb of [...new Set(LRP.d.t.filter(t=>t.k==='M').flatMap(t=>t.c))].sort((a,b)=>a-b))for(const hb of TDL.HB)for(const mat of TDL.MAT){const x=Object.assign({},x0,{lrcw:String(cw),lrmb:String(mb),lrhb:hb,lrmat:String(mat)}),lr=tdlLR(T,x);if(!lr||lr.st>0)continue;const c=tdlLRcost(lr);if(!best||c<best.cost)best={x:x,cost:c};}
+ const o=Object.assign({},TDL.DEF,x0,{mat:'M5'},best?best.x:{lrcw:'82.3',lrmb:'20',lrhb:'80:5',lrmat:'2.4'});o.cost=best?best.cost:0;TDL.ref[key]=o;return o;}
+// valinnat (xp)
+const TDL_OPT=(id,label,list,fmt)=>({id:id,label:label,def:TDL.DEF[id],get best(){return tdlBestX(NPD_TDL)[id];},opts:list.map(v=>[String(v),fmt(v)])});
+function tdlHbTxt(v){const a=v.split(':');return _t('{0} t pylpyrä, {1} köyttä',a[0],a[1]);}
+// ---- keikka ----
+const NPD_TDL=npdReg({id:'tandem_lr',n:_t('Kaukolämpökanaalin tandemnosto: LTM 1750 + LR 1200'),lvl:'vaikea',alue:['raahe','porvoo','tupos'],soil:{raahe:220,porvoo:260,tupos:120},
+ d:_t('Kaukolämpölinjan esivalmistettu kanaalielementti (36 m, 120 t, kaksi putkea valmiina betonikanaalissa) nostetaan kasalta kaivantoon KAHDELLA NOSTURILLA: LTM 1750 on pelaajan nosturi ja LR 1200 -telanosturi pitää elementin toista päätä. Elementin painopiste on 2,4 m keskeltä venttiilipään suuntaan, joten kuorma jakautuu epätasaisesti; tandem-käytännön mukaan kumpikin nosturi saa käyttää enintään 75 % (keltainen) – 80 % (punainen) omasta taulukon kantavuudestaan. Valitse nostopisteiden väli (elementin taivutus: ideaali noin 0,207 × pituus päistä), kumpi nosturi ottaa raskaamman pään, LR 1200:n kokoonpano ja sijainti (säteet pidettävä taulukon rajoissa) sekä nostoliinat (liinojen pituusero kallistaa elementtiä). Suorituksessa 3D:ssä molemmat nosturit näkyvät: LR 1200 seuraa automaattisesti LTM 1750:n nostoa (synkroninen nosto) ja elementti siirretään kaivantoon.'),
+ xp:[TDL_OPT('sp',_t('Nostopisteiden väli elementissä (m) – pisteet päistä ulokkeen verran sisään'),TDL.SP,v=>_t('{0} m (ulokkeet {1} m)',plnF(v,0),plnF((TDL.L-v)/2,1))),
+  {id:'end',label:_t('Kumpi nosturi nostaa raskaampaa päätä (venttiilipää)'),def:TDL.DEF.end,best:'ltm',opts:[['ltm',_t('LTM 1750 – raskaampi pää (venttiilipää)')],['lr',_t('LR 1200 – raskaampi pää (venttiilipää)')]]},
+  TDL_OPT('slr',_t('LR 1200:n nostoliinojen pituus (LTM 1750:llä liinat 6 m)'),TDL.SLR,v=>_t('{0} m liinat',plnF(v,0))),
+  TDL_OPT('eta',_t('LR 1200:n sijainti: kuinka paljon lähempänä nostolinjaa kuin LTM 1750 (m)'),TDL.ETA,v=>_t('{0} m lähempänä (säteet {1} m / {2} m)',plnF(v,1),plnF(TDL.rp-v,1),plnF(TDL.rt-v,1))),
+  TDL_OPT('lrcw',_t('LR 1200: vastapaino (takana + keskivastapaino 36 t)'),TDL.CW,v=>_t('{0} t + 36 t',plnF(v,1))),
+  TDL_OPT('lrmb',_t('LR 1200: pääpuomin pituus'),[20,26,32,38,44,50,56,62,68,74,80,89],v=>_t('{0} m pääpuomi',plnF(v,0))),
+  TDL_OPT('lrhb',_t('LR 1200: koukkupylpyrä ja köysikerroin'),TDL.HB,tdlHbTxt),
+  TDL_OPT('lrmat',_t('LR 1200: alusmatot (kosketusleveys / tela)'),TDL.MAT,v=>v<=1.2?_t('Ei alusmattoja (kenkä 1,2 m)'):_t('Alusmatot, leveys {0} m / tela',plnF(v,1)))],
+ get xBest(){return tdlBestX(NPD_TDL);},
+ note:()=>{const x=npdX(NPD_TDL,false),sw=tdlShW(x),b=tdlBend(sw.N.s);return _t('Kanaalielementti: 36 m, 120 t (3,3 t/m), painopiste {0} m keskeltä venttiilipään suuntaan. Nostopisteet {1} m välein: LTM 1750 {2} t ({3} %), LR 1200 {4} t ({5} %); elementin taivutusmomentti {6} tm / sallittu {7} tm. Poiminta LTM:n säteellä {8} m (kasa), lasku kaivantoon säteellä {9} m.',plnF(TDL.cg,1),plnF(sw.N.s,0),plnF(sw.N.F[0]),Math.round(sw.N.share[0]*100),plnF(sw.N.F[1]),Math.round(sw.N.share[1]*100),Math.round(b.M),TDL.Msall,plnF(TDL.rp),plnF(TDL.rt));},
+ xadj(ev){const R=ev.lifts[0];if(!R||!R.tdl||!R.tdl.lr)return null;let adj=0;const tx=[],ref=tdlBestX(NPD_TDL),lr=R.tdl.lr,c0=ref.cost||0,c1=tdlLRcost(lr);
+  if(c0>0&&c1>0){const q=Math.min(1,c0/c1),a=Math.round(60*q*q);adj+=a;tx.push(_t('LR 1200 -kokoonpano {0} p (koko {1} / pienin vihreä {2})',a,plnF(c1),plnF(c0)));}
+  if(R.tdl.tilt<1){adj+=20;tx.push(_t('Vaakasuora nosto (kallistus < 1°): +20 p.'));}
+  return {adj:adj,txt:tx.join(' ')};},
+ lifts:[{id:'a',n:_t('Kaukolämpökanaalielementti KL-36'),m:0,w:TDL.Wd,h:TDL.H,z0:TDL.z0,sl:TDL.slL,rig:TDL.rigL,r:TDL.rt,rp:TDL.rp,tRig:30,tSlew:3}]});
+// LTM 1750 kantaa epäedullisimman osuutensa (painopiste ±0,3 m); optimoinnissa (opt) vertailukokoonpanon valinnat
+NPD_TDL.lifts[0].mf=function(opt){return tdlShW(npdX(NPD_TDL,!!opt)).L.F[0];};
+Object.defineProperty(NPD_TDL.lifts[0],'m',{get(){return tdlShW(npdX(NPD_TDL,false)).L.F[0];},set(v){},enumerable:true,configurable:true});
+// ---- lisätarkistus: LR 1200, tandem-käyttöaste, taivutus, kallistus, nosturien välit ----
+NPD_TDL.lifts.forEach(l=>{
+ l.xc=function(R,l,o,opt,ctx,x,T){const sw=tdlShW(x),sh=sw.N,b=tdlBend(sh.s),tilt=tdlTilt(+x.slr,sh.s),lr=tdlLR(T,x),inf=[];let st=0,why='';
+  const add=(s,msg,w)=>{if(s>st)st=s;if(msg&&s>0)R.msg.push(msg);if(s===2&&!why)why=w||msg||'';};
+  const uL=R.cap?R.mTot/R.cap:9,sL=tdlStU(uL);R.tdl={sh:sh,sw:sw,bend:b,tilt:tilt,uL:uL,lr:lr,x:x};
+  if(!sh.ok)add(2,_t('Nostopisteet ja painopiste: toinen nostopiste ei kanna (kuorma kippaa).'));
+  // 1) LTM tandem-käyttöaste (75/80 %)
+  if(R.cap){if(sL===2)add(2,_t('LTM 1750: käyttöaste {0} % ylittää tandem-käytännön 80 % rajan (taulukon arvosta enintään 75–80 %).',Math.round(uL*100)),_t('LTM 1750 ylittää tandemin 80 % rajan ({0} %).',Math.round(uL*100)));else if(sL===1)add(1,_t('LTM 1750: käyttöaste {0} % on yli tandem-käytännön 75 %.',Math.round(uL*100)));}
+  inf.push(_t('LTM {0} t · {1} %',plnF(R.mTot),R.cap?Math.round(uL*100):'–'));
+  // 2) LR 1200
+  if(!lr){add(1,_t('LR 1200 -taulukot latautuvat…'));inf.push(_t('LR 1200: ladataan…'));}
+  else{const nm=_t('LR 1200: ');for(const RR of (lr.R0.worst>lr.R1.worst?[lr.R0,lr.R1]:[lr.R1]))for(const m of RR.msg)if(R.msg.indexOf(nm+m)<0)R.msg.push(nm+m);
+   if(lr.stU===2)add(2,nm+_t('käyttöaste {0} % ylittää tandem-käytännön 80 % rajan.',lr.u>5?'>100':Math.round(lr.u*100)),_t('LR 1200 ylittää tandemin 80 % rajan ({0} %).',lr.u>5?'>100':Math.round(lr.u*100)));else if(lr.stU===1)add(1,nm+_t('käyttöaste {0} % on yli tandem-käytännön 75 %.',Math.round(lr.u*100)));
+   if(lr.R0.worst===2||lr.R1.worst===2){const RR=lr.R1.worst===2?lr.R1:lr.R0;add(2,null,nm+(RR.msg[0]||_t('kokoonpano ei kanna kuormaa.')));}else if(lr.st===1)add(1,null);
+   inf.push(_t('LR {0} t · {1} %',plnF(sw.R.F[1]),lr.u>5?'–':Math.round(lr.u*100)));}
+  // 3) taivutus
+  {const s=b.u>1?2:b.u>0.85?1:0;add(s,s===2?_t('Elementin taivutus: momentti {0} tm ylittää sallitun {1} tm – siirrä nostopisteet lähemmäs kohtaa 0,207 × pituus päistä (noin 7,5 m).',Math.round(b.M),TDL.Msall):s===1?_t('Elementin taivutus {0} % sallitusta: nostopisteiden väli ei ole ideaali.',Math.round(b.u*100)):'',_t('Elementti taipuu liikaa ({0} tm > {1} tm).',Math.round(b.M),TDL.Msall));inf.push(_t('taivutus {0} %',Math.round(b.u*100)));}
+  // 4) kallistus (liinojen pituusero + koukkujen korkeusero)
+  {const s=tilt<=2?0:tilt<=4.5?1:2;add(s,s>0?_t('Kallistus {0}°: liinojen pituusero {1} m + koukkujen korkeusero {2} m / väli {3} m. Käytä yhtä pitkiä liinoja.',plnF(tilt),plnF(Math.abs(TDL.slL-(+x.slr)),1),plnF(TDL.dh,1),plnF(sh.s,0)):'',_t('Elementti roikkuu {0}° vinossa – ei laskeudu kaivantoon.',plnF(tilt)));inf.push(_t('kallistus {0}°',plnF(tilt)));}
+  // 5) nosturien keskinäinen tila: LTM:n tukijalat (6 m + alusta/2) ja LR:n takaosa (vastapainon pyörähdys) nostopisteiden välin sisällä
+  {const mt=npdMat(x.mat),tail=lr?(lr.cfg.cw>80?LRP.d.m.track.tail_r2:LRP.d.m.track.tail_r):8.7,gap=sh.s-(6+mt/2)-tail,s=gap>=1?0:gap>=0.3?1:2;R.tdl.gap=gap;
+   add(s,s>0?_t('Nosturien välinen tila vain {0} m (LTM:n tukijalat + LR 1200:n vastapainon pyörähdys): kasvata nostopisteiden väliä tai pienennä alusmattoa.',plnF(gap)):'',_t('Nosturit osuvat toisiinsa (väli {0} m).',plnF(gap)));}
+  // 6) puomien väli: kaksi puomitasoa yhdensuuntaisina nostopisteiden välin päässä
+  R.tdl.bb=sh.s-1.0-1.0;
+  R.st.x=Math.max(R.st.x||0,st);return {st:st,info:inf.join(' · '),msg:'',why:why};};
+ l.xm=function(R,l,T,P){const t=R.tdl;if(!t)return '';const sh=t.sh,lr=t.lr,x=t.x,sw=t.sw,eta=+x.eta;
+  const row=(nm,F,Ft,cap,u,rr)=>{const st=u===null?0:tdlStU(u),col=['#3fbf4f','#ffd400','#e5453a'][st];return '<tr><td>'+nm+'</td><td><b>'+plnF(F)+' t</b></td><td>'+Math.round(F/TDL.m*100)+' %</td><td>'+plnF(Ft)+' t</td><td>'+plnF(rr)+' m</td><td>'+(cap?plnF(cap)+' t':'–')+'</td><td style="color:'+col+'"><b>'+(u===null?'–':Math.round(u*100)+' %')+'</b></td></tr>';};
+  let s='<div class="ms" style="color:#9fc4e8;margin-top:6px"><b>'+_t('Tandem – kuorman jako ja käyttöaste')+'</b> '+_t('(painopiste {0} m keskeltä, nostopisteet {1} m välein; epäedullisin jako painopisteen ±{2} m mukaan, tandem-raja 75 % keltainen / 80 % punainen)',plnF(TDL.cg,1),plnF(sh.s,0),plnF(TDL.cgTol,1))+'<table style="width:auto;margin-top:4px"><tr><th>'+_t('Nosturi')+'</th><th>'+_t('Kuorma')+'</th><th>'+_t('Osuus')+'</th><th>'+_t('Koukku + liinat')+'</th><th>'+_t('Säde')+'</th><th>'+_t('Kantavuus')+'</th><th>'+_t('Käyttö')+'</th></tr>'+
+   row('LTM 1750',sw.L.F[0],R.mTot,R.cap,R.cap?t.uL:null,TDL.rt)+(lr?row('LR 1200',lr.FRw,lr.R1.mTot,lr.R1.cap,lr.u>5?null:lr.u,lr.r1):'<tr><td>LR 1200</td><td colspan="6">'+_t('ladataan…')+'</td></tr>')+'</table></div>';
+  if(lr){const g1=lr.R1.gp,g0=lr.R0.gp;s+='<div class="ms" style="color:#9fc4e8">'+_t('<b>LR 1200:</b> {0}. Säteet poiminta {1} m (kantavuus {2} t), lasku {3} m (kantavuus {4} t). Väli puomiin {5} m, kärkikorkeuden vara {6} m, köysivoima {7} kN.',lrpCfgTxt(lr.cfg).replace(/^LR 1200\.1: /,''),plnF(lr.r0),lr.R0.cap===undefined?'–':plnF(lr.R0.cap),plnF(lr.r1),lr.R1.cap===undefined?'–':plnF(lr.R1.cap),lr.R1.clr===undefined?'–':plnF(lr.R1.clr),lr.R1.hm===undefined?'–':plnF(lr.R1.hm),plnF(lr.R1.pull,0))+(g1&&isFinite(g1.pmax)?' '+_t('Maapaine {0} kPa (raja {1}, käyttö {2} %).',Math.round(g1.pmax),Math.round(lr.R1.soil),Math.round(lr.R1.gu*100)):'')+'</div>';}
+  s+='<div class="ms" style="color:#9fc4e8">'+_t('<b>Elementti:</b> taivutusmomentti {0} tm (ulokkeet {1} m: {2} tm, kenttä {3} tm) / sallittu {4} tm · kallistus {5}° · nosturien keskipisteiden väli {6} m, puomien välinen vapaa tila ~{7} m, vapaa tila LTM:n tukijalkojen ja LR:n vastapainon välillä {8} m.',Math.round(t.bend.M),plnF(t.bend.a,1),Math.round(t.bend.Mo),Math.round(t.bend.Mm),TDL.Msall,plnF(t.tilt),plnF(sh.s,0),plnF(t.bb,0),plnF(t.gap))+'</div>';return s;};
+ // sivukuva: LR 1200:n puomi haamuna (oma keskipiste eta metrin päässä) + yläkuva oikeassa yläkulmassa
+ l.xdraw=function(ctx,X,Z,sc,R,W,H){const t=R.tdl;if(!t)return;ctx.save();const lr=t.lr,eta=+t.x.eta;
+  if(lr&&lr.R1.g&&lr.R1.g.ok){const P=lr.R1.g.pts,col='rgba(217,107,28,.9)';ctx.strokeStyle=col;ctx.lineWidth=Math.max(3,sc*1.2);ctx.setLineDash([7,4]);ctx.beginPath();P.forEach((p,i)=>{const px=X(p[0]+eta),pz=Z(p[1]);i?ctx.lineTo(px,pz):ctx.moveTo(px,pz);});ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='#333';ctx.fillRect(X(eta-3),Z(1.6),sc*6,sc*1.2);ctx.fillStyle=col;ctx.font='11px sans-serif';ctx.fillText('LR 1200 '+plnF(lr.cfg.mb,0)+' m',X(P[P.length-1][0]+eta)+6,Z(P[P.length-1][1])+14);}
+  // yläkuva
+  try{const x0=W-262,y0=24,w=254,h=150;ctx.fillStyle='rgba(255,255,255,.80)';ctx.fillRect(x0,y0,w,h);ctx.strokeStyle='#333';ctx.lineWidth=1;ctx.strokeRect(x0,y0,w,h);
+  const s=t.sh.s,xa=-9.5,xb=s/2+TDL.L/2+2.5,ya=-8.5,yb=TDL.rt+4.5,k=Math.min((w-12)/(xb-xa),(h-24)/(yb-ya)),PX=u=>x0+6+(u-xa)*k,PY=v=>y0+h-8-(v-ya)*k,bx0=PX(s/2-TDL.L/2);
+  ctx.fillStyle='#7a9a5a';ctx.fillRect(x0+1,y0+1,w-2,h-2);
+  ctx.fillStyle='#6b5a45';ctx.fillRect(bx0,PY(TDL.rt+2.1),TDL.L*k,4.2*k);ctx.fillStyle='#c9c4b6';ctx.fillRect(bx0,PY(TDL.rt+1.5),TDL.L*k,3*k);   // kaivanto + pohjalaatta
+  ctx.fillStyle='#e6e1d2';ctx.fillRect(bx0,PY(TDL.rp+1.5),TDL.L*k,3*k);ctx.setLineDash([4,3]);ctx.strokeStyle='#fff';ctx.strokeRect(bx0,PY(TDL.rp+1.5),TDL.L*k,3*k);ctx.setLineDash([]);   // kasa
+  const hs=6+npdMat(t.x.mat)/2;ctx.strokeStyle='#d9a400';ctx.lineWidth=2;ctx.strokeRect(PX(-hs),PY(hs),2*hs*k,2*hs*k);ctx.fillStyle='#d9a400';ctx.beginPath();ctx.arc(PX(0),PY(0),3.5,0,7);ctx.fill();   // LTM:n tukijalat
+  ctx.fillStyle='#222';ctx.fillRect(PX(s-4.35),PY(eta+2.9+0.6),8.7*k,1.2*k);ctx.fillRect(PX(s-4.35),PY(eta-2.9+0.6),8.7*k,1.2*k);ctx.fillStyle='#e6b800';ctx.fillRect(PX(s-2.4),PY(eta+1.6),4.8*k,3.2*k);   // LR:n telat + yläosa
+  ctx.strokeStyle='#b38a00';ctx.lineWidth=1.5;for(const rr of [TDL.rp,TDL.rt]){ctx.beginPath();ctx.moveTo(PX(0),PY(0));ctx.lineTo(PX(0),PY(rr));ctx.moveTo(PX(s),PY(eta));ctx.lineTo(PX(s),PY(rr));ctx.stroke();}
+  ctx.fillStyle='#e5453a';for(const [xx,yy] of [[0,TDL.rp],[s,TDL.rp],[0,TDL.rt],[s,TDL.rt]]){ctx.beginPath();ctx.arc(PX(xx),PY(yy),3,0,7);ctx.fill();}
+  ctx.fillStyle='#111';ctx.font='bold 10px sans-serif';ctx.fillText('LTM 1750',PX(-1.5)+6,PY(0)+14);ctx.fillText('LR 1200',PX(s)+8,PY(eta)+14);ctx.fillText(_t('kaivanto'),bx0+3,PY(TDL.rt+2.1)-3);ctx.fillText(_t('kasa'),bx0+3,PY(TDL.rp+1.5)+9);
+  ctx.fillText(plnF(t.sw.N.F[0])+' t',PX(0)+5,PY(TDL.rt)-4);ctx.fillText(plnF(t.sw.N.F[1])+' t',PX(s)+5,PY(TDL.rt)-4);ctx.font='10px sans-serif';ctx.fillText(_t('yläkuva (nosturit samalla linjalla)'),x0+5,y0+11);}catch(e){}
+  ctx.restore();};});
+// LR 1200 -taulukot ladataan samalla kun LTM-suunnittelun data (tandem tarvitsee molemmat); vanha välimuisti nollataan
+{const o=plnLoad;plnLoad=function(){return o().then(d=>(typeof lrpLoad==='function'&&typeof LRP!=='undefined'&&!LRP.d?lrpLoad().then(()=>{if(PLN.opts)delete PLN.opts.tandem_lr;return d;}):d));};}
+// esilataus: LR 1200 -taulukot (33 kt) haetaan heti sivun käynnistyessä, jotta tandem-keikan arviointi on valmis kun suunnittelunäkymä avataan (xc palauttaa muuten 'ladataan')
+setTimeout(()=>{try{if(typeof lrpLoad==='function'&&typeof LRP!=='undefined'&&!LRP.d)lrpLoad().catch(()=>{});}catch(e){}},0);
 
 // ==== 69-np-tandem.js ====
 // ==== YLEISKÄYTTÖINEN TANDEM- / USEAN KOUKUN KUORMANJAKO (nostosuunnittelu, keikat 69-np-*.js) ====
@@ -9307,6 +9498,120 @@ function lrxFromPlan(all,auto){if(!LRP.d||!LRP.cur)return false;{const tk=LRP.ta
 // testi-API
 setTimeout(()=>{if(window.TA)window.TA.lrx={LRX,from:lrxFromPlan,setup:lrxSetup,aim:lrxAim,capR:lrxCapR,toggle:lrxToggle,extras:lrxExtras,info(){const Q=JOB.plr,P=PLR;return {on:LRX.on,kind:JOB.kind,phase:JOB.phase,lr:!!(Q&&Q.lr),ctl:LR.ctl,drive:LR.drive,cur:Q&&Q.cur,n:Q&&Q.lifts.length,sIdx:Q&&Q.sIdx,radius:+CR.radius.toFixed(2),cap:+CR.cap.toFixed(1),util:+CR.util.toFixed(1),rope:+CR.rope.toFixed(1),rLo:+LRX.rLo.toFixed(2),rHi:+LRX.rHi.toFixed(2),luff:+(CR.luff*57.2958).toFixed(1),jibG:+(P.jibG*57.2958).toFixed(1),jibMode:P.jibMode,gt:+LRX.gt.toFixed(1),C:[+LR.C.x.toFixed(1),+LR.C.z.toFixed(1)],yaw:+LR.yaw.toFixed(3),
    lifts:Q&&Q.lifts.map(it=>({n:it.lf.n,fixed:!!it.load.fixed,pick:[+it.pick.x.toFixed(1),+it.pick.z.toFixed(1)],tg:[+it.tg.x.toFixed(1),+it.tg.z.toFixed(1)],rp:+Math.hypot(it.pick.x-Q.stands[it.stand].x,it.pick.z-Q.stands[it.stand].z).toFixed(1),rt:+Math.hypot(it.tg.x-Q.stands[it.stand].x,it.tg.z-Q.stands[it.stand].z).toFixed(1),y:+it.load.mesh.position.y.toFixed(2)}))};}};},0);
+
+// ==== 69-zsuoritus3-tandem.js ====
+// ==== TANDEMNOSTO LTM 1750 + LR 1200: 3D-SUORITUS (src/69-np-tandem-lr.js = suunnittelu) ====
+// Pelaajan nosturi on LTM 1750 (np-keikkakoneisto 69-np-1750-common.js: npdSetup / plrRelease / SIMA = "Suorita"-automaatti ja "Aja itse"), toinen nosturi LR 1200 on AUTOMAATTI: se seisoo työmaalla suunnitellulla
+// kokoonpanolla (vastapaino, pääpuomi, pylpyrä + köysikerroin, alusmatot) ja pitää elementin toista päätä. Elementti = yksi nosturikoneiston kuorma, jonka origo on LTM-pään nostopiste (A); LR:n koukku (B) seuraa
+// elementin pistettä A + s·(suunta) sen omalla nostoliinoituksella: LR:n kääntö/puomi/koukun korkeus ratkaistaan joka ruudulla (IK), koukun korkeus = LTM:n koukun taso (synkroninen nosto), nopeusrajoitus pehmentää liikettä;
+// jos LR jää jälkeen tai liinat ovat eripituiset, elementti kallistuu (kallistus näkyy mallissa ja HUDissa). Kun elementti on kaivannossa, LR:n liinat irrotetaan ja koukku nousee puomin kärkeen.
+const _tdv=new THREE.Vector3(),_tdw=new THREE.Vector3();
+// ---- elementin malli: origo = LTM-pään nostolenkkien taso (y: korkeuden keskipiste), tiltG kallistaa elementin A-pään nostopisteen ympäri ----
+function tdlMkBeam(sh,x){const L=TDL.L,Wd=TDL.Wd,H=TDL.H,s=sh.s,root=new THREE.Group(),tiltG=new THREE.Group(),bg=new THREE.Group(),conc=stdM(0xaeaba3,{roughness:0.95}),dk=stdM(0x8d8a83,{roughness:0.95}),steel=stdM(0x5a6068,{roughness:0.5,metalness:0.6}),yel=stdM(0xf2c200,{roughness:0.5}),red=stdM(0xc62828,{roughness:0.55}),blu=stdM(0x1565c0,{roughness:0.55}),blk=stdM(0x222222,{roughness:0.8});
+ tiltG.position.set(0,H/2,0);root.add(tiltG);bg.position.set(s/2,-H/2,0);tiltG.add(bg);
+ mkBox(bg,L,H,Wd,0,0,0,conc);mkBox(bg,L+0.1,0.22,Wd+0.16,0,H/2-0.11,0,dk);mkBox(bg,L+0.1,0.3,Wd+0.16,0,-H/2+0.15,0,dk);   // kanaali + kansilaatta + pohjalaatta
+ for(const sx of [-1,1])for(const z of [-0.75,0.75]){const c=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,1.3,16),steel);c.rotation.z=Math.PI/2;c.position.set(sx*(L/2+0.6),-0.2,z);bg.add(c);const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.46,0.14,16),z<0?red:blu);ring.rotation.z=Math.PI/2;ring.position.set(sx*(L/2+0.25),-0.2,z);bg.add(ring);}   // päätyjen putket (meno punainen, paluu sininen)
+ for(const sx of [-1,1])mkBox(bg,0.1,H-0.5,Wd-0.4,sx*(L/2+0.02),0,0,blk);   // päätylevyt
+ // nostolenkit (A: LTM, B: LR) kannen päällä, ±0,9 m sivuilla
+ for(const px of [-s/2,s/2])for(const z of [-0.9,0.9]){mkBox(bg,0.5,0.24,0.28,px,H/2+0.12,z,yel);mkBox(bg,0.12,0.34,0.34,px,H/2+0.3,z,steel);}
+ // raskas pää (venttiilipää): venttiilikaivon kansi ja raskaan pään maalaus; painopisteen merkki
+ const hx=(sh.heavyL?-1:1)*(L/2-3.0);mkBox(bg,2.4,1.1,2.2,hx,H/2+0.55,0,stdM(0x6b6f74,{roughness:0.8}));mkBox(bg,1.6,0.14,1.6,hx,H/2+1.18,0,yel);
+ const cgx=sh.xcg;{const m=new THREE.Mesh(new THREE.SphereGeometry(0.28,12,10),red);m.position.set(cgx,H/2+0.3,0);bg.add(m);for(const z of [-1,1])mkBox(bg,0.16,H*0.9,0.06,cgx,0,z*(Wd/2+0.09),yel);}
+ {const bt=boardTex(_t('KAUKOLÄMPÖ KL-36 · 120 t'),null,'#f2c200','#111');for(const z of [-1,1]){const p=signPlane(bt,7.4);p.position.set(0,0.1,z*(Wd/2+0.095));if(z<0)p.rotation.y=Math.PI;bg.add(p);}
+  const bt2=boardTex(_t('RASKAS PÄÄ'),null,'#c62828','#fff');for(const z of [-1,1]){const p=signPlane(bt2,3.2);p.position.set(hx,-0.65,z*(Wd/2+0.095));if(z<0)p.rotation.y=Math.PI;bg.add(p);}}
+ root.userData.tiltG=tiltG;root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return root;}
+// ---- LR 1200 -malli (itsenäinen, ei kosketa LR-pelitilaan): telat, yläosa, vastapaino, pääpuomi; mitat samat kuin lrxBuildLR (69-zsuoritus2-lr1200.js) ----
+function tdlBuildLR(C,yaw,gC,c){const M=rkM(),root=new THREE.Group(),mat=c.mat>1.2?0.18:0;root.position.set(C.x,gC+mat,C.z);root.rotation.y=-yaw;
+ const trT=texC(256,64,(g,w,h)=>{g.fillStyle='#2a2a2a';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){g.fillStyle='#474747';g.fillRect(x,0,9,h);}});trT.wrapS=THREE.RepeatWrapping;trT.repeat.set(4,1);
+ const tm=new THREE.MeshStandardMaterial({map:trT,roughness:0.9}),wood=stdM(0x8a6a3c,{roughness:0.95});
+ for(const s of [-1,1]){if(mat)mkBox(root,10.0,0.18,c.mat,0,-0.09,s*2.9,wood);
+  const b=new THREE.Mesh(new THREE.BoxGeometry(8.7,1.25,1.2),[M.blk,M.blk,tm,tm,M.grey,M.grey]);b.position.set(0,0.63,s*2.9);root.add(b);
+  for(const x of [-4.35,4.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,1.22,16),M.blk);w.rotation.x=Math.PI/2;w.position.set(x,0.63,s*2.9);root.add(w);}mkBox(root,5.0,0.4,0.3,0,0.8,s*3.6,M.cream);}
+ mkBox(root,4.8,1.0,4.4,0,0.9,0,M.grey);for(const s of [-1,1])mkBox(root,2.0,0.8,2.8,s*3.4,1.0,0,M.grey);
+ mkBox(root,2.0,0.78,2.6,1.6,1.7,0,stdM(0x4a4d50,{roughness:0.85}));mkBox(root,2.0,0.78,2.6,-1.6,1.7,0,stdM(0x4a4d50,{roughness:0.85}));
+ const ring=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,0.4,24),M.blk);ring.position.y=1.6;root.add(ring);
+ const slew=new THREE.Group();slew.position.y=2.6;root.add(slew);
+ mkBox(slew,6.8,0.8,3.4,-0.2,0.0,0,M.cream);mkBox(slew,3.4,1.8,1.9,-1.7,1.3,-0.75,M.cream);mkBox(slew,1.6,2.0,1.1,1.6,1.4,1.15,M.cream);mkBox(slew,0.05,1.2,1.0,2.42,1.7,1.15,M.glass);
+ const nA=c.mb>60?9.5:8.0;for(const z of [-1.0,1.0]){const a=mkBox(slew,0.25,nA-1,0.25,-2.9,(nA-1)/2-0.2,z,M.cream);a.rotation.z=0.12;}mkBox(slew,0.4,0.3,2.4,-3.3,nA-0.8,0,M.cream);
+ {const p=signPlane(M.lr,2.4);p.position.set(-1.7,1.6,-1.71);p.rotation.y=Math.PI;slew.add(p);}
+ const cw=new THREE.Group(),np=c.cw>80?7:6;for(let i=0;i<np;i++){const p=makeCwPlate();p.position.set(-5.35,0.265+i*0.53-0.4,0);cw.add(p);}slew.add(cw);
+ const luff=new THREE.Group();luff.position.set(1.5,3.2-mat-2.6,0);slew.add(luff);
+ const big=c.mb>56,boom=new THREE.Group();luff.add(boom);boom.add(lattice(c.mb,{x0:0,w:big?2.4:2.0,d:big?2.0:1.6,ends:false}));headParts(boom,c.mb-0.3);
+ for(const s of [-1,1]){const n=signPlane(M.hel,4.2);n.position.set(Math.min(6,c.mb*0.3),0,s*(big?1.31:1.11));if(s<0)n.rotation.y=Math.PI;boom.add(n);}
+ const tip=new THREE.Object3D();tip.position.set(c.mb,0,0);boom.add(tip);
+ root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ luff.rotation.z=0.9;slew.rotation.y=0;root.updateMatrixWorld(true);
+ return {root,slew,luff,boom,tip,cw,Lm:c.mb,pivH:gC+3.2};}
+// LR:n koukkulohko, kärkirullapää, köydet ja nostoliinat (kuten apunosturin koukku: klBuildHelper)
+function tdlBuildHook(T){const B=hkMakeBlock(T.hb.h,T.cfg.falls),g=new THREE.Group();g.add(B.g);jobAdd(g);T.hook=g;T.hkB=B;
+ {const sm=stdM(0x9aa3ad,{metalness:0.7,roughness:0.4}),rm2=stdM(0xd32f2f,{roughness:0.5});T.ring=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.03,8,16),sm);T.ring.userData.noCollide=true;jobAdd(T.ring);T.shk=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.16,0.07),rm2);m.userData.noCollide=true;jobAdd(m);return m;});}
+ const rg=new THREE.CylinderGeometry(0.04,0.04,1,6);rg.translate(0,-0.5,0);T.rope=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x222222,roughness:0.6,metalness:0.5}));T.rope.userData.noCollide=true;T.rope.visible=false;jobAdd(T.rope);
+ T.falls=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(rg,T.rope.material);m.frustumCulled=false;m.userData.noCollide=true;jobAdd(m);T.falls.push(m);}T.tipG=hkTipMake(B);jobAdd(T.tipG);
+ const sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(12),3));T.sl=new THREE.LineSegments(sgeo,new THREE.LineBasicMaterial({color:0x111111}));T.sl.frustumCulled=false;T.sl.userData.noCollide=true;jobAdd(T.sl);
+ T.hook.traverse(q=>{if(q.isMesh)q.castShadow=true;});}
+// ---- LR 1200:n IK: koukun vaakasijainti -> kääntö + puomin nosto; palauttaa puomin kärjen ----
+function tdlIK(T,hx,hz){const C=T.C,D=Math.PI/180,dx=hx-C.x,dz=hz-C.z,r0=Math.hypot(dx,dz),L=T.Lm,rmin=1.5+L*Math.cos(86*D),rmax=1.5+L*Math.cos(15*D),r=Math.max(rmin,Math.min(rmax,r0)),al=Math.atan2(dz,dx),cs=Math.min(Math.cos(15*D),Math.max(Math.cos(86*D),(r-1.5)/L)),phi=Math.acos(cs);
+ T.slew.rotation.y=wrapA(T.yaw0-al);T.luff.rotation.z=phi;T.slew.updateMatrixWorld(true);T.tip.getWorldPosition(_tdv);T.r=r;T.phi=phi;T.clamped=Math.abs(r-r0)>0.05;return {x:_tdv.x,y:_tdv.y,z:_tdv.z};}
+// ---- joka ruutu: LR 1200 seuraa elementtiä (it = nosturikoneiston nosto-olio; it.d3.T = tandem-tila) ----
+function tdlUpd(it,dt){const T=it.d3&&it.d3.T;if(!T||!it.load)return;dt=Math.min(dt,0.1);const l=it.load,p=l.mesh.position,s=T.s,fixed=!!l.fixed,hooked=CR.load===l,air=hooked&&!CR.landed&&!fixed,ay=p.y+l.h/2;
+ // LR:n koukun (renkaan) korkeus: ilmassa LTM:n koukun tasolla (liinat A-päässä 6 m), muuten lepokorkeudessa elementin lenkkien yläpuolella
+ const yT=ay+(air?TDL.slL:T.slR);let yR=T.yR===undefined?yT:T.yR;if(T.yR===undefined)T.init=true;
+ const dy=yT-yR,vmax=1.5;yR+=Math.max(-vmax*dt,Math.min(vmax*dt,dy*Math.min(1,dt*3.5)));if(T.yRmax!==undefined&&yR>T.yRmax)yR=T.yRmax;T.yR=yR;T.lag=yT-yR;   // puomin kärki rajoittaa koukun korkeutta (kärki − 0,9 m − lohko)
+ // kallistus: B-pään lenkin korkeus (rengas − liinat) suhteessa A-päähän
+ const psiT=air?Math.asin(Math.max(-0.35,Math.min(0.35,(yR-T.slR-ay)/s))):0;T.psi=(T.psi||0)+(psiT-(T.psi||0))*Math.min(1,dt*3);if(fixed)T.psi*=Math.max(0,1-dt*4);
+ const tg=it.ml.mesh.userData.tiltG;if(tg)tg.rotation.z=T.psi;if(air)T.maxTilt=Math.max(T.maxTilt||0,Math.abs(T.psi)*180/Math.PI);
+ const c=Math.cos(l.yaw),sn=Math.sin(l.yaw),cp=Math.cos(T.psi),bx=p.x+c*s*cp,bz=p.z+sn*s*cp,bY=ay+s*Math.sin(T.psi);
+ // koukun vaakasijainti: pehmeä seuranta (max 1,8 m/s)
+ let hx=T.hx===undefined?bx:T.hx,hz=T.hz===undefined?bz:T.hz;{const ex=bx-hx,ez=bz-hz,d=Math.hypot(ex,ez),k=Math.min(1,dt*5),st=Math.min(d,1.8*dt*Math.max(1,d)),f=d>1e-4?Math.min(d*k,st)/d:0;hx+=ex*f;hz+=ez*f;}T.hx=hx;T.hz=hz;
+ // vapautus: kun elementti on paikallaan, liinat irrotetaan ja koukku nousee
+ if(fixed){T.rel=Math.min(1,(T.rel||0)+dt/3.5);}const rel=T.rel||0,ease=rel*rel*(3-2*rel);
+ const tip0=tdlIK(T,hx,hz);T.yRmax=tip0.y-0.9-T.hb.h-0.15;let ybt=(yR+0.15)+T.hb.h;T.over=yT>T.yRmax+0.3;
+ if(rel>0){const tipUp=tip0.y-2.2;ybt=ybt+(tipUp-ybt)*ease;}
+ const hxP=tip0.x,hzP=tip0.z;   // koukku roikkuu kärjen alla (jos puomi ei yllä, se jää rajalle)
+ T.hook.position.set(hxP,ybt,hzP);   // lohkon origo (rullat) ylhäällä, koukun kärki alhaalla (ybt − h = rengas + 0,15 m)
+ const tip=tip0,az=Math.atan2(tip.z-T.C.z,tip.x-T.C.x),th=-az,cs=Math.cos(th),sS=Math.sin(th);T.hook.rotation.y=th;T.tipG.position.set(tip.x,tip.y,tip.z);T.tipG.rotation.y=th;
+ {const B=T.hkB,n=B.n,ds=B.ds,Rs=B.Rs,Rt=Rs*1.18;for(let i=0;i<4;i++){const m=T.falls[i],j=i>>1,sd=(i&1)?1:-1,lz=(j-(n-1)/2)*ds,lx=sd*Rs*0.92,ft=hkFallTip(i,n,ds,Rt);_hkA.set(hxP+lx*cs+lz*sS,ybt-0.02,hzP-lx*sS+lz*cs);_hkB.set(tip.x+ft.tx*cs+ft.tz*sS,tip.y+ft.ty,tip.z-ft.tx*sS+ft.tz*cs);_hkA.sub(_hkB);const Ln=_hkA.length();m.position.copy(_hkB);m.scale.set(1,Math.max(0.01,Ln),1);if(Ln>0.01)m.quaternion.setFromUnitVectors(_hkY,_hkA.normalize());}}
+ // nostoliinat: rengas (apex) elementin B-pään lenkkeihin
+ {const a=T.sl.geometry.attributes.position.array,px=-sn,pz=c;const E=[[bx+px*0.9*cp,bY+0.2,bz+pz*0.9*cp],[bx-px*0.9*cp,bY+0.2,bz-pz*0.9*cp]],ry=(rel>0?ybt-T.hb.h-0.05:yR);
+  a.set([hxP,ry,hzP,E[0][0],E[0][1],E[0][2],hxP,ry,hzP,E[1][0],E[1][1],E[1][2]]);T.sl.geometry.attributes.position.needsUpdate=true;T.sl.visible=rel<0.12;T.ring.position.set(hxP,ry+0.1,hzP);T.ring.rotation.y=th+Math.PI/2;T.ring.visible=rel<0.12;T.shk[0].position.set(E[0][0],E[0][1]+0.02,E[0][2]);T.shk[1].position.set(E[1][0],E[1][1]+0.02,E[1][2]);for(const m of T.shk){m.visible=rel<0.12;m.scale.setScalar(1.3);}}
+ // LR:n käyttöaste: osuus + koukku + liinat + köydet taulukon arvosta säteellä
+ if(T.tb&&LRP.d){const cp0=lrpCap(T.tb,T.r),cap=cp0.cap,ropeT=LRP_ROPE_KGM/1000*T.cfg.falls*Math.max(0,tip.y-(yR+0.15+T.hb.h)),mass=T.FR+TDL.rigR+T.bw+ropeT;T.cap=cap;T.mass=mass;T.util=cap?mass/cap:9;}
+ if(air&&T.util>TDL.lim2&&!T.warnU){T.warnU=true;say(_t('⚠ LR 1200:n käyttöaste {0} % ylittää tandem-rajan 80 %: pidä elementti lähellä suunniteltua sädettä.',Math.round(T.util*100)),3.4);}else if(T.util<TDL.lim1)T.warnU=false;
+ if(air&&Math.abs(T.psi)*180/Math.PI>2.5&&!T.warnT){T.warnT=true;say(_t('⚠ Elementti kallistuu {0}° – LR 1200 ei pysy mukana tai liinat ovat eripituiset: hidasta nostoa.',plnF(Math.abs(T.psi)*180/Math.PI)),3.4);}else if(Math.abs(T.psi)*180/Math.PI<1.5)T.warnT=false;
+ if(fixed&&!T.done){T.done=true;const mt=T.maxTilt||0,b=mt<1.2?40:mt<2.5?20:0;if(b){score+=b;say(_t('Synkronoitu tandem-nosto: suurin kallistus {0}° (+{1} p)',plnF(mt),b),3.4);}Q_TDL_DONE=b;}}
+let Q_TDL_DONE=0;
+// ---- kasa, kaivanto, merkit ----
+function tdlScene(S,P){const g=new THREE.Group(),{su,sv,s,eta}=P,L=TDL.L,cu=P.sx+su*s/2,conc=stdM(0xaeaba3,{roughness:0.95}),soil=stdM(0x5e4a36,{roughness:1}),spoil=stdM(0x75604a,{roughness:1}),steel=stdM(0x5a6068,{roughness:0.5,metalness:0.6}),gra=stdM(0x9a9588,{roughness:1}),org=stdM(0xff6a00,{roughness:0.6}),wht=stdM(0xf0f0f0,{roughness:0.7}),Wd=TDL.Wd;
+ // kasa: sorapohja + kaksi betonikehtoa nostopisteiden alla
+ mkBox(g,L+4,0.05,5.2,cu,0.025,sv*TDL.rp,gra);for(const px of [P.sx,P.sx+su*s])mkBox(g,1.6,TDL.sup,3.6,px,TDL.sup/2,sv*TDL.rp,conc);
+ // kaivanto: maa, pohjalaatta, tuenta, kaivumaakasa, merkkitolpat
+ const tv=sv*TDL.rt;mkBox(g,L+3,0.05,5.0,cu,0.025,tv,soil);mkBox(g,L+1,TDL.bedTop,3.5,cu,TDL.bedTop/2,tv,conc);for(const z of [-1,1]){mkBox(g,L+2,0.9,0.12,cu,0.45,tv+z*2.05,steel);for(let i=0;i<=6;i++)mkBox(g,0.18,1.1,0.18,cu-L/2-0.5+i*(L+1)/6,0.55,tv+z*2.1,steel);}
+ for(let i=0;i<13;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(2.0,1.5,9),spoil);m.position.set(cu-L/2+i*(L/12),0.75,tv+sv*3.9);m.scale.set(1,1,1.1);g.add(m);}
+ for(let i=0;i<=8;i++){const px=cu-L/2-1+i*(L+2)/8;mkBox(g,0.08,1.2,0.08,px,0.6,tv-sv*3.0,org);}mkBox(g,L+2,0.05,0.04,cu,1.1,tv-sv*3.0,wht);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});g.position.copy(S.W(0,0));g.rotation.y=-S.yaw;g.position.y=S.g0;S.add(g);
+ const w=S.W(cu,tv),w2=S.W(cu,sv*TDL.rp);{const s1=labelSpr(_t('KAIVANTO – KAUKOLÄMPÖKANAALI'),1.3,0);const e1=S.W(cu-9,tv);s1.position.set(e1.x,6.5,e1.z);S.add(s1);const s2=labelSpr(_t('ELEMENTTIKASA'),1.1,0);const e2=S.W(cu+9,sv*TDL.rp);s2.position.set(e2.x,4.8,e2.z);S.add(s2);}
+ placeMk(rectMarker(L+0.8,Wd+0.8,null,{posts:false,cross:false,t:0.2}),w.x,w.z,S.yaw+(su>0?0:Math.PI),S.g0+TDL.bedTop+0.03);}
+// ---- NPD_TDL.d3: asettelu (npdSetup1 kutsuu) ----
+function tdlFree(ctx,su,sv,s,eta,sx){const L=TDL.L,cu=sx+su*s/2,R=[[cu,sv*TDL.rp,L/2+2,3.0],[cu,sv*(TDL.rt+1.4),L/2+2,4.2],[sx+su*s,sv*eta,6.6,5.6]];
+ for(const [u,v,hx,hz] of R){for(let a=-hx;a<=hx+1e-6;a+=2.5)for(let b=-hz;b<=hz+1e-6;b+=2.0)if(ctx.bad(u+a,v+b))return false;}return true;}
+NPD_TDL.d3={
+ intro(){return _t('Tandemnosto: LTM 1750 (sinä) ja LR 1200 (automaatti). Elementin painopiste on lähempänä {0}-päätä; LTM 1750 kantaa {1} t ja LR 1200 {2} t. Kiinnitä koukku (G) elementin LTM-pään nostolenkkeihin, nosta hitaasti – LR 1200 nostaa toista päätä samaan tahtiin – ja vie elementti kaivantoon (säde {3} m). LR 1200:n käyttöaste ja elementin kallistus näkyvät HUDissa.',NPD_TDL_X().sh.heavyL?'LTM':'LR',plnF(NPD_TDL_X().sh.F[0]),plnF(NPD_TDL_X().sh.F[1]),plnF(TDL.rt));},
+ hud(cur,Q){const T=cur&&cur.d3&&cur.d3.T;if(!T)return '';const psi=Math.abs(T.psi||0)*180/Math.PI,uL=Math.round(CR.util),uR=T.util===undefined?0:Math.round(Math.min(999,T.util*100)),col=u=>u>80?'#ff6b6b':u>75?'#ffd400':'#38d36b';
+  return _t('<br>Tandem: LTM 1750 <b>{0} t</b> (<span style="color:{1}">{2} %</span>) · LR 1200 <b>{3} t</b> (<span style="color:{4}">{5} %</span>, säde {6} m, kantavuus {7} t) · kallistus <b>{8}°</b>',plnF(T.FL),col(uL),uL,plnF(T.FR),col(uR),uR,plnF(T.r||0),T.cap?plnF(T.cap):'–',plnF(psi))+(T.clamped?_t(' · <b style="color:#ff6b6b">LR 1200:n ulottuma loppuu – palauta elementti</b>'):T.over?_t(' · <b style="color:#ff6b6b">LR:n puomin kärki ei riitä</b>'):(Math.abs(T.lag||0)>0.6?_t(' · <b style="color:#ffd400">LR 1200 jää jälkeen – hidasta</b>'):_t(' · synkronointi OK')))+_t(' · tandem-raja 75–80 %');},
+ layout(ctx){const sx=ctx.sx,x=ctx.X,sh=tdlShare(x,0),s=sh.s,eta=+x.eta,D=Math.PI/180,lf=Object.assign({},ctx.lifts[0],{m:sh.F[0]}),combos=[[1,-1],[-1,-1],[1,1],[-1,1]];let pk=null;
+  for(const [su,sv] of combos)if(tdlFree(ctx,su,sv,s,eta,sx)){pk=[su,sv];break;}if(!pk)return {err:_t('tandem-nostolle ei löytynyt vapaata aluetta (elementtikasa, kaivanto ja LR 1200)')};
+  const su=pk[0],sv=pk[1],yaw0=su>0?0:Math.PI,mesh=tdlMkBeam(sh,x),cu=sx+su*s/2,
+   li={lf:lf,ml:{mesh:mesh,hx:2.4,hz:2.4,sl:[[0,0.9,0.28],[0,-0.9,0.28]],kind:'tdl'},pick:{u:sx,v:sv*TDL.rp},yawP:yaw0,tg:{u:sx,v:sv*TDL.rt},yawT:yaw0,slotTop:TDL.bedTop,sym:Math.PI*2,grab:3.6,pickLift:TDL.sup-0.12,wind:0.012,
+    sups:[{u:sx,v:sv*TDL.rp,yaw:0,hx:0.9,hz:1.9,top:TDL.sup},{u:sx,v:sv*TDL.rt,yaw:0,hx:3.2,hz:3.0,top:TDL.bedTop,main:true}],mk:{w:3,d:3,round:true},tol:0.6,fixT:26,upd:tdlUpd,P:{su,sv,s,eta,sx}};
+  return {items:[li],keepOut:[{u:cu,v:sv*TDL.rp,hx:TDL.L/2+2,hz:2.6},{u:cu,v:sv*(TDL.rt+1.4),hx:TDL.L/2+2,hz:4.2},{u:sx+su*s,v:sv*eta,hx:6.6,hz:5.6}],clear:[[cu,sv*TDL.rp,24],[cu,sv*TDL.rt,24],[sx+su*s,sv*eta,13]],
+   scene(S){const P=li.P;tdlScene(S,P);const it=S.items[0],W=S.W,C2=W(P.sx+P.su*P.s,P.sv*P.eta),yaw0w=wrapA(S.yaw+(P.su>0?0:Math.PI)),cfg=tdlLRcfg(npdX(NPD_TDL,false)),hb=LRP.d.hb.find(h=>h.capacity_t===cfg.hbc),gC=groundH(C2.x,C2.z),m=tdlBuildLR(C2,yaw0w,gC,cfg);
+    const T=Object.assign(m,{C:{x:C2.x,z:C2.z},yaw0:yaw0w,cfg,hb,s:P.s,slR:+npdX(NPD_TDL,false).slr,tb:lrpTable(LRP.d,cfg),bw:lrpBlockW(hb,cfg.falls),FL:sh.F[0],FR:sh.F[1],hx:undefined,hz:undefined,yR:undefined,psi:0,maxTilt:0,rel:0});
+    S.add(m.root);tdlBuildHook(T);it.d3.T=T;
+    const s3=labelSpr('LR 1200 · '+plnF(sh.F[1])+' t',1.15,0);s3.position.set(C2.x,Math.max(13,cfg.mb*0.3),C2.z);S.add(s3);T.lab=s3;
+    // LR:n ensimmäinen asento heti
+    tdlUpd(it,0.016);}};}};
+function NPD_TDL_X(){const x=npdX(NPD_TDL,false);return {x,sh:tdlShare(x,0)};}
+setTimeout(()=>{if(window.TA)window.TA.tdl={info(){const Q=JOB&&JOB.plr,it=Q&&Q.lifts&&Q.lifts[Q.cur],T=it&&it.d3&&it.d3.T;if(!T)return null;return {r:+(T.r||0).toFixed(2),phi:+((T.phi||0)*180/Math.PI).toFixed(1),yR:+(T.yR||0).toFixed(2),psi:+((T.psi||0)*180/Math.PI).toFixed(2),maxTilt:+(T.maxTilt||0).toFixed(2),lag:+(T.lag||0).toFixed(2),util:+(T.util||0).toFixed(3),cap:T.cap,mass:+(T.mass||0).toFixed(1),FL:+T.FL.toFixed(1),FR:+T.FR.toFixed(1),over:!!T.over,clamped:!!T.clamped,rel:+(T.rel||0).toFixed(2),mb:T.cfg.mb,cw:T.cfg.cw,hx:T.hx,hz:T.hz,C:T.C,beamA:[+it.load.mesh.position.x.toFixed(2),+it.load.mesh.position.y.toFixed(2),+it.load.mesh.position.z.toFixed(2)],yaw:+it.load.yaw.toFixed(3),fixed:!!it.load.fixed,bonus:Q_TDL_DONE,camL:!!T.root,tipY:T.tip&&(T.tip.getWorldPosition(_tdw),+_tdw.y.toFixed(1))};},T:()=>{const Q=JOB&&JOB.plr,it=Q&&Q.lifts&&Q.lifts[Q.cur];return it&&it.d3&&it.d3.T;},share:tdlShare,bend:tdlBend,lr:tdlLR,bestX:tdlBestX};},0);
 
 // ==== 70-game.js ====
 // ---------- state ----------
