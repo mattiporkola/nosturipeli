@@ -9,7 +9,9 @@ CDN:stÃ¤, joten kÃ¤ynnistys vaatii nettiyhteyden. Toimii tietokoneella ja pu
 
 ## Valikko
 
-1. **Kaupunki ja alue**
+Aloitus on ohjattu: kieli → tila (Nostosuunnittelu / Keikan ajo) → [keikan ajo: alue → muut valinnat → Aloita] tai [suunnittelunäkymä]; ks. luku "Valikkovirta" alempana. Alla olevat kohdat 1–4 kuvaavat aluevaiheen ja Muut valinnat -vaiheen sisällön.
+
+1. **Kaupunki ja alue** (aluevaihe)
    - **Raahe â€“ Lapaluodon satama- ja teollisuusalue**: Lapaluodon satama, Raahen terÃ¤stehdas, Pikiruukin- ja Thompsoninlaiturit,
      Lapaluoto, PitkÃ¤kari ja saaristo.
    - **Porvoo â€“ Kullooâ€“Ã–lsten ja Kilpilahden jalostamoalue**: Kilpilahden (SkÃ¶ldvik) jalostamo, sÃ¤iliÃ¶alue (n. 190 sÃ¤iliÃ¶tÃ¤),
@@ -352,3 +354,51 @@ Uusi LTM 1750 -keikka (vaikea, kaikki alueet Raahe / Porvoo / Tupos): **kaukolä
 - **Suoritus 3D:ssä**: molemmat nosturit näkyvät. **LTM 1750 = pelaajan nosturi, LR 1200 = automaatti** (valittu toteutustapa: koneisto on LTM-pohjainen, apunosturimalli oli jo olemassa; vuoronvaihtoa ei tehty). LR 1200 on valmiiksi pystytetty suunnitellulla kokoonpanolla (oma malli: telat + matot, vastapaino, puomi, koukkulohko + köydet + kärkirullat) ja pitää elementin toista päätä nostoliinoin. Elementti on yksi nosturikoneiston kuorma, jonka origo on LTM-pään nostopiste (A); LR:n koukku seuraa pistettä B = A + s·(pituusakseli) joka ruudulla (IK: kääntö + puomin nosto, koukun korkeus = LTM:n koukun taso, nopeusrajat 1,8 m/s vaakaan, 1,5 m/s pystyyn; puomin kärki rajoittaa koukun korkeutta). Synkroninen nosto: jos LR jää jälkeen tai liinat ovat eripituiset, elementti **kallistuu näkyvästi** (HUD + varoitus > 2,5°), jos LR:n käyttöaste ylittää 80 % tulee varoitus. Kun elementti on kaivannossa asentajat kiinnittävät sen ja LR:n liinat irrotetaan (koukku nousee puomin kärkeen). Bonus: suurin kallistus < 1,2° → +40 p (< 2,5° → +20 p). Kasa = kaksi betonikehtoa + sorapohja, kaivanto = pohjalaatta, tuenta, kaivumaakasa, merkkitolpat; painava pää (venttiilikaivo) ja painopisteen merkki elementissä. **"Suorita"**: automaatti nostaa, siirtää ja laskee (LR seuraa), ~72 s simulaatioaikaa. **"Aja itse"**: pelaaja ohjaa LTM 1750:tä (G koukku lenkkeihin, vinssi hitaasti, puomi ulos/sisään kaivantoon, laske ja irrota); LR seuraa automaattisesti. Pelaaja voi nostaa elementin yli LR:n puomin korkeuden (20 m puomilla koukku ~18 m): silloin LR ei yllä, elementti kallistuu (varoitus). Tila haetaan työmaalta (4 kombinaatiota: LR eteen/taakse, kasa kummalle puolelle), jos ei mahdu kokeillaan seuraavaa työmaata.
 - **Testit**: `node test/_tdl_plan.mjs raahe|porvoo|tupos` (offline: pienin vihreä + varianttien tilat), `test/tdl_smoke.js` (selain, `_cfg_tdl_own.json`: suunnitelma FI/EN, Suorita läpi FI/EN kaikilla alueilla, Aja itse + käsinosto), kuvat `game3_assets/kuvat/np_tandem_*.png`. i18n_check 0 kääntämätöntä.
 - **Avoimet**: ei vuoronvaihtoa (pelaaja ei voi ohjata LR 1200:tä), kasa → kaivanto on yhdensuuntainen siirto ilman kääntöä, LR:n IK vain pääpuomilla (ei jibiä), kaivanto on näennäinen (maa ei painu; elementti lepää pohjalaatalla maan tasolla), elementin mitat/paino arvioita.
+
+
+## Pakettiinajo keikan jälkeen (LTM 1060 / 1095 / 1160 / 1750)
+
+Kun keikka on valmis ja kuorma irrotettu, **T ei enää nosta tukijalkoja suoraan**. HUD näyttää pakettiinajon tarkistuslistan, ja vaiheet pitää tehdä järjestyksessä **a → b → c → d → e**
+(src/73-pakettiin.js):
+
+1. **a) Käännä puomi eteenpäin**: ylävaunu ajosuuntaan, kääntökulma 0° ± 3° (HUD ja LICCON näyttävät kulman). Kun kulma on toleranssissa, kääntö **lukittuu**.
+2. **b) Teleskooppi sisään JA vinssi ylös samaan aikaan** (S + vinssi ↓). Teleskoopin sisäänajo laskee koukkua (2 köyttä), joten vinssiä pitää kelata ylös samalla. HUD näyttää telen %, köyden pituuden ja koukun korkeuden maasta.
+   Valmis, kun tele on 0 ja köysi alle 2,7 m.
+   - **Koukun maakosketus** (koukku oli ensin yli 0,7 m maasta ja osuu maahan): varoitus + **−20 p**, jäähtymisaika 4 s. Koukku pysähtyy maahan (ei mene läpi).
+   - **Kaksoisnostoesto (two-block)**: koukku puomin kärjessä -> vinssi ylös pysähtyy (A2B-ylärajakytkin, kuten LICCONissa), varoitus + **−10 p**.
+3. **c) Puomi alas puomitukeen** (lepoasento). Puomia ei voi laskea ennen b-vaihetta.
+4. **d) Koukku kiinni ajoasentoon**: tapahtuu automaattisesti ~1 s kun puomi on tuessa (köysi kiristyy ajoasentoon).
+5. **e) Tukijalat sisään (T)**: T toimii vasta kun a–d on tehty; muuten viesti kertoo syyn (esim. "puomi ei ole vielä puomituessa"). Sen jälkeen vanha automaattinen tukijalkojen nosto ja vastapainojen purku ajaa nosturin ajotilaan.
+
+**Väärä järjestys estetään**: tele sisään tai puomin lasku ennen kääntöä (a) tai puomin lasku ennen b-vaihetta ei liiku, antaa varoituksen ja **−5 p** (jäähtymisaika 3,5 s). Lukitun kääntöön ei saa liikettä.
+
+**Pisteet**: pakettiinajon bonus on pieni: 40 p + nopeus (≤ 75 s +30, ≤ 120 s +15) + virheetön +20 (enintään 90 p). Vähennykset (−5 / −20 / −10) menevät pisteisiin heti.
+**Ohitus**: olemassa oleva "⏭ Ohita osa (B)" -painike muuttuu muotoon "⏭ Ohita pakettiinajo (B B)" (näppäimellä B kahdesti 1,5 s sisällä, koska B on myös vinssi ylös -näppäin). Peli ajaa loput vaiheet automaattisesti, **ei bonusta**.
+**Automaattitila / testit**: `?auto=1` (ilman `&pk=1`), `window.PK_AUTO=true` tai nostosuunnittelun simulaatio: T käynnistää saman järjestyksen automaattisesti nopeutettuna (~15–25 s pelissä), joten olemassa olevat testit toimivat; `&pk=1` pakottaa manuaalitilan testeissä, `TA.PK.force=true/false` ohittaa.
+**Ei koske**: LR 1200 / LR 1800 -telanosturia eikä nostosuunnittelun "Suorita"-keikkaa (JOB.kind 'suoritus', 'tuuli') – niissä vanha automaattinen pakettiinajo. Palvelu-/huoltoviat (letkurikko, öljyvuoto) käyttävät edelleen automaattista tukijalkojen nostoa.
+Testit: test/pk_smoke.js (`PKT.run(vk,'all')`: ok, wrong, touch, twoblock, skip, auto; `PKT.pose(vk,vaihe)` kuvia varten), kuvat game3_assets/kuvat/paketti_*.png.
+
+## Valikkovirta: ohjattu aloitus (22.12.2026; EI JULKAISTU; korjattu 22.12.: nostosuunnittelussa ei aluevalintaa, keikalla kiinteä kotialue)
+
+Aloitus on jaettu yhteen asiaan per ruutu (sama tyyli kuin kielivalinta). Aiempi yhden pitkän aloitusnäytön sekamelska (alue, nosturi, asetukset, nostosuunnittelu-nappi samalla sivulla) on purettu vaiheiksi:
+
+1. **Kieli** (FI / English; muistetaan, `?lang=` ohittaa).
+2. **Tila**: kaksi isoa korttia – **📐 Nostosuunnittelu** (suunnittele nosto LTM 1750-9.1:llä tai LR 1200.1:llä kuormitustaulukoista, Suorita 3D:ssä / Aja itse) ja **🏗 Keikan ajo** (aja nosturi työmaalle ja tee keikka). Hiiri, kosketus ja näppäimistö (1 / 2, nuolet + Enter).
+3. a) **Nostosuunnittelu** → avautuu suoraan suunnittelunäkymä (viimeksi käytetty: LTM 1750 tai LR 1200.1; näkymän oma Nosturi-valinta vaihtaa niiden välillä).
+   b) **Keikan ajo** → **Alue** (Raahe / Porvoo / Tupos -kortit) → **Muut valinnat** (pelaajan nimi, nosturi, aika/sää/liikenne/grafiikka/huoltoviat, ulkoasu ja ääni, pistetaulu, ohjeet) → **Aja keikalle!**.
+4. Joka vaiheessa vasemmassa yläkulmassa **← Takaisin** edelliseen vaiheeseen (tila → kielivalinta, alue → tila, muut valinnat → alue, suunnittelu → tila; Esc / Backspace toimii samoin) ja oikeassa yläkulmassa pieni **🌐 FI / EN** -kielinappi (avaa kielivalinnan ja palaa samaan vaiheeseen). Pelin **Valikko**-nappi (ja keikan lopetusruutujen Valikko-napit) avaa suoraan *Muut valinnat* -vaiheen; sieltä Takaisin vie aluevalintaan.
+
+**Ratkaisut**
+- *Nostosuunnittelussa EI valita aluetta (22.12. korjaus).* Jokaisella nostosuunnittelukeikalla on **kiinteä kotialue**: se paikkakunta, jolle keikka on alun perin tehty (taulukko alla; koodissa `NP_HOME` / `npHome(task)` tiedostossa `src/69-nostosuunnittelu.js`). Keikan nimen alla näkyy vain teksti **"Paikka: Raahe, Lapaluoto"** (EN "Location: …"), ei valintaa. Kun suunnittelussa valitaan keikka, jonka kotialue on eri kuin ladattu alue, selain **lataa sivun uudelleen kotialueella** osoitteella `?area=<kotialue>&plan=1|lr1200&task=<keikan tunnus>` (karttadata on erillinen tiedosto): suunnittelunäkymä ja valittu keikka säilyvät, FI/EN säilyy. Saman kotialueen keikkojen välillä ei ladata sivua uudelleen. Suunnittelunäkymän avautuessa oletuskeikka on ladatun alueen ensimmäinen keikka (esim. Tupos: LTM → moduulit, LR → kattila); `?task=ID` ilman aluetta (esim. linkki `?plan=1&task=masto`) siirtyy automaattisesti keikan kotialueelle. Aluekohtaiset "vaihda aluetta" -viestit (kello, lossi, sauna) on poistettu, koska keikan alue on aina oikea.
+  | Kotialue | LTM 1750 -keikat | LR 1200.1 -keikat |
+  |---|---|---|
+  | **Raahe, Lapaluoto** | tuuli80, tuuli55, tuuli40 (tuulimyllyt), paperi (paperikoneen telat), vaunu (suistunut junanvaunu), kp_lossi (Hailuodon lossi), tandem_lr (kaukolämpökanaali, koodin oletus) | lr_silta (kuljetinsilta), lr_paalutus (ponttiseinä), lr_tuulihuolto, lr_sauna (mökkisauna proomulta) |
+  | **Porvoo, Kilpilahti** | kolonni, reaktori, masto (voimajohtopylväs) | lr_soihtu (soihtupiippu), lr_halli (hallin kattoristikot) |
+  | **Tupos, Liminka** | kp_kello (kirkonkello), moduulit (kerrostalon moduulit) | lr_kattila (biovoimalan kattila), lr_motari (siltapalkit moottoritien yli) |
+  Uusi keikka: lisää rivi `NP_HOME`-tauluun (tai kenttä `home:` keikkaan) ja `test/plan_home_check.mjs`:n `EXPECT`-tauluun.
+- Nostosuunnittelun nappi ja aluekortit on poistettu *Muut valinnat* -vaiheesta (`#goPlan`, `#areas`); sen yläreunassa on vain aluerivi (nykyinen alue + **Vaihda alue**). Otsikot numeroitu uudelleen 1–3. Pitkät ohjetekstit (ohjaimet, 1750-keikat, nostosuunnittelu) siirrettiin valintojen alapuolelle otsikon *Ohjeet ja tietoa* alle, jotta Aloita-nappi on lähellä.
+- Alueen valinta samaan alueeseen ei lataa sivua uudelleen; toinen alue lataa sivun osoitteella `?area=X&step=opts` ja jatkaa Muut valinnat -vaiheesta.
+
+**URL-parametrit (ohittavat vaiheita; testit ja suorat linkit)**: `?auto=1` suoraan peliin (ei vaiheruutuja), `?plan=1` / `?plan=lr1200` suoraan LTM- / LR-suunnittelunäkymään, `?lang=fi|en` ohittaa kielivalinnan, `?area=X` ohittaa aluevaiheen Keikan ajo -valinnassa (ja valitsee alueen), `?step=mode|area|opts` suoraan vaiheeseen. Muut vanhat parametrit (`veh`, `tod`, `wx`, `gfx`, `traffic`, `job`, `cam`, `joy`) toimivat ennallaan.
+
+**Tiedostot**: `src/72-valikkovirta.js` (vaiheohjain: tila- ja aluevaihe, Takaisin, kielinappi, suunnittelunäkymän Takaisin, näppäimistö; ei Alue-valintaa), `src/head.html` (CSS, Takaisin- ja kielinappi, aluerivi, aluekortit ja goPlan pois), `src/70-game.js` (buildMenu ilman aluekortteja; Valikko-nappi), `src/60-crane.js` / `src/75-pizza.js` / `src/78-stats.js` (Valikko avaa vaiheen), `src/07-i18n-en-valikot.js` + `tools/i18n/ui_en.json` (EN), kotialue: `NP_HOME`, `npHome`, `npGoHome`, `npPickTask` (`69-nostosuunnittelu.js`, `69-nostosuunnittelu-lr1200.js`; Paikka-teksti `#plPl` / `#lpPl`); alue-gate-viestit poistettu (`69-np-kp-kello|lossi.js`, `69-np-lr-sauna3d.js`). Testit: `test/lang_flow.mjs` (uusi virta + suunnittelun kotialue), `test/plan_home_check.mjs` (kaikki 20 keikkaa FI+EN kotialueellaan), `test/plan_smoke.js`, `test/lrp_smoke.js`, `test/i18n_plan_*.js` (avaavat suunnittelun tilavalinnan kortista tai `TA.pln.open()`:lla). Kuvat `game3_assets/kuvat/valikko_*.png`.
