@@ -115,7 +115,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt" data-t="joyL">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt" data-t="joyR">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading" data-t="loading">Ladataan karttaa…</div><div id="osmattr" data-t="osm">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-22 15:43 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
+<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-22 17:58 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
 <div id="stAreaLine"></div>
 <p data-t="intro">Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten sekä Limingan Tupos. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <h3 data-t="nameH">Pelaajan nimi</h3><input id="pName" maxlength="20" placeholder="Kirjoita nimesi" data-ta="placeholder:nameP" autocomplete="nickname" style="font-size:18px;padding:8px 12px;border-radius:7px;border:2px solid #ffd400;background:#122012;color:#fff;text-align:center;width:min(280px,80vw)"><div id="pNameW" data-t="nameW" style="display:none;color:#ff7a6a;font-size:13px;margin-top:4px">Kirjoita ensin nimesi, niin pisteet tallentuvat pistetauluun.</div>
@@ -2552,7 +2552,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue","tupos":"Tupos (Liminka) – kylä, Sale ja Ouluntien varsi"};for(const k in AREAS)AREAS[k]=_t(AREAS[k]);
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent=_t('Ladataan karttaa: ')+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-22 15:43')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-22 17:58')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -2670,7 +2670,8 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x9cc7e8);scene.f
 const cam=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.3,5000);
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();});
 const hemi=new THREE.HemisphereLight(0xffffff,0x4d6b3a,1.0);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff4e0,1.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:1,far:700});sun.shadow.bias=-0.0004;scene.add(sun);scene.add(sun.target);
+const sun=new THREE.DirectionalLight(0xfff4e0,1.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);   // GFX1: varjokameran koko, sijainti ja bias -> 21-varjot.js (shdUpdate)
+scene.add(sun.target);
 const SUNDIR=new THREE.Vector3(-160,260,-110);
 // --- terrain mesh on the landuse grid (OSM landuse/natural classes -> colours; water cells drawn as seabed) ---
 const terrain={};
@@ -2876,6 +2877,79 @@ const poiLabels=[];
 }
 function updateLabels(){const big=isCrane(vk)||vk==='lumiaura'?1.5:1;for(const l of nameLabels){const d=Math.hypot(l.x-car.x,l.z-car.y);l.spr.visible=d<260;if(l.spr.visible){l.spr.material.opacity=d<180?1:1-(d-180)/80;l.spr.position.y=l.gy+5.5*big;}}
  for(const l of poiLabels){const d=Math.hypot(l.x-car.x,l.z-car.y);l.spr.visible=d<l.far&&d>l.near;}}
+
+// ==== 21-varjot.js ====
+// ---------- GFX1: aurinkovarjot + kevyt-tason lappavarjot ----------
+// Normaali-taso: yksi 2048x2048 PCF-soft-varjokartta. Ortografinen varjokamera SEURAA TYOALUETTA (ei koko karttaa):
+//   ajossa   = auto + 14 m keulan eteen, puolileveys 56 m
+//   nostossa = nosturi + koukun/kuorman alapiste + sen varjopiste maassa + puomin karjen varjopiste -> pienin porras SHD.steps, johon ne mahtuvat
+// Kohdepiste napsautetaan varjokartan texel-ruudukkoon valon omassa koordinaatistossa (texel snapping) -> varjon reuna ei valky, kun tyoalue liukuu.
+// Varjokamera ei riipu katselukamerasta -> kameran kaanto/zoom ei muuta varjoa. Bias lasketaan texelin koosta ja auringon korkeudesta (ei acnea / peter-panningia).
+// Nostotilassa (auto paikallaan) varjokartta paivitetaan joka toinen ruutu (nosturin liikkeet ovat hitaita) -> suorituskyky.
+// Kevyt-taso (?gfx=kevyt, mobiilin oletus): varjokartta pois; koukun/kuorman alle piirretaan halpa lappavarjo (blob), joka tiivistyy ja tummuu laskettaessa.
+// Normaali-tasolla sama lappa on himmea kontaktivarjo suoraan kuorman alla (aurinkovarjo on sivussa auringon kulman verran -> yhdessa ne nayttavat korkeuden).
+// Ennen GFX1:ta varjokamera oli kiintea +-70 m auton ymparilla (6,8 cm/texel, bias 28 cm, ei texel-snappia, paivitys joka ruutu, kevyt-tasolla ei mitaan varjoa).
+const SHD={on:false,gfx:'',map:2048,half:0,steps:[40,56,72,96,128],D:600,tick:0,upd:0,every:1,force:true,need:0,el:0,fx:0,fz:0,snapErr:0,blobOp:0,
+ _z:new THREE.Vector3(),_x:new THREE.Vector3(),_y:new THREE.Vector3(),_up:new THREE.Vector3(0,1,0),_v:new THREE.Vector3(),_b:new THREE.Box3(),pts:[]};
+function shdSetHalf(h){SHD.half=h;const c=sun.shadow.camera;c.left=-h;c.right=h;c.top=h;c.bottom=-h;c.near=10;c.far=SHD.D+700;c.updateProjectionMatrix();
+ const tx=2*h/SHD.map,cot=Math.min(4,Math.sqrt(Math.max(0,1-SHD.el*SHD.el))/Math.max(0.15,SHD.el));   // texelin koko (m) ja auringon korkeuskulman kotangentti
+ sun.shadow.bias=-(0.025+tx*cot*0.9)/(c.far-c.near);sun.shadow.normalBias=Math.max(0.03,tx*0.8);SHD.force=true;}
+// pienin ympyra (laatikon keskipiste + suurin etaisyys) annetuille xz-pisteille
+function shdFit(n){const P=SHD.pts;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<n;i++){const p=P[i];if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<z0)z0=p[1];if(p[1]>z1)z1=p[1];}
+ const cx=(x0+x1)/2,cz=(z0+z1)/2;let r=0;for(let i=0;i<n;i++){const d=Math.hypot(P[i][0]-cx,P[i][1]-cz);if(d>r)r=d;}return [cx,cz,r];}
+// pisteen P varjopiste maassa (tasolla gy), siirtyma rajattu 140 m:iin (matala ilta-aurinko)
+function shdGround(P,gy,out){const z=SHD._z,h=Math.max(0,P.y-gy);let t=h/Math.max(0.15,z.y);const hor=t*Math.hypot(z.x,z.z);if(hor>140)t*=140/hor;out[0]=P.x-z.x*t;out[1]=P.z-z.z*t;return out;}
+function shdUpdate(dt,gy){
+ if(SHD.gfx!==CFG.gfx){SHD.gfx=CFG.gfx;SHD.on=!LIGHTGFX();renderer.shadowMap.autoUpdate=false;SHD.force=true;}
+ const z=SHD._z.copy(SUNDIR).normalize(),x=SHD._x.crossVectors(SHD._up,z).normalize(),y=SHD._y.crossVectors(z,x);   // valon kanta = three.js:n lookAt (up = +Y)
+ if(Math.abs(z.y-SHD.el)>1e-4){SHD.el=z.y;if(SHD.half)shdSetHalf(SHD.half);}
+ const crane=craneActive(),P=SHD.pts;while(P.length<4)P.push([0,0]);
+ let cx=car.x,cz=car.y,need=44;
+ if(crane){let bx=car.x,bz=car.y,tip=null;
+  try{const ud=rigUd();if(LR.ctl&&ud&&ud.tip){ud.tip.getWorldPosition(SHD._v);tip=SHD._v;}else if(model&&model.userData.tip){model.userData.tip.getWorldPosition(SHD._v);tip=SHD._v;}}catch(e){}
+  const L=(CR.load&&!CR.landed)?CR.P:CR.hook;
+  if(LR.ctl&&tip){bx=CR.hook.x;bz=CR.hook.z;}                                   // apunosturi (LR) ohjauksessa: tyoalue = sen koukun ymparisto
+  P[0][0]=bx;P[0][1]=bz;P[1][0]=L.x;P[1][1]=L.z;shdGround(L,gy,P[2]);let n=3;if(tip){shdGround(tip,gy,P[3]);n=4;}
+  const mx=SHD.steps[SHD.steps.length-1];let f=shdFit(n);
+  if(f[2]+22>mx&&n===4)f=shdFit(3);                                              // ei mahdu: jata puomin karjen varjo pois,
+  if(f[2]+22>mx){P[0][0]=P[1][0];P[0][1]=P[1][1];f=shdFit(3);}                   // sitten nosturin runko (kuorman lasku on tarkein),
+  if(f[2]+22>mx){f=[P[1][0],P[1][1],mx-22];}                                     // viimeksi vain kuorman alapiste
+  cx=f[0];cz=f[1];need=f[2]+22;}
+ else{cx+=Math.cos(car.h)*14;cz+=Math.sin(car.h)*14;need=50;}
+ let h=SHD.steps[SHD.steps.length-1];for(const s of SHD.steps)if(s>=need){h=s;break;}
+ if(h<SHD.half&&need>h-6)h=SHD.half;                                             // hystereesi: pienenna vasta kun mahtuu selvasti (ei edestakaista vaihtelua)
+ if(h!==SHD.half)shdSetHalf(h);
+ SHD.need=need;SHD.fx=cx;SHD.fz=cz;
+ // texel snapping valon xy-tasossa
+ const tx=2*SHD.half/SHD.map,lx=cx*x.x+gy*x.y+cz*x.z,ly=cx*y.x+gy*y.y+cz*y.z,dx=Math.round(lx/tx)*tx-lx,dy=Math.round(ly/tx)*tx-ly;
+ const px=cx+x.x*dx+y.x*dy,py=gy+x.y*dx+y.y*dy,pz=cz+x.z*dx+y.z*dy;
+ sun.target.position.set(px,py,pz);sun.position.set(px+z.x*SHD.D,py+z.y*SHD.D,pz+z.z*SHD.D);sun.target.updateMatrixWorld();
+ {const qx=(px*x.x+py*x.y+pz*x.z)/tx,qy=(px*y.x+py*y.y+pz*y.z)/tx;SHD.snapErr=Math.max(Math.abs(qx-Math.round(qx)),Math.abs(qy-Math.round(qy)));}
+ SHD.tick++;SHD.every=(crane&&Math.abs(car.v)<0.5)?2:1;
+ if(SHD.on&&(SHD.force||SHD.tick%SHD.every===0)){renderer.shadowMap.needsUpdate=true;SHD.upd++;SHD.force=false;}
+ shdBlob(gy);}
+// --- lappavarjot suoraan koukun/kuorman alla (laskukohdan ja korkeuden hahmotus): kevyt-tasolla ainoa varjo, normaalitasolla himmea kontaktivarjo aurinkovarjon lisana ---
+const BLOB=(()=>{const mk=(round)=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  if(round){const gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(0.55,'rgba(0,0,0,0.75)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);}
+  else{g.fillStyle='rgba(0,0,0,0.2)';for(let i=0;i<10;i++)g.fillRect(2+i*1.6,2+i*1.6,60-i*3.2,60-i*3.2);}   // pehmea suorakaide (ei ctx.filter: iOS Safari ei tue)
+  const t=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}));
+  m.geometry.rotateX(-Math.PI/2);m.renderOrder=3;m.visible=false;m.userData.noCollide=true;m.userData.blob=true;scene.add(m);return m;};
+ return {hook:mk(true),load:mk(false)};})();
+function shdLoadDims(ld){if(ld._shd)return ld._shd;const m=ld.mesh,ry=m.rotation.y;let d=[3,3];try{m.rotation.y=0;m.updateMatrixWorld(true);SHD._b.setFromObject(m);const s=SHD._b.getSize(SHD._v);if(s.x>0.1&&s.z>0.1&&isFinite(s.x+s.z))d=[s.x,s.z];}catch(e){}m.rotation.y=ry;m.updateMatrixWorld(true);return ld._shd=d;}
+function shdBlob(gy){const hk=BLOB.hook,lb=BLOB.load;hk.visible=false;lb.visible=false;
+ const op=LIGHTGFX()?0.42:Math.max(0.2,0.34-0.08*sun.intensity);SHD.blobOp=+op.toFixed(3);
+ if(op<0.02||!craneActive()||CR.state!=='ready'||CR.tip||!craneObj.hook||!craneObj.hook.visible)return;
+ const ld=CR.load;
+ if(ld&&ld.mesh){if(CR.landed)return;const d=shdLoadDims(ld),bot=CR.P.y-(ld.h||0)/2,y0=supportAt(CR.P.x,CR.P.z,ld),hh=Math.max(0,bot-y0),k=1.12+Math.min(0.5,hh*0.02);
+  lb.position.set(CR.P.x,y0+0.05,CR.P.z);lb.rotation.y=-(ld.yaw||0);lb.scale.set(d[0]*k*64/46,1,d[1]*k*64/46);lb.material.opacity=op*Math.max(0.4,1-hh/45);lb.visible=true;}
+ else{const y0=supportAt(CR.hook.x,CR.hook.z),hh=Math.max(0,CR.hook.y-y0),s=(1.3+Math.min(1.6,hh*0.035))*Math.max(1,craneObj.hook.scale.x||1);
+  hk.position.set(CR.hook.x,y0+0.05,CR.hook.z);hk.scale.set(s,1,s);hk.material.opacity=op*Math.max(0.4,1-hh/45);hk.visible=true;}}
+// testi-/debug-tiedot (TA.gfx1())
+function shdInfo(){let cast=0;scene.traverse(o=>{if(o.isMesh&&o.castShadow&&o.visible)cast++;});const c=sun.shadow.camera;
+ return {shadows:!!(SHD.on&&renderer.shadowMap.enabled&&sun.castShadow),type:renderer.shadowMap.type===THREE.PCFSoftShadowMap?'PCFSoft':String(renderer.shadowMap.type),map:SHD.map,mapReal:sun.shadow.map?sun.shadow.map.width:0,half:SHD.half,proj:+(2/c.projectionMatrix.elements[0]).toFixed(1),texelCm:+(200*SHD.half/SHD.map).toFixed(1),need:+SHD.need.toFixed(1),
+  snap:SHD.snapErr<1e-3,snapErr:+SHD.snapErr.toFixed(5),every:SHD.every,upd:SHD.upd,tick:SHD.tick,bias:+sun.shadow.bias.toFixed(6),normalBias:+sun.shadow.normalBias.toFixed(3),casters:cast,
+  focus:[+SHD.fx.toFixed(1),+SHD.fz.toFixed(1)],car:[+car.x.toFixed(1),+car.y.toFixed(1)],sunI:+sun.intensity.toFixed(2),hemiI:+hemi.intensity.toFixed(2),dir:[+SHD._z.x.toFixed(3),+SHD._z.y.toFixed(3),+SHD._z.z.toFixed(3)],
+  blob:BLOB.hook.visible||BLOB.load.visible,blobOp:SHD.blobOp,blobY:BLOB.load.visible?+BLOB.load.position.y.toFixed(2):BLOB.hook.visible?+BLOB.hook.position.y.toFixed(2):null,blobSize:BLOB.load.visible?[+BLOB.load.scale.x.toFixed(2),+BLOB.load.scale.z.toFixed(2)]:BLOB.hook.visible?[+BLOB.hook.scale.x.toFixed(2)]:null};}
 
 // ==== 30-models.js ====
 // ---------- vehicle models ----------
@@ -3866,7 +3940,7 @@ function updatePrecip(dt,cx,cy,cz){if(!ENV.rain&&!ENV.winter)return;const p=PREC
  if(ENV.rain){const a=PREC.rain.geometry.attributes.position.array;for(let i=0;i<n;i++){const x=wrap(p[i*3]+cx,cx),z=wrap(p[i*3+2]+cz,cz),y=cy-8+p[i*3+1];a[i*6]=x;a[i*6+1]=y;a[i*6+2]=z;a[i*6+3]=x+0.05;a[i*6+4]=y+0.75;a[i*6+5]=z+0.02;}PREC.rain.geometry.attributes.position.needsUpdate=true;}
  else{const a=PREC.snow.geometry.attributes.position.array;for(let i=0;i<n;i++){a[i*3]=wrap(p[i*3]+cx,cx);a[i*3+1]=cy-8+p[i*3+1];a[i*3+2]=wrap(p[i*3+2]+cz,cz);}PREC.snow.geometry.attributes.position.needsUpdate=true;}}
 function applyEnv(){const tod=CFG.tod,wx=CFG.wx;
- const T={aamu:{sky:0xf2c7a6,hemi:0.75,sun:1.25,col:0xffc999,el:0.33,exp:1.0},paiva:{sky:0x9cc7e8,hemi:1.0,sun:1.6,col:0xfff4e0,el:1,exp:1.05},ilta:{sky:0xe99a68,hemi:0.55,sun:1.15,col:0xff9e5e,el:0.2,exp:1.0},yo:{sky:0x070d1c,hemi:0.09,sun:0.1,col:0x8aa2ff,el:0.9,exp:1.15}}[tod]||{};
+ const T={aamu:{sky:0xf2c7a6,hemi:0.75,sun:1.25,col:0xffc999,el:0.33,exp:1.0},paiva:{sky:0x9cc7e8,hemi:0.9,sun:1.75,col:0xfff4e0,el:1,exp:1.05},ilta:{sky:0xe99a68,hemi:0.55,sun:1.15,col:0xff9e5e,el:0.2,exp:1.0},yo:{sky:0x070d1c,hemi:0.09,sun:0.1,col:0x8aa2ff,el:0.9,exp:1.15}}[tod]||{};
  ENV.night=tod==='yo';ENV.dark=tod==='yo'?1:(tod==='ilta'||tod==='aamu')?0.25:0;ENV.winter=wx==='talvi';ENV.rain=wx==='sade';ENV.fog=wx==='sumu';
  const sky=new THREE.Color(T.sky);let near=450,far=2300,hemiI=T.hemi,sunI=T.sun;
  if(ENV.night){near=80;far=900;}
@@ -6426,7 +6500,7 @@ const LRP_TASKS=[
 const LRP={d:null,loading:null,task:LRP_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',zTxt:'',el:null,cv:null,q:null};
 const LRP_COL=['#3fbf4f','#ffd400','#e5453a'];
 function lrpLoad(){if(LRP.d)return Promise.resolve(LRP.d);if(LRP.loading)return LRP.loading;
- LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-22 15:43').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
+ LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-22 17:58').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
 function lrpBest(){CFG.planLr=CFG.planLr||{};return CFG.planLr;}
 function lrpCurEval(){const c=LRP.cfg,hb=LRP.d.hb.find(h=>h.capacity_t===c.hbc);return {hb:hb,ev:lrpEvalAll(LRP.d,LRP.task,c,hb,c.falls)};}
 function lrpOptFor(task){if(!LRP.opts[task.id])LRP.opts[task.id]=lrpOptimize(LRP.d,task);return LRP.opts[task.id];}
@@ -6716,7 +6790,7 @@ function npPlaceEl(sel,id,t){let e=document.getElementById(id);if(!e){e=document
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=[_t('vihreä'),_t('keltainen'),_t('punainen')];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-22 15:43').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-22 17:58').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -11244,7 +11318,7 @@ function frame(now){const rdt=(now-last)/1000;const dt=Math.min(0.05,rdt);last=n
  if(mode==='pizza'&&PZ.active)h+=pizzaHud();
  h+=_t('Pisteet <b>')+score+'</b> · 🥇'+gold+' 🥈'+silver+' 🥉'+bronze+(crashes?_t(' · kolarit ')+crashes:'')+(vk==='lumiaura'&&PLOW.m?_t(' · aurattu ')+PLOW.m+' m':'');HB.setHud(h);
  if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent='';}HB.tick(dt);
- sun.position.set(car.x+SUNDIR.x,SUNDIR.y,car.y+SUNDIR.z);sun.target.position.set(car.x,gy,car.y);sun.target.updateMatrixWorld();
+ shdUpdate(dt,gy);   // GFX1: varjokamera seuraa tyoaluetta (21-varjot.js)
  craneFx(dt);if(CR.shake>0){const k=CR.shake;cam.position.x+=(Math.random()-0.5)*k;cam.position.y+=(Math.random()-0.5)*k*0.6;cam.position.z+=(Math.random()-0.5)*k;}
  cabFinish(dt);renderer.render(scene,cam);requestAnimationFrame(frame);}
 // crane UI layout: LICCON sits in the minimap's spot (top right, under the top buttons) and the minimap is hidden.
@@ -11307,6 +11381,7 @@ Object.assign(window.TA,{roads,MAP,svRoute,svPlan,svBox,get running(){return run
 // Object.assign copies getter values once -> live accessors for the debug/test API
 Object.defineProperty(window.TA,'running',{get:()=>running,configurable:true});Object.defineProperty(window.TA,'V',{get:()=>V,configurable:true});Object.defineProperty(window.TA,'vk',{get:()=>vk,set:v=>{vk=v;V=VEH[v];CFG.vk=v;},configurable:true});
 Object.assign(window.TA,{svMovePlan,svRoadPts,svPosesRoad,svMvEval,svMvObs,svPoseOk,svPudSep,svPoseFree});
+Object.assign(window.TA,{gfx1:shdInfo,SHD,renderer,scene,sun,hemi});
 applyEnv();applyTreeDensity();
 if(QS.get('auto')==='1')startGame();
 if(QS.get('cam'))camMode=+QS.get('cam');
