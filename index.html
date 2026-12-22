@@ -115,7 +115,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt" data-t="joyL">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt" data-t="joyR">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading" data-t="loading">Ladataan karttaa…</div><div id="osmattr" data-t="osm">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-22 10:21 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
+<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-22 15:43 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
 <div id="stAreaLine"></div>
 <p data-t="intro">Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten sekä Limingan Tupos. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <h3 data-t="nameH">Pelaajan nimi</h3><input id="pName" maxlength="20" placeholder="Kirjoita nimesi" data-ta="placeholder:nameP" autocomplete="nickname" style="font-size:18px;padding:8px 12px;border-radius:7px;border:2px solid #ffd400;background:#122012;color:#fff;text-align:center;width:min(280px,80vw)"><div id="pNameW" data-t="nameW" style="display:none;color:#ff7a6a;font-size:13px;margin-top:4px">Kirjoita ensin nimesi, niin pisteet tallentuvat pistetauluun.</div>
@@ -2146,6 +2146,106 @@ Object.assign(I18N_EN,{
 "Syväys {0} m · uppouma {1} t · KB {2} m · BM {3} m · KG {4} m · kallistusmomentti {5} t·m (painolastin jälkeen {6} t·m, painolasti {7} t)":"Draught {0} m · displacement {1} t · KB {2} m · BM {3} m · KG {4} m · heeling moment {5} t·m (after ballast {6} t·m, ballast {7} t)"
 });
 
+// ==== 07-i18n-en-npkp2.js ====
+// ---------- EN-käännökset: KIELI POSKELLA 2 -keikat (69-np-kp-lato/lintutorni/kuusi/kiitotie.js, 69-np-kp-0yht2.js): lato, lintutorni, joulukuusi, kiitotievalo ----------
+// Täydentää src/06-i18n-en.js:n sanakirjaa (avain = suomenkielinen alkuteksti). Tarkistus: node test/_kp2_i18n.mjs
+Object.assign(I18N_EN,{
+"Selvä":"Got it",
+"Lato Lakeudelta lähemmäs tietä – \"että näkyy ohikulkijoille\"":"Barn from the plains closer to the road – \"so passers-by can see it\"",
+"Noston aloitusaika (tuuli yltyy päivän mittaan)":"Lift start time (wind picks up during the day)",
+"Tupoksen pellolla seisoo kallistunut vanha lato, jonka isäntä haluaa lähemmäs tietä \"että näkyy ohikulkijoille\". Lato painaa 7,5 t, on 12 m pitkä ja niin hauras, että se pysyy koossa lähinnä muistoilla: jos kuorma heiluu yli 5° tai kiihtyy yli 0,5 m/s², rasitus kertyy ja lato romahtaa (keikka epäonnistuu, −300 p). Nosta lato hitaasti ja tasaisesti, älä tee äkkinäisiä liikkeitä. Säde on pitkä (40 m), koska pelto on pehmeää turvetta ja nosturi seisoo tien vieressä; tuulinen päivä lisää heilahtelua, joten valitse nostolle sopiva aloitusaika. Maapaine (Tupoksen turve) ja alusmatto vaikuttavat tukijalkoihin. Isäntä kommentoi nostoa. Suoritus 3D:ssä Tupos-alueella.":"On a field in Tupos stands a leaning old barn that the farmer wants closer to the road \"so passers-by can see it\". The barn weighs 7.5 t, is 12 m long and so fragile that it holds together mostly on memories: if the load swings more than 5° or the boom tip accelerates more than 0.5 m/s², strain builds up and the barn collapses (job failed, −300 p). Lift the barn slowly and smoothly, no sudden moves. The radius is long (40 m) because the field is soft peat and the crane stands by the road; a windy day adds swing, so choose a suitable start time. Ground pressure (Tupos peat) and the outrigger mats affect the outriggers. The farmer comments on the lift. 3D execution in the Tupos area.",
+"Tuuliennuste 10 m:n korkeudella: klo 06 ~2,8 m/s, kasvaa ~0,4 m/s tunnissa. Ladon tuulipinta on suuri (~43 m²) ja tuuli lisää heilahtelua nostettaessa. Heilunnan raja 5,0°, kiihtyvyyden raja 0,5 m/s².":"Wind forecast at 10 m height: ~2.8 m/s at 06:00, rising ~0.4 m/s per hour. The barn has a large wind area (~43 m²) and wind adds swing during the lift. Swing limit 5.0°, acceleration limit 0.5 m/s².",
+"Kallistunut lato (7,5 t, hauras)":"Leaning barn (7.5 t, fragile)",
+"Isäntä: \"Ennen tämä tehtiin hevosella. Se oli hitaampaa, mutta lato ei ainakaan pelännyt.\"":"Farmer: \"This used to be done with a horse. It was slower, but at least the barn wasn't afraid.\"",
+"Isäntä: \"Hellästi nyt, tämä pitelee kasassa lähinnä muistoilla!\"":"Farmer: \"Gently now, it's held together mostly by memories!\"",
+"Isäntä: \"Isoisä rakensi tämän 1927. Ei se silloinkaan ollut suorassa.\"":"Farmer: \"Grandpa built this in 1927. It wasn't straight even then.\"",
+"Isäntä: \"Kyllä se näkyy jo tielle! Naapuri tulee varmaan kysymään, onko lato myytävänä.\"":"Farmer: \"It's already visible from the road! The neighbour will probably ask if the barn is for sale.\"",
+"Isäntä: \"Älä katso alas. Ei, ihan oikeasti, älä katso alas.\"":"Farmer: \"Don't look down. No, really, don't look down.\"",
+"Isäntä: \"Natisee! Ei saa natista! Hiljemmin se nosturi!\"":"Farmer: \"It's creaking! It's not allowed to creak! Slower with that crane!\"",
+"Isäntä: \"Hups – ei noin lujaa, tuo on vanhaa kuusta eikä titaania!\"":"Farmer: \"Whoa – not so fast, that's old spruce, not titanium!\"",
+"Isäntä: \"Nyt näkyy tielle! Turistit pysähtyy kuvaamaan – pitää panna kyltti: Lato, vuodesta 1927.\"":"Farmer: \"Now it shows from the road! Tourists will stop to take photos – I'll put up a sign: Barn, since 1927.\"",
+"Isäntä: \"No niinhän siinä kävi... Se oli kyllä jo kallellaan ennen kuin aloitettiin. Vakuutusyhtiölle sanotaan, että ukkonen.\"":"Farmer: \"Well, that's how it went... It was leaning even before we started. We'll tell the insurance company it was lightning.\"",
+"Tupoksesta ei löytynyt peltoa ladon siirtoon":"No field for moving the barn was found in Tupos",
+"Isäntä":"Farmer",
+"Ohikulkijat – \"näkyykö lato?\"":"Passers-by – \"can you see the barn?\"",
+"Uusi paikka – näkyy tielle":"New spot – visible from the road",
+"Pellolla odottaa kallistunut lato: nosta se tien viereen merkitylle paikalle. Lato on hauras – heilunta yli 5° tai kiihtyvyys yli 0,5 m/s² rikkoo sen. Nosta hitaasti!":"A leaning barn waits in the field: lift it next to the road, to the marked spot. The barn is fragile – swing over 5° or acceleration over 0.5 m/s² will break it. Lift slowly!",
+"<br>Lato: heilunta <b>{0}°</b> (raja 5,0°) · kiihtyvyys <b>{1}</b> m/s² (raja 0,5) · rasitus <b>{2} %</b>":"<br>Barn: swing <b>{0}°</b> (limit 5.0°) · acceleration <b>{1}</b> m/s² (limit 0.5) · strain <b>{2} %</b>",
+" · <b>LATO ROMAHTI</b>":" · <b>BARN COLLAPSED</b>",
+"\nLadon suurin heilunta {0}°, suurin kiihtyvyys {1} m/s².":"\nBarn's maximum swing {0}°, maximum acceleration {1} m/s².",
+"💥 LATO ROMAHTI! Heilunta {0}° / kiihtyvyys {1} m/s² ylitti ladon kestävyyden. Keikka epäonnistui (−{2} p).":"💥 THE BARN COLLAPSED! Swing {0}° / acceleration {1} m/s² exceeded the barn's strength. Job failed (−{2} p).",
+"💥 Lato romahti":"💥 The barn collapsed",
+"Lintutorni Liminganlahdella siirtyy 3 metriä – pesimärauha!":"Bird tower at Liminganlahti moves 3 metres – nesting peace!",
+"Liminganlahden pesimäalueen reunalla seisova lintutorni (4,4 t, 9 m korkea) siirretään 3 m sivuun uudelle perustukselle: bongarit seisovat vieressä kiikareineen ja haahkat hautovat parinkymmenen metrin päässä. Pesimärauha on pyhä: nosturin melu (nopeat ohjainliikkeet, korkeat kierrokset, vinssin nopeus) pelästyttää linnut, ja jokainen häiriö vie pisteitä. Toistuva häiriö tai liian pitkä kesto (yli 120 s noston alusta) johtaa kirjeeseen lehteen (−100 p). Tornin tuulipinta on suuri, joten nostoajaksi kannattaa valita aamu. Lyhyt siirto mutta pitkä säde (36 m): pehmeä turve vaatii isoja alusmattoja. Suoritus 3D:ssä Tupos-alueella (Liminganlahden pesimäalue kuvitteellisesti Tuposin laidalla).":"A bird-watching tower (4.4 t, 9 m tall) at the edge of the Liminganlahti nesting area is moved 3 m sideways to a new foundation: birdwatchers stand next to it with binoculars and the eiders are brooding some twenty metres away. Nesting peace is sacred: crane noise (fast control movements, high revs, winch speed) scares the birds, and every disturbance costs points. Repeated disturbance or too long a duration (over 120 s from the start of the lift) leads to a letter to the newspaper (−100 p). The tower has a large wind area, so choose the morning for the lift. Short move but long radius (36 m): the soft peat needs big outrigger mats. 3D execution in the Tupos area (the Liminganlahti nesting area imagined at the edge of Tupos).",
+"Pesimärauha: melun raja 58 dB (ohjainliikkeet + moottorin kierrokset), nostoaika enintään 120 s. Tuuliennuste: klo 05–06 ~2,8 m/s, kasvaa ~0,4 m/s tunnissa; tornin tuulipinta ~31 m².":"Nesting peace: noise limit 58 dB (control movements + engine revs), lift time at most 120 s. Wind forecast: 05–06 ~2.8 m/s, rising ~0.4 m/s per hour; the tower's wind area is ~31 m².",
+"Lintutorni (4,4 t, 9 m)":"Bird tower (4.4 t, 9 m)",
+"Bongari: \"Pssst! Tuolla hautoo haahka. Nostetaan nyt sitä tornia sellaisella äänellä kuin kirjastossa.\"":"Birdwatcher: \"Psst! An eider is brooding over there. Let's lift that tower as quietly as in a library.\"",
+"Bongari: \"Hiljaa! Se oli juuri laskeutumassa!\"":"Birdwatcher: \"Shh! It was just about to land!\"",
+"Bongari: \"Eikö tuossa ole hiljaisempaa vaihdetta? Vaikka pyörätuoli?\"":"Birdwatcher: \"Isn't there a quieter gear on that? Like a wheelchair?\"",
+"Bongari: \"Liro lähti! Se oli kauden ainoa liro!\"":"Birdwatcher: \"The sandpiper left! It was the only sandpiper of the season!\"",
+"Bongari: \"Torni on uudessa paikassa – ja haahkat palasivat pesille. Tästä lähtien ne kuuluvat sinun lintulistallesi: Nosturimies, Grus sonoris.\"":"Birdwatcher: \"The tower is at its new spot – and the eiders are back on their nests. From now on they go on your bird list: Crane operator, Grus sonoris.\"",
+"Bongari: \"Kauanko tämä vielä kestää? Munat kylmenee!\"":"Birdwatcher: \"How much longer will this take? The eggs are getting cold!\"",
+"Tupoksesta ei löytynyt sopivaa pesimäaluetta":"No suitable nesting area was found in Tupos",
+"Vanha perusta":"Old foundation",
+"PESIMÄRAUHA – haahkat hautovat":"NESTING PEACE – eiders brooding",
+"Bongarit":"Birdwatchers",
+"Lintutornin uusi paikka (+3 m)":"New spot of the bird tower (+3 m)",
+"Liminganlahden pesimäalue: siirrä lintutorni 3 m uudelle perustukselle. Pidä melu alle 58 dB (rauhalliset ohjainliikkeet, matalat kierrokset) ja ole valmis 120 s:ssa – muuten haahkat pelästyvät ja lehteen tulee kirje.":"Liminganlahti nesting area: move the bird tower 3 m to the new foundation. Keep the noise under 58 dB (calm control movements, low revs) and finish within 120 s – otherwise the eiders get scared and a letter to the newspaper follows.",
+"LIMINGAN SANOMAT · LUKIJOILTA":"LIMINKA NEWS · READERS' LETTERS",
+"Kirje lehteen: \"Torni siirtyy – mutta milloin?\"":"Letter to the editor: \"The tower moves – but when?\"",
+"Tuo nosturi on pörissyt koko aamun. Haahkat eivät saa hautoa rauhassa, eikä lukija lukea! – Pekka, Tupos (−{0} p)":"That crane has been whirring all morning. The eiders can't brood in peace, and readers can't read! – Pekka, Tupos (−{0} p)",
+"<br>Pesimärauha: melu <b>{0} dB</b> (raja {1}) · häiriö <b>{2} %</b> · aikaa <b>{3} s</b> / {4} s · häiriöitä <b>{5}</b>":"<br>Nesting peace: noise <b>{0} dB</b> (limit {1}) · disturbance <b>{2} %</b> · time <b>{3} s</b> / {4} s · disturbances <b>{5}</b>",
+"\nHäiriöitä {0}, kirjeitä lehteen {1}, kesto {2} s.":"\nDisturbances {0}, letters to the newspaper {1}, duration {2} s.",
+"Kirje lehteen: \"Kuka pelästytti haahkat?\"":"Letter to the editor: \"Who scared the eiders?\"",
+"Kävin aamulla Liminganlahdella ja kuulin kuin sorvi olisi käynyt. Kaikki haahkat lähtivät. Kuka laskee nosturilla torneja pesimäaikaan? – Raili, 71, Tupos (−{0} p)":"I went to Liminganlahti in the morning and heard something like a lathe running. All the eiders left. Who lifts towers with a crane during nesting season? – Raili, 71, Tupos (−{0} p)",
+"Joulukuusi Zeppeliniin – lauantairuuhka":"Christmas tree to Zeppelin – Saturday rush",
+"Noston aloitusaika (lauantai: ruuhka ja tuuli kasvavat)":"Lift start time (Saturday: crowds and wind grow)",
+"Kauppakeskus Zeppelinin (kuvitteellinen, Tupos) aukiolle pystytetään iso joulukuusi: 4,2 t, 13 m korkea, tuulipinta ~20 m². Aukion ja nosturin välissä on parkkipaikka, joka täyttyy lauantaina: mitä myöhemmin aloitat, sitä enemmän autoja (klo 06 ~8, klo 07 ~20, klo 08 ~36 autoa), mutta tuuli yltyy päivän mittaan (klo 09 kuusi on jo liian tuulinen). Jokainen tööttäys vie pisteitä: kuusi liian lähellä pysäköityjä autoja (alle 2,7 m maanpinnasta) tai kulkuväylän yllä alle 4,2 m:n korkeudella, tai keikka kestää yli 180 s ja jono kasvaa. Kuljeta kuusi korkealta ja laske vasta aukion vapaalla alueella. Pitkä säde (38 m) ja pehmeä turve: maapaine ja alusmatto vaikuttavat. Suoritus 3D:ssä Tupos-alueella.":"A big Christmas tree is being erected on the square of the Zeppelin shopping centre (fictional, Tupos): 4.2 t, 13 m tall, wind area ~20 m². Between the square and the crane lies a car park that fills up on Saturday: the later you start, the more cars (06:00 ~8, 07:00 ~20, 08:00 ~36 cars), but the wind picks up during the day (by 09:00 the tree is already too windy). Every honk costs points: the tree too close to parked cars (below 2.7 m from the ground) or over the driving lane lower than 4.2 m, or the job takes over 180 s and the queue grows. Carry the tree high and only lower it in the free area of the square. Long radius (38 m) and soft peat: ground pressure and the outrigger mat matter. 3D execution in the Tupos area.",
+"Aloitusajan vaikutus: klo 06 ~8 autoa, klo 07 ~20, klo 08 ~36; tuuli koukkukorkeudella (22 m) ylittää kuusen rajan klo 09. Raja tööttäykselle: oksat alle 2,7 m parkkipaikalla, alle 4,2 m kulkuväylällä.":"Effect of start time: 06:00 ~8 cars, 07:00 ~20, 08:00 ~36; the wind at hook height (22 m) exceeds the tree's limit at 09:00. Honk limits: branches below 2.7 m in the car park, below 4.2 m over the driving lane.",
+"Joulukuusi (4,2 t, 13 m)":"Christmas tree (4.2 t, 13 m)",
+"Kuljettaja: \"Lauantairuuhka! Tässä on jo ennestään vähän ahdasta – älä nyt kuusta autojen päälle laske!\"":"Driver: \"Saturday rush! It's already a bit cramped here – don't set the tree down on top of the cars!\"",
+"Kuljettaja: \"TÖÖÖT! Tuohon mä olin juuri menossa parkkiin!\"":"Driver: \"HOOONK! I was just about to park there!\"",
+"Mummo: \"Tööt! Ennen sai kauppaan ajaa ilman puita!\"":"Granny: \"Honk! You used to be able to drive to the shop without trees!\"",
+"Kuljettaja: \"Tööt tööt! Onko tuo kuusi vakuutettu?\"":"Driver: \"Honk honk! Is that tree insured?\"",
+"Pikkupoika: \"Äiti, nosturi! Ja kuusi! Ja se tööttää!\"":"Little boy: \"Mum, a crane! And a tree! And it's honking!\"",
+"Kauppiaat: \"Kuusi seisoo! Zeppelinin joulu voi alkaa – kiitos kaikille, jotka jaksoivat tööttäillä.\"":"Shopkeepers: \"The tree is standing! Zeppelin's Christmas can begin – thank you to everyone who managed to keep honking.\"",
+"Jonossa: \"Kauanko tämä vielä kestää? Mun lauantaikahvi jäähtyy!\"":"In the queue: \"How much longer will this take? My Saturday coffee is getting cold!\"",
+"Tupoksesta ei löytynyt tilaa kauppakeskuksen pihalle":"No room for the shopping centre yard was found in Tupos",
+"KAUPPAKESKUS ZEPPELIN":"ZEPPELIN SHOPPING CENTRE",
+"Joulukuusen paikka":"Spot for the Christmas tree",
+"Kulkuväylä – älä laske!":"Driving lane – don't lower!",
+"Kauppakeskus Zeppelinin piha: {0} autoa parkissa, kulkuväylällä ajaa autoja. Kuljeta kuusi korkealta (yli 4,2 m kulkuväylän yllä) ja laske vasta aukion vapaalle alueelle. Aikaraja {1} s.":"Zeppelin shopping centre yard: {0} cars parked, cars drive in the driving lane. Carry the tree high (above 4.2 m over the driving lane) and only lower it into the free area of the square. Time limit {1} s.",
+"<br>Zeppelinin piha: autoja <b>{0}</b> · tööttäyksiä <b>{1}</b> (−{2} p / kpl) · kuusen oksat <b>{3} m</b> maasta (autojen ja väylän yllä ≥ {4} / {5} m) · aika <b>{6} s</b> / {7} s":"<br>Zeppelin yard: cars <b>{0}</b> · honks <b>{1}</b> (−{2} p each) · tree branches <b>{3} m</b> above ground (over cars and lane ≥ {4} / {5} m) · time <b>{6} s</b> / {7} s",
+"\nTööttäyksiä {0} (−{1} p), autoja pihalla {2}, aika {3} s.":"\nHonks {0} (−{1} p), cars in the yard {2}, time {3} s.",
+"Kiitotievalo Oulunsalossa – lentoreitin korkeusraja 24 m":"Runway light at Oulunsalo – flight path height limit 24 m",
+"Oulunsalon (kuvitteellisesti Tuposin laidalla) kiitotien reunaan asennetaan uusi lähestymisvalopylväs (3,4 t, 11 m). Pylväs on kiitotien lähestymisreitin alla: lentoreitin esteenrajoituspinta rajaa korkeuden 24 m:iin, eikä nosturin puomin kärki saa nousta sen yli. Suunnittelu tarkistaa kärkikorkeuden rajaa vasten (punainen jos yli, keltainen jos varaa alle 1,5 m) ja sivukuvaan piirtyy rajaviiva. Pitkä säde (40 m) ja matala puomi: pelkkä pitkä teleskooppipuomi nousee liian korkealle (kärki yli 29 m), joten tarvitset matalan, taitetun kokoonpanon (teleskooppi + ristikkopuomi pienellä kulmalla), jonka kärki pysyy rajan alla mutta koukkukorkeus riittää pylvään nostoon (vähintään ~18 m). Yli 24 m:n kärki 3D:ssä: lennonjohto soittaa (−150 p). Maapaine (Tupoksen turve) ja alusmatto vaikuttavat tukijalkoihin.":"At the edge of the runway at Oulunsalo (imagined at the edge of Tupos) a new approach-light mast (3.4 t, 11 m) is being installed. The mast is under the runway approach path: the obstacle limitation surface caps the height at 24 m, and the crane's boom tip must not rise above it. The planner checks the tip height against the limit (red if over, yellow if the margin is under 1.5 m) and the side view shows the limit line. Long radius (40 m) and a low boom: a long telescopic boom alone rises too high (tip over 29 m), so you need a low, folded configuration (telescope + lattice jib at a small angle) whose tip stays under the limit but whose hook height is enough to lift the mast (at least ~18 m). A tip over 24 m in 3D: air traffic control calls (−150 p). Ground pressure (Tupos peat) and the outrigger mat affect the outriggers.",
+"Korkeusraja 24 m maasta (lentoreitti). Pylvään nosto vaatii koukkukorkeuden ~18 m, joten kärkikorkeuden on oltava 19–22,5 m (vihreä), 22,5–24 m on keltaista.":"Height limit 24 m above ground (flight path). Lifting the mast needs a hook height of ~18 m, so the tip height must be 19–22.5 m (green); 22.5–24 m is yellow.",
+"Kiitotien valopylväs (3,4 t, 11 m)":"Runway light mast (3.4 t, 11 m)",
+"kärki {0} / raja {1} m":"tip {0} / limit {1} m",
+"Lentoreitin korkeusraja: puomin kärki {0} m ylittää rajan {1} m (esteenrajoituspinta) – lennonjohto soittaa. Valitse matalampi kokoonpano.":"Flight path height limit: the boom tip {0} m exceeds the limit {1} m (obstacle limitation surface) – air traffic control will call. Choose a lower configuration.",
+"Puomin kärki {0} m on alle {1} m rajasta {2} m: ei varaa puomin taipumalle.":"The boom tip {0} m is less than {1} m below the limit {2} m: no margin for boom deflection.",
+"Puomin kärki {0} m ylittää lentoreitin korkeusrajan {1} m.":"The boom tip {0} m exceeds the flight path height limit {1} m.",
+"Lentoreitin korkeusraja {0} m":"Flight path height limit {0} m",
+"Lennonjohto: \"Nosturi, tässä Oulu Torni. Puomi saa nousta enintään 24 metriin – siellä ylhäällä liikkuu ihmisiä, ja heillä on kahvi kesken.\"":"Air traffic control: \"Crane, this is Oulu Tower. The boom may rise to 24 metres at most – there are people moving up there, and they're in the middle of their coffee.\"",
+"Lennonjohto: \"Nosturi, teillä on puomi lentoreitillä. Olkaa hyvä ja laskekaa se – Finnair ei tilannut mastoa laskeutumisreitille!\"":"Air traffic control: \"Crane, you have a boom in the flight path. Please lower it – Finnair did not order a mast on the approach path!\"",
+"Lennonjohto: \"Tässä Torni. Joku soitti, että nosturi ylettyy pilviin. Pilvet ovat meidän.\"":"Air traffic control: \"This is Tower. Someone called to say the crane reaches the clouds. The clouds are ours.\"",
+"Lennonjohto: \"Valo palaa, korkeusraja pitää. Kiitos yhteistyöstä – seuraava kone laskeutuu ihan rauhassa.\"":"Air traffic control: \"The light is on, the height limit holds. Thank you for your cooperation – the next plane will land in peace.\"",
+"Tupoksesta ei löytynyt tilaa kiitotielle":"No room for the runway was found in Tupos",
+"Uusi valo tähän (aiempi rikkoutui)":"New light here (the previous one broke)",
+"LENTOREITIN KORKEUSRAJA {0} m":"FLIGHT PATH HEIGHT LIMIT {0} m",
+"OULUNSALO · KIITOTIE 12/30":"OULUNSALO · RUNWAY 12/30",
+"Oulunsalon kiitotie: puomin kärki ei saa nousta {0} m:n yli (lentoreitti). Käytä matalaa, pitkää kokoonpanoa ja nosta valopylväs paikalleen kiitotien reunaan.":"Oulunsalo runway: the boom tip must not rise above {0} m (flight path). Use a low, long configuration and lift the light mast into place at the edge of the runway.",
+"OULUN LENTOASEMA · LENNONJOHTO":"OULU AIRPORT · AIR TRAFFIC CONTROL",
+"📞 Lennonjohto soittaa!":"📞 Air traffic control is calling!",
+"Torni kutsuu: \"Nosturi, puomin kärki on {0} m – lähestymisreitin korkeusraja on {1} m. Laskeutuva kone ei halua testata puomia. Laske kärki heti!\" (−{2} p)":"Tower calling: \"Crane, your boom tip is at {0} m – the approach height limit is {1} m. The landing plane doesn't want to test the boom. Lower the tip immediately!\" (−{2} p)",
+"<br>Lentoreitti: puomin kärki <b>{0} m</b> / raja {1} m (varaa <b>{2} m</b>) · lennonjohdon soittoja <b>{3}</b> (−{4} p / kpl)":"<br>Flight path: boom tip <b>{0} m</b> / limit {1} m (margin <b>{2} m</b>) · air traffic control calls <b>{3}</b> (−{4} p each)",
+"\nPuomin kärki enintään {0} m (raja {1} m), lennonjohdon soittoja {2}.":"\nBoom tip at most {0} m (limit {1} m), air traffic control calls {2}.",
+"Lakeuden pellot, Tupos":"Plains fields, Tupos",
+"Liminganlahden pesimäalue (kuvitteellinen)":"Liminganlahti nesting area (fictional)",
+"Kauppakeskus Zeppelinin piha, Tupos":"Zeppelin shopping centre yard, Tupos",
+"Oulunsalon lentokenttä (kuvitteellinen)":"Oulunsalo airport (fictional)",
+});
+
 // ==== 07-i18n-en-nplr.js ====
 // LR 1200.1 -nostosuunnitelman 3D-suoritus + LR 1200 -keikat (src/69-zsuoritus2-lr1200.js, src/69-np-lr-*.js): englanninkieliset kaannokset. Avain = suomenkielinen alkuteksti.
 // Luotu: tools/_nplr_keys.mjs (puuttuvat avaimet) + tools/_nplr_gen_en.mjs (tools/_nplr_en.json: kasin kirjoitetut kaannokset).
@@ -2384,6 +2484,16 @@ Object.assign(I18N_EN,{
 " · proomun kallistuma ylitti 2° (enintään {0}°): −100":" · barge heel exceeded 2° (max {0}°): −100",
 });
 
+// ==== 07-i18n-en-simpaneeli.js ====
+// ---------- EN-käännökset: simulaatiopaneelin piilotus + tiivis näkymä (src/69-zsimu.js, #simaP / #simaBtn) ----------
+Object.assign(I18N_EN,{
+"⚙ Simulaatio":"⚙ Simulation",
+"Näytä simulaatiopaneeli":"Show the simulation panel",
+"Piilota simulaatiopaneeli":"Hide the simulation panel",
+"⋯ Lisää…":"⋯ More…",
+"⋯ Vähemmän":"⋯ Less"
+});
+
 // ==== 07-i18n-en-tupos.js ====
 // ---------- EN-käännökset: Tupos-alue (build.mjs AREAS.tupos, 70-game.js AREADESC, 66-jobs3/69-zk1750/69-reaktori Tupos-haarat) ----------
 // Täydentää src/06-i18n-en.js:n sanakirjaa (avain = suomenkielinen alkuteksti).
@@ -2442,7 +2552,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue","tupos":"Tupos (Liminka) – kylä, Sale ja Ouluntien varsi"};for(const k in AREAS)AREAS[k]=_t(AREAS[k]);
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent=_t('Ladataan karttaa: ')+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-22 10:21')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-22 15:43')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -6316,7 +6426,7 @@ const LRP_TASKS=[
 const LRP={d:null,loading:null,task:LRP_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',zTxt:'',el:null,cv:null,q:null};
 const LRP_COL=['#3fbf4f','#ffd400','#e5453a'];
 function lrpLoad(){if(LRP.d)return Promise.resolve(LRP.d);if(LRP.loading)return LRP.loading;
- LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-22 10:21').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
+ LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-22 15:43').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
 function lrpBest(){CFG.planLr=CFG.planLr||{};return CFG.planLr;}
 function lrpCurEval(){const c=LRP.cfg,hb=LRP.d.hb.find(h=>h.capacity_t===c.hbc);return {hb:hb,ev:lrpEvalAll(LRP.d,LRP.task,c,hb,c.falls)};}
 function lrpOptFor(task){if(!LRP.opts[task.id])LRP.opts[task.id]=lrpOptimize(LRP.d,task);return LRP.opts[task.id];}
@@ -6589,7 +6699,7 @@ function npMsg(R,P){let s='';for(const f of NP_HOOKS.msg)s+=f(R,P)||'';return s;
 function npAdj(ev){let adj=0;const tx=[];for(const f of NP_HOOKS.adj){const a=f(ev);if(a){adj+=a.adj||0;if(a.txt)tx.push(a.txt);}}return {adj:adj,txt:tx.join(' ')};}
 // ==NP-REG-END==
 // ==NP-HOME-BEGIN== KEIKAN KIINTEÄ KOTIALUE: nostosuunnittelussa ei valita aluetta. Jokaisella keikalla on alue, jolle se on alun perin tehty (npHome). Keikan valinta suunnittelussa lataa kotialueen (sivun uudelleenlataus ?area=X&plan=1|lr1200&task=ID), jos nykyinen alue on eri. Uusi keikka: lisää rivi NP_HOME:iin (tai kenttä home:'raahe'|'porvoo'|'tupos' keikkaan).
-const NP_HOME={tuuli80:'raahe',tuuli55:'raahe',tuuli40:'raahe',kolonni:'porvoo',reaktori:'porvoo',masto:'porvoo',moduulit:'tupos',paperi:'raahe',vaunu:'raahe',kp_kello:'tupos',kp_lossi:'raahe',tandem_lr:'raahe',
+const NP_HOME={tuuli80:'raahe',tuuli55:'raahe',tuuli40:'raahe',kolonni:'porvoo',reaktori:'porvoo',masto:'porvoo',moduulit:'tupos',paperi:'raahe',vaunu:'raahe',kp_kello:'tupos',kp_lossi:'raahe',tandem_lr:'raahe',kp_lato:'tupos',kp_lintu:'tupos',kp_kuusi:'tupos',kp_kiitotie:'tupos',
  lr_silta:'raahe',lr_soihtu:'porvoo',lr_sauna:'raahe',lr_halli:'porvoo',lr_kattila:'tupos',lr_motari:'tupos',lr_paalutus:'raahe',lr_tuulihuolto:'raahe'};
 function npHome(t){if(!t)return 'raahe';const h=t.home||NP_HOME[t.id]||t.area||(t.alue&&t.alue[0])||'raahe';return AREAS[h]?h:'raahe';}
 function npPlaceNm(k){return k==='porvoo'?_t('Porvoo, Kilpilahti'):k==='tupos'?_t('Tupos, Liminka'):_t('Raahe, Lapaluoto');}
@@ -6606,7 +6716,7 @@ function npPlaceEl(sel,id,t){let e=document.getElementById(id);if(!e){e=document
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=[_t('vihreä'),_t('keltainen'),_t('punainen')];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-22 10:21').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-22 15:43').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -7164,6 +7274,78 @@ function kpBest(){CFG.kp=CFG.kp||{};return CFG.kp;}
 // testirajapinta
 setTimeout(()=>{if(window.TA)window.TA.kp={G:KPG,S:KPS,bell:kpBell,road:kpRoadNear,foot:kpFootFree,panel:kpPanel,toPlan:kpToPlan,inWater:(x,z)=>inWater(x,z)};},0);
 
+// ==== 69-np-kp-0yht2.js ====
+// ==== KIELI POSKELLA 2 (agentti K2): yhteiset apurit: työmaan haku, ihmishahmot, autot, tööttäys (Web Audio), "kirje lehteen" -paneeli, tapahtumaloki ====
+// Keikat: 69-np-kp-lato.js, 69-np-kp-lintutorni.js, 69-np-kp-kuusi.js, 69-np-kp-kiitotie.js (kaikki LTM 1750, kotialue Tupos). Rekisteröinti npdReg (maapaine + tuuli, 69-np-1750-common.js) + KPG (69-np-kp-0yht.js).
+// Tämä tiedosto sisältää vain hoistattuja funktioita ja const-taulukoita: ajonaikaiset riippuvuudet (SIMA, SND, CR jne.) luetaan vasta kutsuhetkellä.
+const KP2={ev:[],lastSay:0,host:''};
+const KP2_SITE={};
+const KP2_ROAD={};
+function kp2Auto(){return typeof SIMA!=='undefined'&&!!(SIMA.on||SIMA.want);}
+// tapahtuma: kirjataan (loppuyhteenveto, testit) ja vähennetään pisteet (sekä "Aja itse" että "Suorita")
+function kp2Ev(kind,pts,txt){KP2.ev.push({k:kind,p:pts||0,t:Math.round((typeof JOB!=='undefined'&&JOB.t0?(performance.now()-JOB.t0)/1000:0)*10)/10});if(pts)score=Math.max(0,score-pts);return KP2.ev.length;}
+function kp2Cnt(kind){let n=0;for(const e of KP2.ev)if(e.k===kind)n++;return n;}
+function kp2Reset(){KP2.ev=[];KP2.host='';}
+// ---------- tie-indeksi (10 m:n pisteet, 40 m:n ruudukko) ----------
+function kp2RoadIdx(){const a=typeof AREA==='string'?AREA:'';if(KP2_ROAD[a])return KP2_ROAD[a];const pts=[],G=new Map(),cs=40;
+ for(const r of roads){if(!motorRoad(r)||!r.p||r.p.length<2)continue;for(let i=1;i<r.p.length;i++){const A=r.p[i-1],B=r.p[i],L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<0.5)continue;const h=Math.atan2(B[1]-A[1],B[0]-A[0]);
+  for(let s=0;s<L;s+=10){const x=A[0]+(B[0]-A[0])*s/L,z=A[1]+(B[1]-A[1])*s/L,q={x,y:z,h,n:r.n||''};pts.push(q);const k=Math.floor(x/cs)+','+Math.floor(z/cs);let l=G.get(k);if(!l){l=[];G.set(k,l);}l.push(q);}}}
+ return KP2_ROAD[a]={pts,G,cs};}
+function kp2RoadD(x,z,maxd){const R=kp2RoadIdx(),cs=R.cs,ix=Math.floor(x/cs),iz=Math.floor(z/cs),n=Math.ceil((maxd||120)/cs);let best=null,bd=1e9;
+ for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const l=R.G.get((ix+i)+','+(iz+j));if(!l)continue;for(const q of l){const d=Math.hypot(q.x-x,q.y-z);if(d<bd){bd=d;best=q;}}}
+ return best&&bd<=(maxd||120)?{x:best.x,y:best.y,h:best.h,n:best.n,d:bd}:null;}
+// vapaa-alue: ruudukkona (st m), ei rakennuksia/vettä (eikä tietä jos noRoad)
+function kp2Free(W,u0,u1,v0,v1,st,noRoad){for(let u=u0;u<=u1+1e-6;u+=st)for(let v=v0;v<=v1+1e-6;v+=st){const p=W(u,v);if(hitBuilding(p.x,p.z)||inWater(p.x,p.z))return false;if(noRoad&&kp2RoadD(p.x,p.z,noRoad))return false;}return true;}
+// vapaa piste + rengas (rad m): ei rakennuksia/vettä
+function kp2FreeAt(p,rad){if(hitBuilding(p.x,p.z)||inWater(p.x,p.z))return false;for(let a=0;a<8;a++){const x=p.x+Math.cos(a*0.785)*rad,z=p.z+Math.sin(a*0.785)*rad;if(hitBuilding(x,z)||inWater(x,z))return false;}return true;}
+// ---------- työmaan haku ----------
+// spec: {tg,pk: kulmat asteina (kuten setupSuoritus1: nosto -55°, poiminta -100°), off:[etäisyydet tiestä], fn(ctx)->pisteet(pienempi parempi)|null, ms}; kierretään tieltä lähtien (lähinnä kylänkeskusta ensin)
+function kp2Site(key,task,spec){const a=typeof AREA==='string'?AREA:'',ck=key+'|'+a;if(KP2_SITE[ck]!==undefined)return KP2_SITE[ck];
+ const lf=task.lifts[0],sx=(LTMO.ltm1750&&LTMO.ltm1750.slewX)||0,r=lf.r,D=Math.PI/180,tg=spec.tg===undefined?-55:spec.tg,pk=spec.pk===undefined?-100:spec.pk;
+ const dp=(typeof DEPOT!=='undefined'&&DEPOT&&DEPOT.yard)?DEPOT.yard:null,dc=dp?[dp.reduce((a,q)=>a+q[0],0)/dp.length,dp.reduce((a,q)=>a+q[1],0)/dp.length]:null,nearDep=q=>!!dc&&Math.hypot(q.x-dc[0],q.z-dc[1])<95;   // ei pelaajan varikon pihalle
+ const st=MAP.start||[0,0],RI=kp2RoadIdx(),t0=performance.now(),ms=spec.ms||2200;let best=null,nOk=0;
+ const cand=RI.pts.filter((q,i)=>i%2===0).map(q=>({q,d:Math.hypot(q.x-st[0],q.y-st[1])})).sort((p,q)=>p.d-q.d);
+ for(const {q} of cand){if(performance.now()-t0>ms||nOk>=(spec.nOk||14))break;
+  for(const sg of [1,-1])for(const off of (spec.off||[24,38])){const C={x:q.x-Math.sin(q.h)*off*sg,z:q.y+Math.cos(q.h)*off*sg};if(hitBuilding(C.x,C.z)||inWater(C.x,C.z)||nearDep(C))continue;
+   for(let k=0;k<24;k++){const yaw=k*Math.PI/12,R={C,yaw},W=(u,v)=>rkW(R,u,v),Tw=W(sx+r*Math.cos(tg*D),r*Math.sin(tg*D)),Pw=W(sx+r*Math.cos(pk*D),r*Math.sin(pk*D));
+    if(hitBuilding(Tw.x,Tw.z)||inWater(Tw.x,Tw.z)||hitBuilding(Pw.x,Pw.z)||inWater(Pw.x,Pw.z)||nearDep(Tw)||nearDep(Pw))continue;
+    const sc=spec.fn({C,yaw,R,W,Tw,Pw,sx,r,q,off});if(sc===null||sc===undefined)continue;
+    if(!k17SiteOk(C,yaw))continue;const rd=kp2RoadD(C.x,C.z,110);if(!rd)continue;
+    nOk++;if(!best||sc<best.sc)best={sc,C,yaw,rd};}}}
+ KP2_SITE[ck]=best?{C:best.C,yaw:best.yaw,road:{x:best.rd.x,y:best.rd.y,h:best.rd.h},name:best.rd.n||'',zone:zoneName(best.C.x,best.C.z),sc:best.sc}:null;return KP2_SITE[ck];}
+// ---------- hahmot ja ajoneuvot ----------
+// ihminen (1,75 m): jalat, vartalo, pää, kädet; opts.bino = kiikarit kasvoilla; opts.hat = lakki
+function kp2Person(col,opts){opts=opts||{};const g=new THREE.Group(),sk=stdM(0xe0b090,{roughness:0.8}),cl=stdM(col,{roughness:0.9}),dk=stdM(0x2a2e3a,{roughness:0.9});
+ const lg=[];for(const s of [-1,1]){const l=mkBox(g,0.16,0.82,0.18,0,0.41,s*0.12,dk);lg.push(l);}
+ const bd=mkBox(g,0.26,0.6,0.42,0,1.12,0,cl);const hd=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),sk);hd.position.set(0,1.58,0);hd.castShadow=true;g.add(hd);
+ const am=[];for(const s of [-1,1]){const a=new THREE.Group();a.position.set(0,1.38,s*0.27);const m=mkBox(a,0.12,0.55,0.12,0,-0.25,0,cl);g.add(a);am.push(a);}
+ if(opts.hat){mkBox(g,0.3,0.06,0.3,0,1.7,0,stdM(opts.hat,{roughness:0.8}));mkBox(g,0.22,0.1,0.22,0,1.75,0,stdM(opts.hat,{roughness:0.8}));}
+ if(opts.bino){const bm=stdM(0x1a1a1a,{roughness:0.5});for(const s of [-1,1])mkBox(g,0.16,0.12,0.1,0.18,1.56,s*0.07,bm);for(const a of am){a.rotation.z=1.9;}}
+ g.userData.legs=lg;g.userData.arms=am;g.userData.head=hd;g.traverse(o=>{o.userData.noCollide=true;if(o.isMesh)o.castShadow=true;});return g;}
+// henkilöauto (4,4 x 1,8 x 1,45 m), origo maassa auton keskellä; pituus = x
+function kp2Car(col){const g=new THREE.Group(),b=stdM(col,{roughness:0.45,metalness:0.35}),gl=stdM(0x1c2a38,{roughness:0.2,metalness:0.4}),dk=stdM(0x1a1a1a,{roughness:0.9});
+ mkBox(g,4.4,0.7,1.8,0,0.55,0,b);mkBox(g,2.3,0.5,1.62,-0.2,1.15,0,gl);mkBox(g,2.0,0.06,1.5,-0.2,1.43,0,b);mkBox(g,3.9,0.3,1.86,0,0.15,0,dk);
+ g.traverse(o=>{o.userData.noCollide=true;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});g.userData.h=1.5;return g;}
+const KP2_CARC=[0xc62828,0x1e4f9c,0xeceff1,0x2a2a2e,0x8a9099,0x2e7d32,0xf2c200,0x6a1b9a,0xb0bec5,0xe65100];
+// ---------- ääni: auton tööttäys (Web Audio, pelin äänijärjestelmä SND) ----------
+function kp2Horn(n,pitch){KP2.horns=(KP2.horns||0)+1;if(typeof SND==='undefined'||!SND.ac||!SND.on||!SND.master)return;try{const ac=SND.ac,t0=ac.currentTime,k=pitch||1;
+ for(let i=0;i<(n||2);i++){const t=t0+i*0.4;for(const f of [392*k,494*k]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,t);const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;
+  const g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.1,t+0.02);g.gain.setValueAtTime(0.1,t+0.22);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);o.connect(lp);lp.connect(g);g.connect(SND.master);o.start(t);o.stop(t+0.34);}}KP2.played=(KP2.played||0)+1;}catch(e){}}
+// puhelimen soittoääni (lennonjohto soittaa): kaksi sävelparia
+function kp2Ring(){if(typeof SND==='undefined'||!SND.ac||!SND.on||!SND.master)return;try{const ac=SND.ac,t0=ac.currentTime;for(let i=0;i<4;i++){const t=t0+i*0.26;for(const f of [880,1320]){const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(f,t);const g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.09,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);o.connect(g);g.connect(SND.master);o.start(t);o.stop(t+0.22);}}}catch(e){}}
+// ladon natina (matala ritinä): kaksi kuivaa kolahdusta
+function kp2Creak(){try{sfxTone(180,90,0.35,0.07,'sawtooth');sfxNoise(0.18,900,0.05);}catch(e){}}
+// ---------- paneeli: "kirje lehteen" / "lennonjohto soittaa" (ei pysäytä peliä) ----------
+function kp2News(id,head,body,btn){kpPanel(id,'<div style="font-size:12px;letter-spacing:2px;color:#b9a98a;border-bottom:1px solid #555;margin-bottom:6px">'+head[0]+'</div><div style="font-size:17px;font-weight:bold;color:#ffb300;margin-bottom:6px">'+head[1]+'</div>'+body,[[btn||_t('Selvä'),()=>{},id+'Ok']]);}
+// isännän / kuljettajan repliikki: HUD-rivi + viesti (say)
+function kp2Host(txt,dur,who){KP2.host=(who||'')+txt;KP2.hostT=(typeof JOB!=='undefined'&&JOB.t0?(performance.now()-JOB.t0)/1000:0);say(KP2.host,dur||4);}
+function kp2HostHud(){if(!KP2.host)return '';const el=(typeof JOB!=='undefined'&&JOB.t0?(performance.now()-JOB.t0)/1000:0);return el-(KP2.hostT||0)<14?'<br><i>'+KP2.host+'</i>':'';}
+// nostettavan kuorman tila (kuorma kiinni koukussa ja ilmassa)
+function kp2Hooked(l){return !!l&&CR.load===l&&!l.fixed&&!CR.landed;}
+function kp2Tip(){const ud=rigUd();if(!ud||!ud.tip)return null;const v=new THREE.Vector3();ud.tip.getWorldPosition(v);return v;}
+// test API
+setTimeout(()=>{if(window.TA)window.TA.kp2={KP2,site:kp2Site,roadD:kp2RoadD,horn:kp2Horn,news:kp2News,person:kp2Person,car:kp2Car,tip:kp2Tip,sites:KP2_SITE};},0);
+
 // ==== 69-np-kp-kello.js ====
 // ==== KIELI POSKELLA: Tupoksen kirkonkello tapuliin (LTM 1750, nostosuunnittelun keikka) ====
 // Tupoksessa ei ole kirkkoa: kuvitteellinen puinen kellotapuli + kenttäkirkko piirretään Tupoksen urheilukentälle (OSM: leisure=pitch sport=multi, way 932440824, keskipiste ~(113, -465) kartan metreinä).
@@ -7259,6 +7441,355 @@ KPG.kello={noSite:_t('Tupoksen urheilukentälle ei löytynyt vapaata nosturipaik
   const l=Q.lifts[0].load;if(CR.load===l&&!l.fixed&&K.last&&Math.abs(K.last[0])<8&&Math.abs(K.last[1])<8)h+=_t('<br>Kello aukon keskeltä: x <b>')+f1(K.last[0])+_t(' m</b>, z <b>')+f1(K.last[1])+' m</b>';return h;},
  done(Q,task){const K=KPS.kello;if(!K)return '';const man=!(typeof SIMA!=='undefined'&&SIMA.on);const b=kpBest();b.kello=Math.max(b.kello||0,man?Math.max(0,300-K.clanks*KPK.clank):0);if(man)saveCFG();
   return _t('\nKolahduksia: {0}',K.clanks)+(K.clanks&&man?_t(' (−{0} p)',K.clanks*KPK.clank):'')+(K.clanks?_t(' – kello soi!'):_t(' – puhdas lasku, ei kolahdustakaan!'));}};
+
+// ==== 69-np-kp-kiitotie.js ====
+// ==== KIELI POSKELLA 2: Kiitotievalo Oulunsalossa – lentoreitin korkeusraja (LTM 1750, nostosuunnittelun keikka, kotialue Tupos) ====
+// Kiitotien lähestymisvalopylväs (3,4 t, 11 m) nostetaan paikalleen Oulunsalon (kuvitteellisesti Tuposin laidalla) kiitotien reunalla. Lentoreitin takia puomin kärki ei saa nousta 24 m:n yli (esteenrajoituspinta):
+// suunnittelu tarkistaa kärkikorkeuden rajaa vasten (punainen jos yli, keltainen alle 1,5 m:n varalla) ja piirtää rajan sivukuvaan; 3D:ssä jokainen ylitys on "lennonjohto soittaa" (-150 p). Keikka vaatii matalan, pitkän säteen kokoonpanon.
+// ==KP-KIITOTIE-TASK-BEGIN
+const KPKI={lim:24,warn:1.5,pen:150,cool:10};   // korkeusraja 24 m maasta, keltainen < 1,5 m varalla, miinus -150 p / soitto, 10 s:n välein jos ylitys jatkuu
+const NPD_KIITOTIE=npdReg({id:'kp_kiitotie',kp:'kiitotie',area:'tupos',home:'tupos',alue:['tupos'],n:_t('Kiitotievalo Oulunsalossa – lentoreitin korkeusraja 24 m'),lvl:'vaikea',
+ xBest:{mat:'M5'},
+ d:_t('Oulunsalon (kuvitteellisesti Tuposin laidalla) kiitotien reunaan asennetaan uusi lähestymisvalopylväs (3,4 t, 11 m). Pylväs on kiitotien lähestymisreitin alla: lentoreitin esteenrajoituspinta rajaa korkeuden 24 m:iin, eikä nosturin puomin kärki saa nousta sen yli. Suunnittelu tarkistaa kärkikorkeuden rajaa vasten (punainen jos yli, keltainen jos varaa alle 1,5 m) ja sivukuvaan piirtyy rajaviiva. Pitkä säde (40 m) ja matala puomi: pelkkä pitkä teleskooppipuomi nousee liian korkealle (kärki yli 29 m), joten tarvitset matalan, taitetun kokoonpanon (teleskooppi + ristikkopuomi pienellä kulmalla), jonka kärki pysyy rajan alla mutta koukkukorkeus riittää pylvään nostoon (vähintään ~18 m). Yli 24 m:n kärki 3D:ssä: lennonjohto soittaa (−150 p). Maapaine (Tupoksen turve) ja alusmatto vaikuttavat tukijalkoihin.'),
+ note:()=>_t('Korkeusraja 24 m maasta (lentoreitti). Pylvään nosto vaatii koukkukorkeuden ~18 m, joten kärkikorkeuden on oltava 19–22,5 m (vihreä), 22,5–24 m on keltaista.'),
+ lifts:[{id:'a',n:_t('Kiitotien valopylväs (3,4 t, 11 m)'),m:3.4,w:2,h:11,z0:0.3,sl:4,rig:0.7,r:40,tRig:20}]});
+NPD_KIITOTIE.lifts[0].xc=function(R,l,o,opt,ctx,x,T){const H=R.H;if(H===undefined)return null;R.hlim=KPKI.lim;const st=H>KPKI.lim?2:H>KPKI.lim-KPKI.warn?1:0;
+ return {st,info:_t('kärki {0} / raja {1} m',plnF(H),KPKI.lim),msg:st===2?_t('Lentoreitin korkeusraja: puomin kärki {0} m ylittää rajan {1} m (esteenrajoituspinta) – lennonjohto soittaa. Valitse matalampi kokoonpano.',plnF(H),KPKI.lim):st===1?_t('Puomin kärki {0} m on alle {1} m rajasta {2} m: ei varaa puomin taipumalle.',plnF(H),plnF(KPKI.warn),KPKI.lim):'',why:_t('Puomin kärki {0} m ylittää lentoreitin korkeusrajan {1} m.',plnF(H),KPKI.lim)};};
+// sivukuvan korkeusrajaviiva
+NPD_KIITOTIE.lifts[0].xdraw=function(ctx,X,Z,sc,R,W,H){const y=Z(KPKI.lim);ctx.save();ctx.strokeStyle='#d32f2f';ctx.fillStyle='#d32f2f';ctx.lineWidth=2;ctx.setLineDash([10,6]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W||2000,y);ctx.stroke();ctx.setLineDash([]);ctx.font='bold 12px sans-serif';ctx.fillText(_t('Lentoreitin korkeusraja {0} m',KPKI.lim),8,y-6);
+ if(R&&R.H!==undefined){const over=R.H>KPKI.lim;ctx.fillStyle=over?'#d32f2f':'#2a7a35';ctx.fillText(plnF(R.H)+' m',X(R.lift.r)+sc*1.5,Z(R.H)-6);}ctx.restore();};
+// ==KP-KIITOTIE-TASK-END
+KPS.kiitotie=null;
+const KPKI_SAY={arrive:[_t('Lennonjohto: "Nosturi, tässä Oulu Torni. Puomi saa nousta enintään 24 metriin – siellä ylhäällä liikkuu ihmisiä, ja heillä on kahvi kesken."')],
+ call:[_t('Lennonjohto: "Nosturi, teillä on puomi lentoreitillä. Olkaa hyvä ja laskekaa se – Finnair ei tilannut mastoa laskeutumisreitille!"'),_t('Lennonjohto: "Tässä Torni. Joku soitti, että nosturi ylettyy pilviin. Pilvet ovat meidän."')],
+ ok:[_t('Lennonjohto: "Valo palaa, korkeusraja pitää. Kiitos yhteistyöstä – seuraava kone laskeutuu ihan rauhassa."')]};
+function kpKiPick(a){return a[Math.floor(Math.random()*a.length)];}
+// valopylväs: harmaa pylväs, murtuva liitos, punavalkoinen raita, valokotelo ja lamppurivi; paikallinen origo = laatikon keskipiste (korkeus 11 m)
+function kpMkRwyLight(){const g=new THREE.Group(),gr=stdM(0x9aa3ad,{roughness:0.5,metalness:0.5}),rd=stdM(0xc62828,{roughness:0.6}),wh=stdM(0xf4f4ee,{roughness:0.6}),lamp=new THREE.MeshStandardMaterial({color:0xfff6d0,emissive:0xffe9a0,emissiveIntensity:0.9,roughness:0.3}),dk=stdM(0x2b2f33,{roughness:0.8});
+ const H=11,y0=-H/2;mkBox(g,1.4,0.15,1.4,0,y0+0.07,0,dk);const p=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.16,H-0.3,10),gr);p.position.y=y0+0.15+(H-0.3)/2;g.add(p);
+ for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(0.135-i*0.003,0.145-i*0.003,0.9,10),i%2?wh:rd);b.position.y=y0+2+i*1.8;g.add(b);}
+ mkBox(g,0.34,0.34,0.34,0,y0+0.9,0,rd);   // murtuva liitos
+ mkBox(g,2.4,0.14,0.14,0,H/2-0.3,0,dk);for(let i=-2;i<=2;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,6),lamp);l.position.set(i*0.5,H/2-0.15,0);g.add(l);}
+ mkBox(g,0.6,0.5,0.5,0,H/2-0.5,0,dk);
+ g.traverse(o=>{o.userData.noCollide=true;if(o.isMesh)o.castShadow=true;});return g;}
+function kpMkAirliner(){const g=new THREE.Group(),wh=stdM(0xf2f4f6,{roughness:0.4,metalness:0.2}),bl=stdM(0x1d4f9c,{roughness:0.5}),dk=stdM(0x37474f,{roughness:0.6});
+ const f=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,32,14),wh);f.rotation.z=Math.PI/2;g.add(f);const nose=new THREE.Mesh(new THREE.ConeGeometry(1.8,5,14),wh);nose.rotation.z=-Math.PI/2;nose.position.x=18.5;g.add(nose);const tl=new THREE.Mesh(new THREE.ConeGeometry(1.8,8,14),wh);tl.rotation.z=Math.PI/2;tl.position.x=-20;g.add(tl);
+ mkBox(g,6,0.35,36,1,-0.5,0,wh);mkBox(g,4,0.3,12,-18,1,0,wh);mkBox(g,5,6,0.3,-18,4,0,bl);for(const s of [-1,1]){const e=new THREE.Mesh(new THREE.CylinderGeometry(1,1,4.2,10),dk);e.rotation.z=Math.PI/2;e.position.set(3.5,-1.6,s*8);g.add(e);}
+ mkBox(g,30,0.4,0.05,0,0.4,1.82,bl);mkBox(g,30,0.4,0.05,0,0.4,-1.82,bl);g.traverse(o=>{o.userData.noCollide=true;});return g;}
+function kpKiSite(t){const S=kpKiSite0(t);return S&&Object.assign({},S,{zone:_t('Oulunsalon lentokenttä (kuvitteellinen)')});}
+function kpKiSite0(t){const sx=(LTMO.ltm1750&&LTMO.ltm1750.slewX)||0,r=t.lifts[0].r,Tu=sx+r*Math.cos(-55*Math.PI/180);
+ const lv=[[-70,70,-95,-46],[-40,40,-80,-46]];
+ for(let i=0;i<lv.length;i++){const L=lv[i],S=kp2Site('kiitotie'+i,t,{tg:-55,pk:-100,ms:1400,nOk:8,fn(c){if(!kp2FreeAt(c.Tw,6)||!kp2FreeAt(c.Pw,6))return null;if(!kp2Free(c.W,Tu+L[0],Tu+L[1],L[2],L[3],14,10))return null;const d=kp2RoadD(c.C.x,c.C.z,110);return d?d.d+i*60:null;}});if(S)return S;}
+ return kp2Site('kiitotie9',t,{tg:-55,pk:-100,ms:1200,nOk:6,fn(c){if(!kp2FreeAt(c.Tw,6)||!kp2FreeAt(c.Pw,6))return null;const d=kp2RoadD(c.C.x,c.C.z,110);return d?d.d:null;}});}
+KPG.kiitotie={noSite:_t('Tupoksesta ei löytynyt tilaa kiitotielle'),site:kpKiSite,
+ load(lf){return {mesh:kpMkRwyLight(),kind:'rwylight',round:false,hx:0.75,hz:0.75,sl:[[0.15,0.15,0.2],[0.15,-0.15,0.2],[-0.15,0.15,0.2],[-0.15,-0.15,0.2]]};},
+ stub(lf){const g=new THREE.Group(),c=stdM(0xa9a59c,{roughness:0.95}),st=stdM(0x6b7480,{roughness:0.6,metalness:0.4});mkBox(g,1.8,lf.z0,1.8,0,lf.z0/2,0,c);for(const x of [-1,1])for(const z of [-1,1])mkBox(g,0.1,0.18,0.1,x*0.6,lf.z0+0.08,z*0.6,st);g.traverse(o=>{o.userData.noCollide=true;});return g;},
+ post(Q,task,S){const it=Q.lifts[0],l=it.load,tg=it.tg,pk=it.pick,R={C:Q.C,yaw:Q.yaw},W=(u,v)=>rkW(R,u,v),Tl=kpKuLocal(Q,tg);kp2Reset();
+  const uA=Tl.u-90,uB=Tl.u+90,vE=Tl.v-14,vF=vE-46;
+  KPS.kiitotie={t:0,on:false,calls:0,over:false,overT:0,cool:0,maxTip:0,tip:0,minMargin:99,placed:false,plane:null,planeT:25,R,W,Tl,uA,uB,vE,vF,lim:KPKI.lim};const K=KPS.kiitotie;
+  const poly=(u0,u1,v0,v1,col,y,opt)=>{const pts=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(q=>{const w=W(q[0],q[1]);return [w.x,w.z];});jobAdd(kpPoly(pts,y,col,opt));};
+  poly(uA,uB,vF,vE,0x4a4d52,0.06,{roughness:0.9});poly(uA,uB,vE-0.6,vE,0xf4f4ee,0.08);poly(uA,uB,vF,vF+0.6,0xf4f4ee,0.08);
+  for(let u=uA+10;u<uB-10;u+=24)poly(u,u+12,(vE+vF)/2-0.3,(vE+vF)/2+0.3,0xf4f4ee,0.08);   // keskilinja
+  for(let k=0;k<6;k++)poly(uB-34,uB-4,vE-4-k*5,vE-6.4-k*5,0xf4f4ee,0.08);   // kynnysmerkinnät
+  const lamp=new THREE.MeshStandardMaterial({color:0xfff6d0,emissive:0xffe9a0,emissiveIntensity:0.9});for(let u=uA+12;u<uB;u+=20){if(Math.abs(u-Tl.u)<8)continue;const w=W(u,vE+1.6);const m=new THREE.Mesh(new THREE.SphereGeometry(0.22,8,6),lamp);m.position.set(w.x,0.35,w.z);m.userData.noCollide=true;jobAdd(m);}
+  {const w=W(Tl.u,vE+1.6),s=labelSpr(_t('Uusi valo tähän (aiempi rikkoutui)'),0.9,0);s.position.set(w.x,2.4,w.z);jobAdd(s);}
+  // esteenrajoituspinta: läpinäkyvä punainen taso 24 m:n korkeudella + rajapylväät
+  {const u0=Tl.u-40,u1=Tl.u+40,v0=Tl.v-22,v1=Tl.v+26,pts=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(q=>W(q[0],q[1]));const g=new THREE.BufferGeometry(),pos=[];for(const q of pts)pos.push(q.x,KPKI.lim,q.z);g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();
+   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xff2d2d,transparent:true,opacity:0.1,side:THREE.DoubleSide,depthWrite:false}));m.userData.noCollide=true;jobAdd(m);
+   const ln=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(q=>new THREE.Vector3(q.x,KPKI.lim,q.z))),new THREE.LineBasicMaterial({color:0xff2d2d}));ln.userData.noCollide=true;jobAdd(ln);
+   const rw=stdM(0xc62828,{roughness:0.6}),ww=stdM(0xf4f4ee,{roughness:0.6});pts.forEach((q,i)=>{const gp=new THREE.Group();for(let k=0;k<6;k++)mkBox(gp,0.3,KPKI.lim/6,0.3,0,KPKI.lim/6*(k+0.5),0,k%2?ww:rw);gp.position.set(q.x,0,q.z);gp.traverse(o=>{o.userData.noCollide=true;});jobAdd(gp);});
+   const s=labelSpr(_t('LENTOREITIN KORKEUSRAJA {0} m',KPKI.lim),1.3,0,'#c62828','#fff'),w=W(Tl.u,Tl.v+26);s.position.set(w.x,KPKI.lim+3,w.z);jobAdd(s);}
+  {const s=labelSpr(_t('OULUNSALO · KIITOTIE 12/30'),1.3,0,'#1d4f9c','#fff'),w=W(Tl.u-30,vE-2);s.position.set(w.x,6,w.z);jobAdd(s);}
+  K.plane=kpMkAirliner();K.plane.visible=false;jobAdd(K.plane);
+  clearTrees(tg.x,tg.z,10);clearTrees(pk.x,pk.z,10);},
+ arrive(Q,task){kp2Host(kpKiPick(KPKI_SAY.arrive),6);say(_t('Oulunsalon kiitotie: puomin kärki ei saa nousta {0} m:n yli (lentoreitti). Käytä matalaa, pitkää kokoonpanoa ja nosta valopylväs paikalleen kiitotien reunaan.',KPKI.lim),7);},
+ upd(dt,Q,task){const K=KPS.kiitotie;if(!K)return;const it=Q.lifts[0],l=it.load,W=K.W;K.cool-=dt;K.t+=dt;
+  // lentokone ylittää työmaan 33 m:n korkeudella (minuutin välein)
+  K.planeT-=dt;const pl=K.plane;if(pl){if(K.planeT<=0&&!pl.visible){pl.visible=true;K.pu=K.uA-120;K.planeT=1e9;try{sfxNoise(5,450,0.04);}catch(e){}}
+   if(pl.visible){K.pu+=62*dt;const w=W(K.pu,K.Tl.v-20);pl.position.set(w.x,KPKI.lim+9,w.z);pl.rotation.y=-Q.yaw;if(K.pu>K.uB+140){pl.visible=false;K.planeT=60;}}}
+  if(l.fixed){if(!K.placed){K.placed=true;kp2Host(kpKiPick(KPKI_SAY.ok),6);}return;}
+  if(JOB.phase!=='lift'||!PLR.init||CR.state!=='ready')return;
+  const tip=kp2Tip();if(!tip)return;const h=tip.y-groundH(tip.x,tip.z);K.tip=h;K.on=true;K.maxTip=Math.max(K.maxTip,h);K.minMargin=Math.min(K.minMargin,KPKI.lim-h);
+  if(h>KPKI.lim){K.overT+=dt;if(!K.over||K.cool<=0){K.over=true;K.cool=KPKI.cool;K.calls++;kp2Ev('lennonjohto',KPKI.pen);kp2Ring();kp2Host(kpKiPick(KPKI_SAY.call),5);
+    kp2News('kp2Call',[_t('OULUN LENTOASEMA · LENNONJOHTO'),_t('📞 Lennonjohto soittaa!')],_t('Torni kutsuu: "Nosturi, puomin kärki on {0} m – lähestymisreitin korkeusraja on {1} m. Laskeutuva kone ei halua testata puomia. Laske kärki heti!" (−{2} p)',f1(h),KPKI.lim,KPKI.pen));}}
+  else if(h<KPKI.lim-0.5)K.over=false;},
+ hud(Q,task){const K=KPS.kiitotie;if(!K)return '';return _t('<br>Lentoreitti: puomin kärki <b>{0} m</b> / raja {1} m (varaa <b>{2} m</b>) · lennonjohdon soittoja <b>{3}</b> (−{4} p / kpl)',f1(K.tip||0),KPKI.lim,f1(KPKI.lim-(K.tip||0)),K.calls,KPKI.pen)+kp2HostHud();},
+ done(Q,task){const K=KPS.kiitotie;if(!K)return '';const man=!kp2Auto();if(man){const b=kpBest();b.kiitotie=Math.max(b.kiitotie||0,Math.max(0,300-K.calls*KPKI.pen));saveCFG();}
+  return _t('\nPuomin kärki enintään {0} m (raja {1} m), lennonjohdon soittoja {2}.',f1(K.maxTip),KPKI.lim,K.calls);}};
+setTimeout(()=>{if(window.TA&&TA.kp)TA.kp.kiitotie={mk:kpMkRwyLight,K:()=>KPS.kiitotie,lim:KPKI,site:kpKiSite};},0);
+
+// ==== 69-np-kp-kuusi.js ====
+// ==== KIELI POSKELLA 2: Joulukuusi Zeppeliniin – lauantairuuhka (LTM 1750, nostosuunnittelun keikka, kotialue Tupos) ====
+// Iso joulukuusi (4,2 t, 13 m, tuulipinta ~20 m²) nostetaan kauppakeskus Zeppelinin (kuvitteellinen, Tupos) aukiolle parkkipaikan yli lauantairuuhkassa. Parkkipaikalla on autoja (määrä riippuu aloitusajasta), kulkuväylällä ajaa autoja.
+// Jokainen "tööttäys" (kuusi liian matalalla autojen / kulkuväylän yläpuolella tai liian hidas keikka) vie pisteitä ja soittaa auton torven (Web Audio, pelin äänijärjestelmä SND). Suunnittelu: npdReg (maapaine + tuuli, aloitusaika) + KPG.kuusi.
+// ==KP-KUUSI-TASK-BEGIN
+const KPKU={pen:20,cool:3.5,time:180,slowPen:10,rad:2.8,carH:1.5,lowCar:2.7,lowLane:4.2,pitch:2.8,N:{6:8,7:20,8:36}};   // tööttäys -20 p, jäähtyminen 3,5 s, aikaraja 180 s (sen jälkeen -10 p / 30 s), kuusen oksien säde 2,8 m
+const NPD_KUUSI=npdReg({id:'kp_kuusi',kp:'kuusi',area:'tupos',home:'tupos',alue:['tupos'],n:_t('Joulukuusi Zeppeliniin – lauantairuuhka'),lvl:'vaikea',
+ xp:[{id:'start',label:_t('Noston aloitusaika (lauantai: ruuhka ja tuuli kasvavat)'),def:'7',best:'6',opts:[['6','06:00'],['7','07:00'],['8','08:00'],['9','09:00']]}],
+ xBest:{start:'6',mat:'M5'},wind:{def:7,v10:npdV10},
+ d:_t('Kauppakeskus Zeppelinin (kuvitteellinen, Tupos) aukiolle pystytetään iso joulukuusi: 4,2 t, 13 m korkea, tuulipinta ~20 m². Aukion ja nosturin välissä on parkkipaikka, joka täyttyy lauantaina: mitä myöhemmin aloitat, sitä enemmän autoja (klo 06 ~8, klo 07 ~20, klo 08 ~36 autoa), mutta tuuli yltyy päivän mittaan (klo 09 kuusi on jo liian tuulinen). Jokainen tööttäys vie pisteitä: kuusi liian lähellä pysäköityjä autoja (alle 2,7 m maanpinnasta) tai kulkuväylän yllä alle 4,2 m:n korkeudella, tai keikka kestää yli 180 s ja jono kasvaa. Kuljeta kuusi korkealta ja laske vasta aukion vapaalla alueella. Pitkä säde (38 m) ja pehmeä turve: maapaine ja alusmatto vaikuttavat. Suoritus 3D:ssä Tupos-alueella.'),
+ note:()=>_t('Aloitusajan vaikutus: klo 06 ~8 autoa, klo 07 ~20, klo 08 ~36; tuuli koukkukorkeudella (22 m) ylittää kuusen rajan klo 09. Raja tööttäykselle: oksat alle 2,7 m parkkipaikalla, alle 4,2 m kulkuväylällä.'),
+ lifts:[{id:'a',n:_t('Joulukuusi (4,2 t, 13 m)'),m:4.2,w:5.5,h:13,z0:0.3,sl:6,rig:0.8,r:38,wA:20,tRig:20}]});
+// ==KP-KUUSI-TASK-END
+KPS.kuusi=null;
+const KPKU_SAY={arrive:[_t('Kuljettaja: "Lauantairuuhka! Tässä on jo ennestään vähän ahdasta – älä nyt kuusta autojen päälle laske!"')],
+ honk:[_t('Kuljettaja: "TÖÖÖT! Tuohon mä olin juuri menossa parkkiin!"'),_t('Mummo: "Tööt! Ennen sai kauppaan ajaa ilman puita!"'),_t('Kuljettaja: "Tööt tööt! Onko tuo kuusi vakuutettu?"'),_t('Pikkupoika: "Äiti, nosturi! Ja kuusi! Ja se tööttää!"')],
+ ok:[_t('Kauppiaat: "Kuusi seisoo! Zeppelinin joulu voi alkaa – kiitos kaikille, jotka jaksoivat tööttäillä."')],
+ slow:[_t('Jonossa: "Kauanko tämä vielä kestää? Mun lauantaikahvi jäähtyy!"')]};
+function kpKuPick(a){return a[Math.floor(Math.random()*a.length)];}
+// joulukuusi: kuusi kartiota, runko, tähti ja valot; paikallinen origo = laatikon keskipiste (korkeus 13 m)
+function kpMkXmasTree(){const g=new THREE.Group(),gr=stdM(0x1f5a2c,{roughness:0.95}),gr2=stdM(0x2a6e36,{roughness:0.95}),wd=stdM(0x6e4a28,{roughness:0.9}),st=new THREE.MeshStandardMaterial({color:0xffe066,emissive:0xcc9900,roughness:0.4});
+ const H=13,y0=-H/2;mkBox(g,0.34,1.6,0.34,0,y0+0.8,0,wd);
+ const L=[[1.2,3.2,3.0],[3.0,3.3,2.55],[5.0,3.2,2.1],[6.9,3.1,1.65],[8.7,3.0,1.2],[10.4,2.8,0.8]];
+ L.forEach((q,i)=>{const c=new THREE.Mesh(new THREE.ConeGeometry(q[2],q[1],14),i%2?gr2:gr);c.position.y=y0+q[0]+q[1]/2;g.add(c);});
+ const star=mkBox(g,0.5,0.5,0.14,0,y0+12.65,0,st);star.rotation.z=0.78;const st2=mkBox(g,0.5,0.5,0.14,0,y0+12.65,0,st);
+ const cols=[0xff3b3b,0xffd400,0x3bb3ff,0xffffff];for(let i=0;i<34;i++){const a=i*2.4,h=1.8+((i*37)%100)/100*9,rr=Math.max(0.2,3.0-h*0.255)*0.92,m=new THREE.MeshStandardMaterial({color:cols[i%4],emissive:cols[i%4],emissiveIntensity:0.6,roughness:0.5});const b=new THREE.Mesh(new THREE.SphereGeometry(0.14,6,5),m);b.position.set(Math.cos(a)*rr,y0+h,Math.sin(a)*rr);g.add(b);}
+ g.traverse(o=>{o.userData.noCollide=true;if(o.isMesh)o.castShadow=true;});return g;}
+function kpKuLocal(Q,p){const c=Math.cos(Q.yaw),s=Math.sin(Q.yaw),dx=p.x-Q.C.x,dz=p.z-Q.C.z;return {u:dx*c+dz*s,v:-dx*s+dz*c};}
+function kpKuSite(t){const S=kpKuSite0(t);return S&&Object.assign({},S,{zone:_t('Kauppakeskus Zeppelinin piha, Tupos')});}
+function kpKuSite0(t){const sx=(LTMO.ltm1750&&LTMO.ltm1750.slewX)||0,r=t.lifts[0].r,Tu=sx+r*Math.cos(-55*Math.PI/180);
+ const lv=[[-48,38,-46,-11,-82],[-30,28,-44,-11,-70],[-22,22,-40,-11,0]];
+ for(let i=0;i<lv.length;i++){const L=lv[i],S=kp2Site('kuusi'+i,t,{tg:-55,pk:-100,ms:1400,nOk:8,fn(c){if(!kp2FreeAt(c.Tw,6)||!kp2FreeAt(c.Pw,6))return null;
+   if(!kp2Free(c.W,Tu+L[0],Tu+L[1],L[2],L[3],9,7))return null;if(L[4]&&!kp2Free(c.W,Tu+L[0],Tu+L[1],L[4],L[2],12,0))return null;const d=kp2RoadD(c.C.x,c.C.z,110);return d?d.d+i*50:null;}});
+  if(S)return S;}
+ return kp2Site('kuusi9',t,{tg:-55,pk:-100,ms:1200,nOk:6,fn(c){if(!kp2FreeAt(c.Tw,6)||!kp2FreeAt(c.Pw,6))return null;const d=kp2RoadD(c.C.x,c.C.z,110);return d?d.d:null;}});}
+KPG.kuusi={noSite:_t('Tupoksesta ei löytynyt tilaa kauppakeskuksen pihalle'),site:kpKuSite,
+ load(lf){return {mesh:kpMkXmasTree(),kind:'xmas',round:true,hx:2.8,hz:2.8,sl:[[0.5,0.5,-4.4],[0.5,-0.5,-4.4],[-0.5,0.5,-4.4],[-0.5,-0.5,-4.4]]};},
+ stub(lf){const g=new THREE.Group(),c=stdM(0x7d7a72,{roughness:0.95}),pl=stdM(0x4a7c3a,{roughness:0.95});const cy=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.2,lf.z0,18),c);cy.position.y=lf.z0/2;g.add(cy);const ci=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,0.04,16),pl);ci.position.y=lf.z0+0.01;g.add(ci);g.traverse(o=>{o.userData.noCollide=true;});return g;},
+ post(Q,task,S){const it=Q.lifts[0],l=it.load,tg=it.tg,pk=it.pick,R={C:Q.C,yaw:Q.yaw},W=(u,v)=>rkW(R,u,v),Tl=kpKuLocal(Q,tg),Pl=kpKuLocal(Q,pk);kp2Reset();
+  const x=(Q.cfg0&&Q.cfg0.x)||{},hour=Math.max(6,Math.min(8,+(x.start||7))),nCar=KPKU.N[hour]||20;
+  const uA=Tl.u-48,uB=Tl.u+38,rowV2=Tl.v+6,laneV=rowV2+5.5,rowV1=laneV+5.5,mallV=Tl.v-14;
+  KPS.kuusi={t:0,on:false,honks:0,slow:0,cool:0,laneT:0,nCar:0,maxLow:99,hour:hour,cars:[],mov:[],figs:[],R,W,Tl,Pl,laneV,rowV1,rowV2,mallV,uA,uB,placed:false,lastZone:'',minGap:99,minGapNear:99,hornT:0};const K=KPS.kuusi;
+  // asfaltti: parkkipaikka (yhtenäinen pinta), aukio (laatoitus), tienvarsi
+  const poly=(u0,u1,v0,v1,col,y,opt)=>{const pts=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(q=>{const w=W(q[0],q[1]);return [w.x,w.z];});jobAdd(kpPoly(pts,y,col,opt));};
+  poly(uA,uB,mallV+0.5,rowV1+5.2,0x55575c,0.06,{roughness:0.9});poly(uA,uB,mallV+0.5,rowV2-2.5,0xb9b3a6,0.07,{roughness:0.85});
+  // ajoratamerkinnät ja ruutuviivat: yksi instanssoitu verkko
+  {const n=Math.floor((uB-uA)/KPKU.pitch)+1,geo=new THREE.BoxGeometry(0.12,0.02,5),mat=new THREE.MeshStandardMaterial({color:0xf4f4ee,roughness:0.6}),im=new THREE.InstancedMesh(geo,mat,n*2),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(1,1,1);let k=0;
+   for(const vc of [rowV1,rowV2])for(let i=0;i<n;i++){const w=W(uA+i*KPKU.pitch-KPKU.pitch/2,vc);q.setFromAxisAngle(new THREE.Vector3(0,1,0),-Q.yaw-Math.PI/2);m4.compose(new THREE.Vector3(w.x,0.09,w.z),q,sc);im.setMatrixAt(k++,m4);}
+   im.count=k;im.userData.noCollide=true;jobAdd(im);}
+  // pysäköidyt autot (satunnainen valinta, tyhjä alue kuusen kohdalla ja poimintapaikalla)
+  {const slots=[];for(const vc of [rowV1,rowV2])for(let u=uA;u<=uB;u+=KPKU.pitch){if(vc===rowV2&&Math.abs(u-Tl.u)<6.5)continue;if(Math.abs(u-Pl.u)<6&&Math.abs(vc-Pl.v)<8)continue;slots.push([u,vc]);}
+   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};for(let i=slots.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]];}
+   const free=slots.slice(0,Math.min(nCar,slots.length));K.nCar=free.length;
+   free.forEach((q,i)=>{const c=kp2Car(KP2_CARC[i%KP2_CARC.length]),w=W(q[0],q[1]);c.position.set(w.x,groundH(w.x,w.z),w.z);const hd=Q.yaw+(q[1]===rowV1?Math.PI/2:-Math.PI/2);c.rotation.y=-hd;jobAdd(c);K.cars.push({u:q[0],v:q[1]});});}
+  // ajavat autot kulkuväylällä (edestakaisin)
+  for(let i=0;i<2;i++){const c=kp2Car(i?0x1e4f9c:0xc62828);jobAdd(c);K.mov.push({g:c,u:uA+8+i*40,dir:i?-1:1,v:laneV+(i?-1.4:1.4),sp:3.5,stop:0});}
+  // kauppakeskus: laatikko, lasiseinä, Zeppelin-kyltti, ilmalaiva katolla
+  {const g=new THREE.Group(),wall=stdM(0xc9bfae,{roughness:0.9}),gl=stdM(0x2c4a63,{roughness:0.25,metalness:0.4}),wh=stdM(0xf0ece4,{roughness:0.7}),W2=uB-uA,D=30,Hh=13;
+   mkBox(g,W2,Hh,D,0,Hh/2,-D/2,wall);mkBox(g,W2*0.7,6,0.2,0,3.2,0.1,gl);for(let i=-6;i<=6;i++)mkBox(g,0.14,6,0.3,i*W2*0.7/12,3.2,0.12,wh);mkBox(g,16,0.5,5,0,6.7,2.4,wh);for(const sx of [-7.5,7.5])mkBox(g,0.4,6.4,0.4,sx,3.2,4.6,wh);
+   const bt=boardTex(_t('KAUPPAKESKUS ZEPPELIN'),null,'#1d4f9c','#fff'),pl=new THREE.Mesh(new THREE.PlaneGeometry(22,22/bt.aspect),new THREE.MeshBasicMaterial({map:bt.t}));pl.position.set(0,Hh-2.2,0.25);g.add(pl);
+   const ab=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),stdM(0xdde3ea,{roughness:0.5,metalness:0.2}));ab.scale.set(7,2.3,2.3);ab.position.set(0,Hh+3.4,-8);g.add(ab);for(const a of [0,Math.PI/2])mkBox(g,2.4,0.15,2.4,-6.2,Hh+3.4,-8,stdM(0xc62828,{roughness:0.6})).rotation.x=a;mkBox(g,2.2,0.7,1.1,0.5,Hh+1.0,-8,stdM(0x37474f,{roughness:0.8}));
+   const fb=[[-Hh/2-0.5,4.5]];g.traverse(o=>{o.userData.noCollide=true;if(o.isMesh){o.castShadow=true;}});const c=W((uA+uB)/2,mallV+0.5);g.position.set(c.x,0,c.z);g.rotation.y=-Q.yaw-Math.PI/2;jobAdd(g);g.userData.mall=true;}
+  // ostajia aukiolla (kävelevät edestakaisin), valaisinpylväät
+  for(let i=0;i<7;i++){const h=kp2Person([0x6a1b9a,0xc62828,0x2e7d32,0x1565c0,0xef6c00][i%5],{hat:i%3?0:0xb71c1c}),u=Tl.u-24+i*9,v=mallV+4+(i%3)*3;const w=W(u,v);h.position.set(w.x,groundH(w.x,w.z),w.z);jobAdd(h);K.figs.push({g:h,u,v,u0:u,dir:i%2?1:-1,ph:i});}
+  for(let u=uA+6;u<=uB;u+=22)for(const vc of [rowV1+3.2,mallV+13]){const w=W(u,vc),p=mkBox(new THREE.Group(),0.18,7,0.18,0,0,0,stdM(0x555a60,{roughness:0.7}));p.position.set(w.x,3.5,w.z);p.userData.noCollide=true;jobAdd(p);}
+  {const s=labelSpr(_t('Joulukuusen paikka'),1.1,0);s.position.set(tg.x,16,tg.z);jobAdd(s);}
+  {const s=labelSpr(_t('Kulkuväylä – älä laske!'),1,0),w=W(Tl.u-18,laneV);s.position.set(w.x,5,w.z);jobAdd(s);}
+  clearTrees(tg.x,tg.z,10);clearTrees(pk.x,pk.z,10);},
+ arrive(Q,task){const K=KPS.kuusi;kp2Host(kpKuPick(KPKU_SAY.arrive),6);say(_t('Kauppakeskus Zeppelinin piha: {0} autoa parkissa, kulkuväylällä ajaa autoja. Kuljeta kuusi korkealta (yli 4,2 m kulkuväylän yllä) ja laske vasta aukion vapaalle alueelle. Aikaraja {1} s.',K.nCar,KPKU.time),8);},
+ upd(dt,Q,task){const K=KPS.kuusi;if(!K)return;const it=Q.lifts[0],l=it.load,W=K.W;K.cool-=dt;K.hornT-=dt;
+  // liikenne: ajavat autot (pysähtyvät jos kuusi tukkii väylän) + ostajat
+  const lp=kpKuLocal(Q,CR.P),yl=CR.P.y-l.h/2+1.2,hooked=kp2Hooked(l),inLane=hooked&&Math.abs(lp.v-K.laneV)<3+KPKU.rad&&yl<KPKU.lowLane;K.inLane=inLane;
+  for(const m of K.mov){let blocked=inLane&&Math.abs(lp.u-m.u)<7&&((lp.u-m.u)*m.dir>-1);if(blocked)m.stop=0.4;m.stop=Math.max(0,m.stop-dt);if(!m.stop)m.u+=m.dir*m.sp*dt;if(m.u>K.uB-2){m.u=K.uB-2;m.dir=-1;m.v=K.laneV-1.4;}if(m.u<K.uA+2){m.u=K.uA+2;m.dir=1;m.v=K.laneV+1.4;}
+   const w=W(m.u,m.v);m.g.position.set(w.x,groundH(w.x,w.z),w.z);m.g.rotation.y=-(Q.yaw+(m.dir>0?0:Math.PI));}
+  for(const f of K.figs){f.u+=f.dir*0.9*dt;if(Math.abs(f.u-f.u0)>6)f.dir=-f.dir;const w=W(f.u,f.v);f.g.position.set(w.x,groundH(w.x,w.z),w.z);f.g.rotation.y=-(Q.yaw+(f.dir>0?0:Math.PI));const sw=Math.sin((K.t+f.ph)*5)*0.4;f.g.userData.legs[0].rotation.z=sw;f.g.userData.legs[1].rotation.z=-sw;}
+  // automaatti kuljettaa kuusen autojen ja kulkuväylän yli korkeasti
+  if(typeof SIMA!=='undefined'&&(SIMA.on||SIMA.want)&&SIMA.st!=='descend'&&SIMA.st!=='release'&&SIMA.st!=='fix'&&SIMA.carryY<KPKU.lowLane+1.6)SIMA.carryY=KPKU.lowLane+1.6;
+  if(l.fixed){if(!K.placed){K.placed=true;kp2Host(kpKuPick(KPKU_SAY.ok),6);}return;}
+  if(JOB.phase==='lift'&&PLR.init&&(hooked||K.on)){K.on=true;K.t+=dt;}
+  if(!hooked)return;K.maxLow=Math.min(K.maxLow,yl);
+  // lähin auto (oksien reunasta auton reunaan) ja korkeus: tööttäys jos liian lähellä ja liian matalalla
+  let gap=99;for(const c of K.cars){const dx=Math.max(Math.abs(lp.u-c.u)-0.95,0),dv=Math.max(Math.abs(lp.v-c.v)-2.2,0),d=Math.hypot(dx,dv)-KPKU.rad;if(d<gap)gap=d;}
+  K.gap=gap;if(yl<KPKU.lowCar)K.minGapNear=Math.min(K.minGapNear,gap);
+  let why='';if(gap<0.2&&yl<KPKU.lowCar)why='car';else if(inLane)why='lane';
+  if(why&&K.cool<=0&&l.mesh.position.y-l.h/2>0.9){K.cool=KPKU.cool;K.honks++;K.lastZone=why;kp2Ev('honk',KPKU.pen);kp2Horn(2,0.9+Math.random()*0.3);kp2Host(kpKuPick(KPKU_SAY.honk),3.5);}
+  if(K.t>KPKU.time+K.slow*30){K.slow++;kp2Ev('honk',KPKU.slowPen);kp2Horn(1,1.05);kp2Host(kpKuPick(KPKU_SAY.slow),3.5);}},
+ hud(Q,task){const K=KPS.kuusi;if(!K)return '';return _t('<br>Zeppelinin piha: autoja <b>{0}</b> · tööttäyksiä <b>{1}</b> (−{2} p / kpl) · kuusen oksat <b>{3} m</b> maasta (autojen ja väylän yllä ≥ {4} / {5} m) · aika <b>{6} s</b> / {7} s',K.nCar,K.honks,KPKU.pen,f1(Math.max(0,CR.P.y-Q.lifts[0].load.h/2+1.2)),KPKU.lowCar,KPKU.lowLane,Math.round(K.t),KPKU.time)+kp2HostHud();},
+ done(Q,task){const K=KPS.kuusi;if(!K)return '';const man=!kp2Auto();if(man){const b=kpBest();b.kuusi=Math.max(b.kuusi||0,Math.max(0,300-K.honks*KPKU.pen));saveCFG();}
+  return _t('\nTööttäyksiä {0} (−{1} p), autoja pihalla {2}, aika {3} s.',K.honks,K.honks*KPKU.pen,K.nCar,Math.round(K.t));}};
+setTimeout(()=>{if(window.TA&&TA.kp)TA.kp.kuusi={mk:kpMkXmasTree,K:()=>KPS.kuusi,lim:KPKU,site:kpKuSite};},0);
+
+// ==== 69-np-kp-lato.js ====
+// ==== KIELI POSKELLA 2: Lato Lakeudelta lähemmäs tietä (LTM 1750, nostosuunnittelun keikka, kotialue Tupos) ====
+// Kallistunut vanha lato (7,5 t, hauras) nostetaan Tupoksen pellolta lähemmäs tietä "että näkyy ohikulkijoille". Ladon runko ei kestä heilahtelua: jos kuorman heilunta (kulma pystystä) tai vaakakiihtyvyys ylittää rajan
+// riittävän pitkään, rasitus kertyy ja lato romahtaa (keikka epäonnistuu, -300 p). Isäntä kommentoi nostoa. Suunnittelu: npdReg (maapaine Tupoksen turpeella + tuuli, nostojen aloitusaika) + KPG.lato (69-np-kp-0yht.js).
+// ==KP-LATO-TASK-BEGIN
+const KPLA={swMax:0.0873,acMax:0.5,pen:300,L:12,W:6.4,H:5.8};   // heilunnan raja 5,0° (rad), kiihtyvyyden raja 0,5 m/s²
+const NPD_LATO=npdReg({id:'kp_lato',kp:'lato',area:'tupos',home:'tupos',alue:['tupos'],n:_t('Lato Lakeudelta lähemmäs tietä – "että näkyy ohikulkijoille"'),lvl:'vaikea',
+ xp:[{id:'start',label:_t('Noston aloitusaika (tuuli yltyy päivän mittaan)'),def:'8',best:'6',opts:[['6','06:00'],['7','07:00'],['8','08:00'],['10','10:00']]}],
+ xBest:{start:'6',mat:'M5'},wind:{def:8,v10:npdV10},
+ d:_t('Tupoksen pellolla seisoo kallistunut vanha lato, jonka isäntä haluaa lähemmäs tietä "että näkyy ohikulkijoille". Lato painaa 7,5 t, on 12 m pitkä ja niin hauras, että se pysyy koossa lähinnä muistoilla: jos kuorma heiluu yli 5° tai kiihtyy yli 0,5 m/s², rasitus kertyy ja lato romahtaa (keikka epäonnistuu, −300 p). Nosta lato hitaasti ja tasaisesti, älä tee äkkinäisiä liikkeitä. Säde on pitkä (40 m), koska pelto on pehmeää turvetta ja nosturi seisoo tien vieressä; tuulinen päivä lisää heilahtelua, joten valitse nostolle sopiva aloitusaika. Maapaine (Tupoksen turve) ja alusmatto vaikuttavat tukijalkoihin. Isäntä kommentoi nostoa. Suoritus 3D:ssä Tupos-alueella.'),
+ note:()=>_t('Tuuliennuste 10 m:n korkeudella: klo 06 ~2,8 m/s, kasvaa ~0,4 m/s tunnissa. Ladon tuulipinta on suuri (~43 m²) ja tuuli lisää heilahtelua nostettaessa. Heilunnan raja 5,0°, kiihtyvyyden raja 0,5 m/s².'),
+ lifts:[{id:'a',n:_t('Kallistunut lato (7,5 t, hauras)'),m:7.5,w:6.5,h:5.8,z0:0.3,sl:5,rig:1.4,r:40,wA:43,tRig:20}]});
+// ==KP-LATO-TASK-END
+KPS.lato=null;
+const KPLA_SAY={arrive:[_t('Isäntä: "Ennen tämä tehtiin hevosella. Se oli hitaampaa, mutta lato ei ainakaan pelännyt."')],
+ lift:[_t('Isäntä: "Hellästi nyt, tämä pitelee kasassa lähinnä muistoilla!"'),_t('Isäntä: "Isoisä rakensi tämän 1927. Ei se silloinkaan ollut suorassa."')],
+ mid:[_t('Isäntä: "Kyllä se näkyy jo tielle! Naapuri tulee varmaan kysymään, onko lato myytävänä."'),_t('Isäntä: "Älä katso alas. Ei, ihan oikeasti, älä katso alas."')],
+ warn:[_t('Isäntä: "Natisee! Ei saa natista! Hiljemmin se nosturi!"'),_t('Isäntä: "Hups – ei noin lujaa, tuo on vanhaa kuusta eikä titaania!"')],
+ ok:[_t('Isäntä: "Nyt näkyy tielle! Turistit pysähtyy kuvaamaan – pitää panna kyltti: Lato, vuodesta 1927."')],
+ bad:[_t('Isäntä: "No niinhän siinä kävi... Se oli kyllä jo kallellaan ennen kuin aloitettiin. Vakuutusyhtiölle sanotaan, että ukkonen."')]};
+function kpLaPick(a){return a[Math.floor(Math.random()*a.length)];}
+// ladon malli: harmaantunut punamultalato, kallistunut runko (3°), roikkuva katto, vinot ovet, puuttuvia lautoja; paikallinen origo = laatikon keskipiste (korkeus 5,8 m), pituus = x
+function kpMkBarn(){const g=new THREE.Group(),wd=stdM(0x8c4a36,{roughness:0.95}),wd2=stdM(0x6e3b2c,{roughness:0.95}),gr=stdM(0x7b7a72,{roughness:0.95}),rf=stdM(0x5f5b55,{roughness:0.9}),dk=stdM(0x1c1511,{roughness:0.9}),ps=stdM(0xd8cdb8,{roughness:0.9});
+ const L=KPLA.L,W=KPLA.W,H=KPLA.H,y0=-H/2,wh=3.4,body=new THREE.Group();body.rotation.z=-0.05;g.add(body);
+ mkBox(body,L,wh,W,0,y0+wh/2,0,wd);
+ for(let i=0;i<14;i++){const x=-L/2+0.4+i*(L-0.8)/13;mkBox(body,0.12,wh,0.06,x,y0+wh/2,W/2+0.04,wd2);mkBox(body,0.12,wh,0.06,x,y0+wh/2,-W/2-0.04,wd2);}
+ for(const [x,y,w,h] of [[-3.1,1.2,0.9,0.5],[2.4,2.3,1.2,0.45],[4.6,0.9,0.7,0.8]])mkBox(body,w,h,0.08,x,y0+y,W/2+0.06,dk);   // puuttuvat laudat
+ const dr=mkBox(body,3.0,2.6,0.12,0.5,y0+1.3,W/2+0.08,wd2);dr.rotation.z=0.03;mkBox(body,0.12,2.6,0.14,-1.0,y0+1.3,W/2+0.1,ps);mkBox(body,0.12,2.6,0.14,2.0,y0+1.3,W/2+0.1,ps);const xb=mkBox(body,3.3,0.12,0.14,0.5,y0+1.3,W/2+0.12,ps);xb.rotation.z=0.75;
+ mkBox(body,0.9,0.9,0.12,L/2+0.02,y0+wh+0.7,0,dk);   // heinäluukku
+ const sh=new THREE.Shape();sh.moveTo(-W/2-0.5,0);sh.lineTo(W/2+0.5,0);sh.lineTo(0,H-wh);sh.lineTo(-W/2-0.5,0);const ge=new THREE.ExtrudeGeometry(sh,{depth:L+1.2,bevelEnabled:false});ge.translate(0,0,-(L+1.2)/2);ge.rotateY(Math.PI/2);
+ const roof=new THREE.Mesh(ge,rf);roof.position.y=y0+wh;roof.rotation.z=-0.02;roof.castShadow=true;body.add(roof);
+ const gab=new THREE.Mesh(new THREE.BoxGeometry(0.1,H-wh,W*0.62),wd);gab.position.set(L/2+0.01,y0+wh+(H-wh)*0.32,0);body.add(gab);
+ mkBox(body,L*0.5,0.14,0.5,-L*0.2,y0+wh+0.12,W/2+0.1,gr);   // roikkuva räystäs
+ g.traverse(o=>{o.userData.noCollide=true;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return g;}
+function kpMkBarnWreck(){const g=new THREE.Group(),a=[stdM(0x8c4a36,{roughness:0.95}),stdM(0x6e3b2c,{roughness:0.95}),stdM(0x7b7a72,{roughness:0.95}),stdM(0x5f5b55,{roughness:0.9})];
+ for(let i=0;i<46;i++){const m=mkBox(g,1.2+((i*37)%5)*0.7,0.1,0.25,((i*53)%100-50)/50*5.4,0.1+((i*7)%6)*0.09,((i*29)%100-50)/50*3.2,a[i%4]);m.rotation.y=((i*17)%31)/10;m.rotation.z=((i*11)%9-4)/14;m.userData.noCollide=true;}
+ const r=mkBox(g,5,0.2,3,1,0.9,0,a[3]);r.rotation.z=0.3;r.rotation.y=0.5;g.traverse(o=>{o.userData.noCollide=true;});return g;}
+// tien vierestä työmaa: lato (nosto -55° kohde) lähelle tietä, poiminta pellolla kauempana
+function kpLatoSite(t){const S=kpLatoSite0(t);return S&&Object.assign({},S,{zone:_t('Lakeuden pellot, Tupos')});}
+function kpLatoSite0(t){return kp2Site('lato',t,{tg:-55,pk:-100,fn(c){const dT=kp2RoadD(c.Tw.x,c.Tw.z,60),dP=kp2RoadD(c.Pw.x,c.Pw.z,150);if(!dT||dT.d<9||dT.d>26)return null;if(dP&&dP.d<28)return null;
+  if(!kp2FreeAt(c.Tw,8)||!kp2FreeAt(c.Pw,8))return null;if(Math.hypot(c.Tw.x-c.Pw.x,c.Tw.z-c.Pw.z)<20)return null;return Math.abs(dT.d-14)+(dP?Math.max(0,70-dP.d)*0.05:0);}});}
+KPG.lato={noSite:_t('Tupoksesta ei löytynyt peltoa ladon siirtoon'),site:kpLatoSite,
+ load(lf){return {mesh:kpMkBarn(),kind:'barn',round:false,hx:KPLA.L/2,hz:KPLA.W/2,sl:[[4.4,1.8,0.3],[4.4,-1.8,0.3],[-4.4,1.8,0.3],[-4.4,-1.8,0.3]]};},
+ stub(lf){const g=new THREE.Group(),st=stdM(0x8d8a84,{roughness:0.95});mkBox(g,KPLA.L+0.6,lf.z0,KPLA.W+0.6,0,lf.z0/2,0,st);for(const x of [-5,0,5])mkBox(g,0.7,0.22,KPLA.W+0.9,x,lf.z0+0.1,0,stdM(0x6b6862,{roughness:0.95}));g.traverse(o=>{o.userData.noCollide=true;});return g;},
+ post(Q,task,S){const it=Q.lifts[0],l=it.load,tg=it.tg,pk=it.pick,rd=kp2RoadD(tg.x,tg.z,90),yawR=rd?rd.h:0;kp2Reset();
+  // laavun paikka: ladon pitkä sivu tien suuntaisesti (näkyy tielle), poiminnassa vinossa (käännä K/L)
+  it.slot.yaw=yawR;it.yawT=yawR;if(it.mk)it.mk.rotation.y=-yawR;if(it.sup)it.sup.yaw=yawR;if(it.stubObj)it.stubObj.rotation.y=-yawR;
+  l.damp=0.9;l.yaw=yawR+0.6;it.yawP=l.yaw;l.mesh.rotation.y=-l.yaw;if(it.pmk)it.pmk.rotation.y=-l.yaw;
+  // tuuli: aloitusaika (suunnittelun valinta) -> tuuli koukkukorkeudella -> kuorman tuulivoima
+  const x=(Q.cfg0&&Q.cfg0.x)||{},v10=npdV10(+(x.start||8)),vh=npdWindAt(v10,it.lf.z0+it.lf.h+it.lf.sl+3),lim=npdWindLim(it.lf.m,it.lf.wA),u=vh/lim;l.wind=0.02+0.15*u*u;
+  KPS.lato={stress:0,sw:0,ac:0,acF:0,pv:null,maxSw:0,maxAc:0,maxEx:0,maxAx:0,broken:false,over:0,lifted:false,mid:false,placed:false,warnT:0,tw:{x:tg.x,z:tg.z},pk:{x:pk.x,z:pk.z},u:u,vh:vh,wind:l.wind,t:0};
+  // koristeet: isäntä, ohikulkijat tien varressa, heinäpaaleja, kyltti
+  const ux=tg.x-Q.sxW.x,uz=tg.z-Q.sxW.z,ul=Math.hypot(ux,uz)||1;
+  {const h=kp2Person(0x3a5f8a,{hat:0xd8c070});h.position.set(pk.x+3.2,groundH(pk.x,pk.z),pk.z+3.2);h.rotation.y=-0.8;jobAdd(h);const s=labelSpr(_t('Isäntä'),0.9,0);s.position.set(h.position.x,2.5,h.position.z);jobAdd(s);}
+  if(rd){for(let i=0;i<3;i++){const h=kp2Person([0xc62828,0x2e7d32,0x6a1b9a][i],{});const a=rd.h,qx=rd.x+Math.cos(a)*(i-1)*2.2-Math.sin(a)*1.2,qz=rd.y+Math.sin(a)*(i-1)*2.2+Math.cos(a)*1.2;h.position.set(qx,groundH(qx,qz),qz);h.rotation.y=-Math.atan2(tg.z-qz,tg.x-qx);jobAdd(h);}
+   const s=labelSpr(_t('Ohikulkijat – "näkyykö lato?"'),0.9,0);s.position.set(rd.x,2.8,rd.y);jobAdd(s);}
+  for(let i=0;i<7;i++){const a=i*0.9,bx=pk.x-6+Math.cos(a)*6.5,bz=pk.z+8+Math.sin(a)*4,b=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,1.2,10),stdM(0xd8c070,{roughness:0.95}));b.rotation.x=Math.PI/2;b.rotation.z=a;b.position.set(bx,groundH(bx,bz)+0.7,bz);b.userData.noCollide=true;b.castShadow=true;jobAdd(b);}
+  {const s=labelSpr(_t('Uusi paikka – näkyy tielle'),1.1,0);s.position.set(tg.x,8.4,tg.z);jobAdd(s);}
+  clearTrees(tg.x,tg.z,14);clearTrees(pk.x,pk.z,14);},
+ arrive(Q,task){kp2Host(kpLaPick(KPLA_SAY.arrive),6);say(_t('Pellolla odottaa kallistunut lato: nosta se tien viereen merkitylle paikalle. Lato on hauras – heilunta yli 5° tai kiihtyvyys yli 0,5 m/s² rikkoo sen. Nosta hitaasti!'),7);},
+ upd(dt,Q,task){const K=KPS.lato;if(!K)return;const it=Q.lifts[0],l=it.load;K.t+=dt;
+  K.maxAx=Math.max(K.maxAx,Math.abs(CR.ax.slew),Math.abs(CR.ax.luff),Math.abs(CR.ax.tele),Math.abs(CR.ax.hoist));
+  if(K.broken){kpLatoFall(Q,K,l,dt);return;}
+  if(l.fixed){if(!K.placed){K.placed=true;kp2Host(kpLaPick(KPLA_SAY.ok),6);}return;}
+  if(!kp2Hooked(l)){K.stress=Math.max(0,K.stress-dt*0.5);K.pv=null;K.th=null;K.sw=0;K.ac=0;K.acF=0;return;}
+  const tip=kp2Tip();if(!tip)return;
+  const dx=CR.P.x-tip.x,dz=CR.P.z-tip.z,dy=Math.max(1,tip.y-CR.P.y);K.sw=Math.atan2(Math.hypot(dx,dz),dy);
+  {const H=K.th||(K.th=[]);H.push([K.t,tip.x,tip.z]);while(H.length>2&&H[1][0]<K.t-1.4)H.shift();const at=tt=>{let i=0;while(i<H.length-1&&H[i+1][0]<tt)i++;const A=H[i],B=H[Math.min(H.length-1,i+1)],f=B[0]>A[0]?Math.max(0,Math.min(1,(tt-A[0])/(B[0]-A[0]))):0;return [A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f];};
+   let ac=0;if(K.t-H[0][0]>=0.85){const p0=at(K.t-0.9),p1=at(K.t-0.6),p2=at(K.t-0.3),p3=at(K.t),v0=[(p1[0]-p0[0])/0.3,(p1[1]-p0[1])/0.3],v1=[(p3[0]-p2[0])/0.3,(p3[1]-p2[1])/0.3];ac=Math.hypot(v1[0]-v0[0],v1[1]-v0[1])/0.6;}
+   K.acF+=(Math.min(ac,6)-K.acF)*Math.min(1,dt*4);K.ac=K.acF;}   // kiihtyvyys = puomin kärjen vaakakiihtyvyys (0,3 s:n ikkunoiden nopeuksien erotus: kestää ruutujen epätasaisuuden): äkkinäinen kääntö/puomin liike heiluttaa kuormaa   // kiihtyvyys = puomin kärjen vaakakiihtyvyys (suodatettu): äkkinäinen kääntö/puomin liike heiluttaa kuormaa
+  if(!K.lifted&&CR.P.y-l.h/2>1.0){K.lifted=true;kp2Host(kpLaPick(KPLA_SAY.lift),5);}
+  if(!K.mid&&K.lifted&&Math.hypot(CR.P.x-K.pk.x,CR.P.z-K.pk.z)>Math.hypot(K.tw.x-K.pk.x,K.tw.z-K.pk.z)*0.5){K.mid=true;kp2Host(kpLaPick(KPLA_SAY.mid),5);}
+  if(!K.lifted)return;   // maasta irtoamiseen asti ei rasitusta
+  K.maxSw=Math.max(K.maxSw,K.sw);K.maxAc=Math.max(K.maxAc,K.ac);const ex=Math.max(K.sw/KPLA.swMax,K.ac/KPLA.acMax);K.maxEx=Math.max(K.maxEx,ex);K.ex=ex;
+  if(ex>1)K.stress+=dt*(0.8+(ex-1)*2);else K.stress=Math.max(0,K.stress-dt*0.5);
+  K.warnT-=dt;if(ex>0.8&&K.warnT<=0){K.warnT=3.5;kp2Creak();kp2Host(kpLaPick(KPLA_SAY.warn),3);}
+  if(K.stress>=1){kpLatoBreak(Q,K,l);}},
+ hud(Q,task){const K=KPS.lato;if(!K)return '';const l=Q.lifts[0].load;let h=_t('<br>Lato: heilunta <b>{0}°</b> (raja 5,0°) · kiihtyvyys <b>{1}</b> m/s² (raja 0,5) · rasitus <b>{2} %</b>',f1(K.sw*57.2958),f1(K.ac),Math.round(Math.min(1,K.stress)*100));
+  if(K.broken)h+=_t(' · <b>LATO ROMAHTI</b>');return h+kp2HostHud();},
+ done(Q,task){const K=KPS.lato;if(!K)return '';const man=!kp2Auto();if(man&&!K.broken){const b=kpBest();b.lato=Math.max(b.lato||0,Math.max(0,300-Math.round(K.maxEx*20)));saveCFG();}
+  return _t('\nLadon suurin heilunta {0}°, suurin kiihtyvyys {1} m/s².',f1(K.maxSw*57.2958),f1(K.maxAc));}};
+function kpLatoBreak(Q,K,l){K.broken=true;K.over=5;K.vy=0;kp2Ev('lato',KPLA.pen);CR.load=null;l.att=false;CR.landed=false;JOB.phase='done';
+ try{sfxNoise(0.9,1400,0.2);sfxTone(140,50,0.8,0.12,'sawtooth');}catch(e){}
+ const msg=_t('💥 LATO ROMAHTI! Heilunta {0}° / kiihtyvyys {1} m/s² ylitti ladon kestävyyden. Keikka epäonnistui (−{2} p).',f1(K.sw*57.2958),f1(K.ac),KPLA.pen);
+ kp2Host(kpLaPick(KPLA_SAY.bad),8);
+ kpPanel('kpPanel','<div style="font-size:17px;font-weight:bold;color:#ff7043;margin-bottom:6px">'+_t('💥 Lato romahti')+'</div>'+msg,[[_t('Selvä'),()=>{},'kpBack']]);
+ try{if(typeof SIMA!=='undefined'&&(SIMA.on||SIMA.want)){SIMA.halt=msg;SIMA.paused=true;simaZero();}}catch(e){}}
+// putoaminen ja hajoaminen: lato putoaa maahan ja muuttuu lautakasaksi
+function kpLatoFall(Q,K,l,dt){const m=l.mesh,gy=groundH(m.position.x,m.position.z);
+ if(!K.wreck){K.vy-=9.81*dt;m.position.y+=K.vy*dt;if(m.position.y-l.h/2<=gy+0.05){K.wreck=true;for(const c of m.children)c.visible=false;const w=kpMkBarnWreck();w.position.y=-l.h/2+0.05;m.add(w);m.rotation.z=0;try{dustBurst(m.position.x,gy,m.position.z,18,5);sfxNoise(1.2,900,0.25);}catch(e){}}}}
+setTimeout(()=>{if(window.TA&&TA.kp)TA.kp.lato={mk:kpMkBarn,K:()=>KPS.lato,lim:KPLA,say:KPLA_SAY};},0);
+
+// ==== 69-np-kp-lintutorni.js ====
+// ==== KIELI POSKELLA 2: Lintutorni Liminganlahdella siirtyy 3 metriä – pesimärauha (LTM 1750, nostosuunnittelun keikka, kotialue Tupos) ====
+// Puinen lintutorni (4,4 t, 9 m) nostetaan vanhalta perustukselta 3 m:n päähän uudelle perustukselle pesimäalueen reunalla. Pesimärauha: melu (nosturin ohjainliikkeet = moottorin kierrokset + vinssin nopeus)
+// ja nostoaika mitataan: liika melu pelästyttää linnut (-miinus, bongarit närkästyvät), toistuva häiriö tai liian pitkä kesto johtaa "kirje lehteen" -ilmoitukseen. Suunnittelu: npdReg (maapaine + tuuli) + KPG.lintu.
+// ==KP-LINTU-TASK-BEGIN
+const KPLI={lim:58,time:120,pen:[40,60],letter:100,over:20,X:3};   // melun raja 58 dB, pesimärauhan kesto 120 s, miinukset (häiriö 1 / 2+), kirjeen miinus, pitkän keston miinus / 30 s
+const NPD_LINTU=npdReg({id:'kp_lintu',kp:'lintu',area:'tupos',home:'tupos',alue:['tupos'],n:_t('Lintutorni Liminganlahdella siirtyy 3 metriä – pesimärauha!'),lvl:'vaikea',
+ xp:[{id:'start',label:_t('Noston aloitusaika (tuuli yltyy päivän mittaan)'),def:'6',best:'5',opts:[['5','05:00'],['6','06:00'],['7','07:00'],['8','08:00']]}],
+ xBest:{start:'5',mat:'M5'},wind:{def:6,v10:npdV10},
+ d:_t('Liminganlahden pesimäalueen reunalla seisova lintutorni (4,4 t, 9 m korkea) siirretään 3 m sivuun uudelle perustukselle: bongarit seisovat vieressä kiikareineen ja haahkat hautovat parinkymmenen metrin päässä. Pesimärauha on pyhä: nosturin melu (nopeat ohjainliikkeet, korkeat kierrokset, vinssin nopeus) pelästyttää linnut, ja jokainen häiriö vie pisteitä. Toistuva häiriö tai liian pitkä kesto (yli 120 s noston alusta) johtaa kirjeeseen lehteen (−100 p). Tornin tuulipinta on suuri, joten nostoajaksi kannattaa valita aamu. Lyhyt siirto mutta pitkä säde (36 m): pehmeä turve vaatii isoja alusmattoja. Suoritus 3D:ssä Tupos-alueella (Liminganlahden pesimäalue kuvitteellisesti Tuposin laidalla).'),
+ note:()=>_t('Pesimärauha: melun raja 58 dB (ohjainliikkeet + moottorin kierrokset), nostoaika enintään 120 s. Tuuliennuste: klo 05–06 ~2,8 m/s, kasvaa ~0,4 m/s tunnissa; tornin tuulipinta ~31 m².'),
+ lifts:[{id:'a',n:_t('Lintutorni (4,4 t, 9 m)'),m:4.4,w:2.8,h:9,z0:0.4,sl:4.5,rig:0.9,r:36,wA:31,tRig:18}]});
+// ==KP-LINTU-TASK-END
+KPS.lintu=null;
+const KPLI_SAY={arrive:[_t('Bongari: "Pssst! Tuolla hautoo haahka. Nostetaan nyt sitä tornia sellaisella äänellä kuin kirjastossa."')],
+ warn:[_t('Bongari: "Hiljaa! Se oli juuri laskeutumassa!"'),_t('Bongari: "Eikö tuossa ole hiljaisempaa vaihdetta? Vaikka pyörätuoli?"'),_t('Bongari: "Liro lähti! Se oli kauden ainoa liro!"')],
+ ok:[_t('Bongari: "Torni on uudessa paikassa – ja haahkat palasivat pesille. Tästä lähtien ne kuuluvat sinun lintulistallesi: Nosturimies, Grus sonoris."')],
+ slow:[_t('Bongari: "Kauanko tämä vielä kestää? Munat kylmenee!"')]};
+function kpLiPick(a){return a[Math.floor(Math.random()*a.length)];}
+// lintutorni: puinen torni, 4 pylvästä + ristikkäiset tuet, tasanne + kaide (7,6 m), hytti ja pyramidikatto; paikallinen origo = laatikon keskipiste (korkeus 9 m)
+function kpMkTowerBird(){const g=new THREE.Group(),wd=stdM(0x8a6a44,{roughness:0.95}),wd2=stdM(0x5e4529,{roughness:0.95}),rf=stdM(0x3b4a3a,{roughness:0.9}),dk=stdM(0x1b2a38,{roughness:0.3});
+ const H=9,y0=-H/2,a=1.2;
+ for(const sx of [-1,1])for(const sz of [-1,1]){const p=mkBox(g,0.2,6.4,0.2,sx*(a-0.05),y0+3.2,sz*(a-0.05),wd2);}
+ for(const y of [1.2,3.2,5.2])for(const s of [-1,1]){mkBox(g,2.5,0.12,0.12,0,y0+y,s*(a-0.05),wd);mkBox(g,0.12,0.12,2.5,s*(a-0.05),y0+y,0,wd);}
+ for(const [y,hh] of [[1.2,2.0],[3.2,2.0],[5.2,1.2]])for(const s of [-1,1]){const d=mkBox(g,0.1,Math.hypot(2.4,hh),0.1,0,y0+y+hh/2-(y===1.2?0:0),s*(a-0.05),wd);d.rotation.z=Math.atan2(hh,2.4);}
+ mkBox(g,2.8,0.16,2.8,0,y0+6.4,0,wd);   // tasanne
+ for(const s of [-1,1]){mkBox(g,2.8,0.9,0.08,0,y0+6.95,s*1.36,wd);mkBox(g,0.08,0.9,2.8,s*1.36,y0+6.95,0,wd);}
+ mkBox(g,2.3,1.5,2.3,0,y0+7.3,0,wd);mkBox(g,1.7,0.5,0.06,0,y0+7.6,1.17,dk);mkBox(g,0.06,0.5,1.7,1.17,y0+7.6,0,dk);mkBox(g,1.7,0.5,0.06,0,y0+7.6,-1.17,dk);
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(2.1,1.3,4),rf);roof.rotation.y=Math.PI/4;roof.position.y=y0+8.35;g.add(roof);
+ for(let i=0;i<9;i++)mkBox(g,0.7,0.07,0.1,0,y0+0.6+i*0.62,a+0.1,wd);   // tikkaat
+ for(const x of [-0.35,0.35])mkBox(g,0.07,5.8,0.07,x,y0+3.4,a+0.1,wd2);
+ g.traverse(o=>{o.userData.noCollide=true;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return g;}
+// lintu (haahka): ruskea ruumis, valkoinen pää, siivet (kääntyvät lennossa)
+function kpMkBird(){const g=new THREE.Group(),b=stdM(0x6a5744,{roughness:0.9}),w=stdM(0xf0ece0,{roughness:0.9});const body=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,8),b);body.scale.set(1.5,0.8,0.9);body.position.y=0.22;g.add(body);
+ const hd=new THREE.Mesh(new THREE.SphereGeometry(0.11,8,6),w);hd.position.set(0.38,0.38,0);g.add(hd);mkBox(g,0.12,0.04,0.06,0.5,0.36,0,stdM(0xe0a030,{roughness:0.8}));
+ const wings=[];for(const s of [-1,1]){const wg=new THREE.Group();wg.position.set(0,0.3,s*0.18);const m=mkBox(wg,0.5,0.03,0.4,0,0,s*0.2,b);g.add(wg);wings.push(wg);}
+ g.userData.wings=wings;g.traverse(o=>{o.userData.noCollide=true;});return g;}
+function kpLiSite(t){const S=kpLiSite0(t);return S&&Object.assign({},S,{zone:_t('Liminganlahden pesimäalue (kuvitteellinen)')});}
+function kpLiSite0(t){return kp2Site('lintu',t,{tg:-55,pk:-100,fn(c){if(!kp2FreeAt(c.Tw,10))return null;const dT=kp2RoadD(c.Tw.x,c.Tw.z,120);if(!dT||dT.d<14)return null;
+  let wd=220;for(let a=0;a<12&&wd>200;a++)for(const d of [25,45,70,100,140]){const x=c.Tw.x+Math.cos(a*0.5236)*d,z=c.Tw.z+Math.sin(a*0.5236)*d;if(inWater(x,z)){wd=Math.min(wd,d);break;}}
+  return wd+Math.abs(dT.d-45)*0.3;}});}
+KPG.lintu={noSite:_t('Tupoksesta ei löytynyt sopivaa pesimäaluetta'),site:kpLiSite,
+ load(lf){return {mesh:kpMkTowerBird(),kind:'tower',round:false,hx:1.4,hz:1.4,sl:[[0.9,0.9,0.2],[0.9,-0.9,0.2],[-0.9,0.9,0.2],[-0.9,-0.9,0.2]]};},
+ stub(lf){const g=new THREE.Group(),c=stdM(0xa9a59c,{roughness:0.95}),st=stdM(0x6b7480,{roughness:0.6,metalness:0.4});mkBox(g,3.1,lf.z0,3.1,0,lf.z0/2,0,c);for(const x of [-1,1])for(const z of [-1,1])mkBox(g,0.14,0.22,0.14,x*1.2,lf.z0+0.1,z*1.2,st);g.traverse(o=>{o.userData.noCollide=true;});return g;},
+ post(Q,task,S){const it=Q.lifts[0],l=it.load,tg=it.tg,old=it.pick;kp2Reset();
+  // poiminta 3 m uuden perustuksen viereen (vanha perustus), säde pysyy samana (siirto kaarta pitkin)
+  const sxW=Q.sxW,ux=tg.x-sxW.x,uz=tg.z-sxW.z,ul=Math.hypot(ux,uz)||1,tx=-uz/ul,tz=ux/ul;let np=null;
+  for(const sg of [1,-1]){const c={x:tg.x+tx*sg*KPLI.X,z:tg.z+tz*sg*KPLI.X};if(!hitBuilding(c.x,c.z)&&!inWater(c.x,c.z)&&kp2FreeAt(c,2.2)){np=c;break;}}
+  if(!np)np={x:tg.x+tx*KPLI.X,z:tg.z+tz*KPLI.X};
+  for(const e of JOB.keepOut||[])if(Math.hypot(e.x-old.x,e.z-old.z)<0.2){e.x=np.x;e.z=np.z;}
+  const gP=groundH(np.x,np.z)+0.12;old.x=np.x;old.z=np.z;l.mesh.position.set(np.x,gP+l.h/2,np.z);l.x=np.x;l.y=l.mesh.position.y;l.z=np.z;if(it.pmk)it.pmk.position.set(np.x,gP+0.04,np.z);if(it.lab)it.lab.position.set(np.x,gP+Math.min(l.h+3.4,9),np.z);
+  {const g=new THREE.Group(),c=stdM(0xa9a59c,{roughness:0.95}),st=stdM(0x6b7480,{roughness:0.6,metalness:0.4});mkBox(g,3.1,0.4,3.1,0,0.2,0,c);for(const x of [-1,1])for(const z of [-1,1])mkBox(g,0.14,0.22,0.14,x*1.2,0.5,z*1.2,st);g.position.set(np.x,groundH(np.x,np.z),np.z);g.traverse(o=>{o.userData.noCollide=true;});jobAdd(g);
+   const s=labelSpr(_t('Vanha perusta'),0.9,0);s.position.set(np.x,5.2,np.z);jobAdd(s);}
+  const dir=Math.atan2(tz,tx);
+  KPS.lintu={t:0,on:false,N:0,D:0,cool:0,nDist:0,nLong:0,letters:0,maxN:0,maxAx:0,warnT:0,said:0,placed:false,long:0,tw:{x:tg.x,z:tg.z},birds:[],figs:[],over:false};const K=KPS.lintu;
+  // pesimäalue: aita (oranssi nauha) ja linnut 14-22 m:n päässä tornista, poispäin tiestä; bongarit kiikareineen 8 m päässä
+  const rd=kp2RoadD(tg.x,tg.z,150),aw=rd?Math.atan2(tg.z-rd.y,tg.x-rd.x):dir,bx=tg.x+Math.cos(aw)*17+Math.cos(dir)*0,bz=tg.z+Math.sin(aw)*17;
+  for(let i=0;i<4;i++){const a=i*Math.PI/2,px=bx+Math.cos(a+0.78)*9.5,pz=bz+Math.sin(a+0.78)*6;const p=mkBox(new THREE.Group(),0.08,1.2,0.08,0,0,0,stdM(0xff6d00,{roughness:0.8}));p.position.set(px,groundH(px,pz)+0.6,pz);p.userData.noCollide=true;jobAdd(p);}
+  for(let i=0;i<11;i++){const b=kpMkBird(),a=i*2.4,px=bx+Math.cos(a)*Math.sqrt((i+1)/11)*7.5,pz=bz+Math.sin(a)*Math.sqrt((i+1)/11)*4.6;b.position.set(px,groundH(px,pz),pz);b.rotation.y=i*1.7;jobAdd(b);K.birds.push({g:b,st:0,t:0,vx:0,vz:0,y0:b.position.y});}
+  {const s=labelSpr(_t('PESIMÄRAUHA – haahkat hautovat'),1.2,0);s.position.set(bx,3.4,bz);jobAdd(s);}
+  const bpos=[[-3.2,5.6],[0.2,6.6],[3.4,5.2]];bpos.forEach((q,i)=>{const h=kp2Person([0x556b2f,0x8d6e63,0x37474f][i],{bino:true,hat:[0x4e342e,0x1b5e20,0x263238][i]});const px=tg.x+Math.cos(aw)*q[1]*0.9-Math.sin(aw)*q[0]*0.9+tx*3.2*(i-1)*0.0,pz=tg.z+Math.sin(aw)*q[1]*0.9+Math.cos(aw)*q[0]*0.9;h.position.set(px,groundH(px,pz),pz);h.userData.yaw0=-Math.atan2(bz-pz,bx-px);h.rotation.y=h.userData.yaw0;jobAdd(h);K.figs.push(h);});
+  {const sc=new THREE.Group(),dk=stdM(0x222222,{roughness:0.6});for(const a of [0,2.1,4.2])mkBox(sc,0.04,1.3,0.04,Math.cos(a)*0.3,0.65,Math.sin(a)*0.3,dk);mkBox(sc,0.5,0.14,0.14,0,1.38,0,dk);const f=K.figs[1];sc.position.set(f.position.x+Math.cos(aw)*0.9,0,f.position.z+Math.sin(aw)*0.9);sc.traverse(o=>{o.userData.noCollide=true;});jobAdd(sc);}
+  {const s=labelSpr(_t('Bongarit'),0.9,0);s.position.set(K.figs[1].position.x,2.5,K.figs[1].position.z);jobAdd(s);}
+  {const s=labelSpr(_t('Lintutornin uusi paikka (+3 m)'),1.1,0);s.position.set(tg.x,12.2,tg.z);jobAdd(s);}
+  clearTrees(tg.x,tg.z,12);clearTrees(np.x,np.z,8);},
+ arrive(Q,task){kp2Host(kpLiPick(KPLI_SAY.arrive),6);say(_t('Liminganlahden pesimäalue: siirrä lintutorni 3 m uudelle perustukselle. Pidä melu alle 58 dB (rauhalliset ohjainliikkeet, matalat kierrokset) ja ole valmis 120 s:ssa – muuten haahkat pelästyvät ja lehteen tulee kirje.'),7);},
+ upd(dt,Q,task){const K=KPS.lintu;if(!K)return;const it=Q.lifts[0],l=it.load;
+  for(const b of K.birds)kpLiBirdUpd(b,dt);
+  K.sc=(K.sc||0)+dt;for(const f of K.figs){if(K.alarm>0)f.rotation.y=f.userData.yaw0+(K.alarmYaw||0);else f.rotation.y=f.userData.yaw0+Math.sin(K.sc*0.7+f.position.x)*0.25;for(const a of f.userData.arms)a.rotation.z=K.alarm>0?-0.5:1.9;}
+  if(K.alarm>0)K.alarm-=dt;
+  if(l.fixed){if(!K.placed){K.placed=true;kp2Host(kpLiPick(KPLI_SAY.ok),6);}return;}
+  if(JOB.phase!=='lift'||!PLR.init)return;
+  // melu: moottorin kierrokset ja vinssin nopeus ~ ohjainakselien taipuma; 40 dB tyhjäkäynti + 28 dB täydellä taipumalla
+  const ax=Math.max(Math.abs(CR.ax.slew),Math.abs(CR.ax.luff),Math.abs(CR.ax.tele),Math.abs(CR.ax.hoist));K.maxAx=Math.max(K.maxAx,ax);K.N=40+28*ax;K.maxN=Math.max(K.maxN,K.N);
+  if(!K.on&&(CR.load===l||ax>0.05))K.on=true;if(!K.on)return;K.t+=dt;K.cool-=dt;
+  if(K.N>KPLI.lim)K.D+=dt*(K.N-KPLI.lim)/4;else K.D=Math.max(0,K.D-dt*0.5);
+  if(K.D>=6&&K.cool<=0){K.D=0;K.cool=6;kpLiStartle(K,Q);}
+  // kesto: pesimärauha päättyy; 30 s:n välein lisämiinus
+  if(K.t>KPLI.time+K.long*30){K.long++;kp2Ev('kesto',KPLI.over);kp2Host(kpLiPick(KPLI_SAY.slow),4);
+   if(K.long===1){kp2Ev('kirje',KPLI.letter);K.letters++;kp2News('kp2Letter',[_t('LIMINGAN SANOMAT · LUKIJOILTA'),_t('Kirje lehteen: "Torni siirtyy – mutta milloin?"')],_t('Tuo nosturi on pörissyt koko aamun. Haahkat eivät saa hautoa rauhassa, eikä lukija lukea! – Pekka, Tupos (−{0} p)',KPLI.letter));}}},
+ hud(Q,task){const K=KPS.lintu;if(!K)return '';return _t('<br>Pesimärauha: melu <b>{0} dB</b> (raja {1}) · häiriö <b>{2} %</b> · aikaa <b>{3} s</b> / {4} s · häiriöitä <b>{5}</b>',Math.round(K.N||0),KPLI.lim,Math.round(Math.min(1,K.D/6)*100),Math.round(K.t),KPLI.time,K.nDist)+kp2HostHud();},
+ done(Q,task){const K=KPS.lintu;if(!K)return '';const man=!kp2Auto();if(man){const b=kpBest();b.lintu=Math.max(b.lintu||0,Math.max(0,300-K.nDist*50-K.long*20-K.letters*100));saveCFG();}
+  return _t('\nHäiriöitä {0}, kirjeitä lehteen {1}, kesto {2} s.',K.nDist,K.letters,Math.round(K.t));}};
+// häiriö: linnut lähtevät lentoon, bongarit närkästyvät; 2. häiriö tai neljäs -> kirje lehteen
+function kpLiStartle(K,Q){K.nDist++;const pen=KPLI.pen[Math.min(1,K.nDist-1)];kp2Ev('melu',pen);K.alarm=3.5;K.alarmYaw=0.9;kp2Host(kpLiPick(KPLI_SAY.warn),4);
+ let n=0;for(const b of K.birds){if(b.st===0&&n<5){b.st=1;b.t=0;b.vx=(Math.random()-0.5)*6;b.vz=(Math.random()-0.5)*6;n++;}}try{sfxNoise(0.6,2500,0.05);sfxTone(900,1500,0.2,0.04,'sine');}catch(e){}
+ if(K.nDist===2||K.nDist===4){kp2Ev('kirje',KPLI.letter);K.letters++;kp2News('kp2Letter',[_t('LIMINGAN SANOMAT · LUKIJOILTA'),_t('Kirje lehteen: "Kuka pelästytti haahkat?"')],_t('Kävin aamulla Liminganlahdella ja kuulin kuin sorvi olisi käynyt. Kaikki haahkat lähtivät. Kuka laskee nosturilla torneja pesimäaikaan? – Raili, 71, Tupos (−{0} p)',KPLI.letter));}}
+function kpLiBirdUpd(b,dt){const g=b.g;if(b.st===1){b.t+=dt;g.position.x+=b.vx*dt*(1+b.t);g.position.z+=b.vz*dt*(1+b.t);g.position.y=b.y0+Math.min(14,b.t*b.t*3+b.t*2);g.rotation.y=Math.atan2(-b.vz,b.vx);for(const w of g.userData.wings)w.rotation.x=Math.sin(b.t*28)*0.9*(w.position.z<0?1:-1);if(b.t>7){b.st=2;g.visible=false;}}}
+setTimeout(()=>{if(window.TA&&TA.kp)TA.kp.lintu={mk:kpMkTowerBird,K:()=>KPS.lintu,lim:KPLI,startle:kpLiStartle};},0);
 
 // ==== 69-np-kp-lossi.js ====
 // ==== KIELI POSKELLA: Hailuodon lossi eksyi jäälle – nosto väylälle (LTM 1750, nostosuunnittelun keikka) ====
@@ -9030,10 +9561,18 @@ function simaRec(){const S=SIMA;if(S.rec){S.rec.stop();return;}
   mr.start(1000);S.rec=mr;say(_t('⏺ Videon tallennus alkoi – lopeta painikkeesta (tallentuu tiedostoksi)'),3);}catch(e){say(_t('Videon tallennus ei onnistunut: ')+e.message,4);}simaUIUpd(0,true);}
 // ---------- ohjauspaneeli ----------
 function simaUIBuild(){const S=SIMA;if(S.el)return;const el=document.createElement('div');el.id='simaP';
- el.style.cssText='position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:40;width:min(560px,94vw);box-sizing:border-box;background:rgba(10,14,20,.88);color:#e8eef5;border:1px solid #3b6ea5;border-radius:8px;padding:6px 10px;font:12px/1.35 system-ui,sans-serif;text-align:center;display:none;pointer-events:auto';
- el.innerHTML='<div id="simaT" style="font-weight:700"></div><div id="simaS" style="display:none"></div><div id="simaV" style="display:none"></div><div id="simaH" style="display:none"></div><div id="simaR" style="display:none"></div><div id="simaB" style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center"></div>';
+ el.style.cssText='position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:40;width:min(560px,94vw);box-sizing:border-box;background:rgba(10,14,20,.88);color:#e8eef5;border:1px solid #3b6ea5;border-radius:8px;padding:6px 10px;font:12px/1.35 system-ui,sans-serif;text-align:center;display:none;pointer-events:auto;max-height:calc(100vh - 12px);overflow-y:auto';
+ el.innerHTML='<div id="simaHd" style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><div id="simaT" style="font-weight:700"></div><span id="simaHide" style="background:#24384f;border:1px solid #4d7fb3;border-radius:5px;padding:0 8px;font-size:14px;line-height:20px">▾</span></div><div id="simaS" style="display:none"></div><div id="simaV" style="display:none"></div><div id="simaH" style="display:none"></div><div id="simaR" style="display:none"></div><div id="simaB" style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center"></div>';
  for(const ev of ['pointerdown','mousedown','touchstart','click','keydown','keyup'])el.addEventListener(ev,e=>e.stopPropagation());
  document.body.appendChild(el);S.el=el;
+  // piilotus (ohjelaatikon/LICCON-näytön tapaan): otsikon napautus tai ▾ piilottaa, pieni painike "⚙ Simulaatio" palauttaa; tila muistetaan (localStorage)
+  const lsg=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},lss=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+  S.hide=lsg('nosturiSimaHide')==='1';S.more=lsg('nosturiSimaMore')==='1';
+  const sb=document.createElement('div');sb.id='simaBtn';sb.style.cssText='position:fixed;left:10px;top:50px;z-index:40;display:none;cursor:pointer;background:rgba(10,14,20,.88);color:#e8eef5;border:1px solid #3b6ea5;border-radius:8px;padding:5px 12px;font:12px/1.35 system-ui,sans-serif;white-space:nowrap;user-select:none';
+  for(const ev of ['pointerdown','mousedown','touchstart','touchend','keydown','keyup'])sb.addEventListener(ev,e=>e.stopPropagation());
+  sb.addEventListener('click',e=>{e.stopPropagation();simaPanelHide(false);});document.body.appendChild(sb);S.btn=sb;
+  el.querySelector('#simaHd').addEventListener('click',()=>simaPanelHide(true));
+  S.lss=lss;
  const B=el.querySelector('#simaB'),mk=(id,fn)=>{const b=document.createElement('span');b.id=id;b.style.cssText='cursor:pointer;background:#24384f;border:1px solid #4d7fb3;border-radius:5px;padding:3px 8px;user-select:none;white-space:nowrap';b.onclick=fn;B.appendChild(b);return b;};
  mk('simaPause',()=>{if(S.halt||!S.on)return;S.paused=!S.paused;simaUIUpd(0,true);});
  for(const v of [1,2,4])mk('simaX'+v,()=>{S.speed=v;simaUIUpd(0,true);});
@@ -9041,14 +9580,19 @@ function simaUIBuild(){const S=SIMA;if(S.el)return;const el=document.createEleme
  mk('simaStop',()=>{simaStop(false);});
  mk('simaRec',()=>simaRec());mk('simaCamP',()=>{if(!S.camSaved){say(_t('Ei tallennettua kamerapolkua'),2.5);return;}S.camPlay=!S.camPlay;S.cam.init=false;simaUIUpd(0,true);});mk('simaCamS',()=>simaCpExport());mk('simaCamL',()=>simaCpImport());mk('simaRt',()=>simaRtSet((SIMA.rtI+1)%SIMA_RT.length,SIMA.detour));mk('simaDt',()=>simaRtSet(SIMA.rtI,SIMA_DT[(SIMA_DT.indexOf(SIMA.detour||'auto')+1)%SIMA_DT.length]));
  mk('simaPlan',()=>{const rf=S.ref;simaStop(true);if(rf&&typeof PLN!=='undefined'){PLN.sel=rf.i;PLN.hl={i:rf.i,c:rf.c};PLN.msg=_t('⛔ 3D-simulaatio pysähtyi tähän nostoon. ')+rf.txt;}else if(typeof PLN!=='undefined')PLN.hl=null;const m=document.getElementById('menuB');if(m&&m.onclick)m.onclick();setTimeout(()=>{if(typeof plnOpen==='function')plnOpen();},50);});
- mk('simaClose',()=>{S.fin=false;S.halt=null;S.ref=null;simaUIUpd(0,true);});}
+ mk('simaClose',()=>{S.fin=false;S.halt=null;S.ref=null;simaUIUpd(0,true);});
+  mk('simaMore',()=>{S.more=!S.more;S.lss('nosturiSimaMore',S.more?'1':'0');simaUIUpd(0,true);});}
+function simaPanelHide(h){const S=SIMA;S.hide=!!h;if(S.lss)S.lss('nosturiSimaHide',h?'1':'0');simaUIUpd(0,true);if(typeof HB!=='undefined'){HB.layout();}}
+// kapea / matala ruutu (puhelin pysty- tai vaakatilassa): paneeli tiivistetään, vähemmän tärkeät painikkeet "Lisää…"-valikkoon
+function simaCompact(){return innerWidth<700||innerHeight<520;}
+const SIMA_PRIM=['simaPause','simaX1','simaX2','simaX4','simaSkip','simaStop','simaPlan','simaClose'];
 // simulaation selitteet (tila, kuormitus, pysähdyksen syy, tarkistusrivi) siirretään ohjelaatikkoon (74-ohjelaatikko.js); paneeliin jää otsikko + painikkeet
 function simaHb($s){const e=HB.esc,t=id=>$s(id).textContent;let h='';const s=t('simaS'),v=t('simaV'),hh=t('simaH'),r=t('simaR');
  if(s)h+='<div>'+e(s)+'</div>';if(v)h+='<div class="v">'+e(v)+'</div>';if(hh)h+='<div class="h">'+e(hh).replace(/\n/g,'<br>')+'</div>';if(r)h+='<div class="r">'+e(r)+'</div>';
  HB.sec('sima',h?'<div class="hbS">'+h+'</div>':'');}
 function simaUIUpd(dt,force){const S=SIMA;if(!S.el&&!(S.want||S.on||S.fin||S.halt))return;simaUIBuild();const el=S.el;
- const act=S.want||S.on||S.fin||!!S.halt;if(!act){if(el.style.display!=='none')el.style.display='none';HB.sec('sima','');return;}
- S.uiT-=dt;if(S.uiT>0&&!force)return;S.uiT=0.2;el.style.display='block';
+ const act=S.want||S.on||S.fin||!!S.halt;if(!act){if(el.style.display!=='none')el.style.display='none';if(S.btn)S.btn.style.display='none';HB.sec('sima','');return;}
+ S.uiT-=dt;if(S.uiT>0&&!force)return;S.uiT=0.2;el.style.display=S.hide?'none':'block';
  const $s=id=>el.querySelector('#'+id),Q=JOB.plr,it=Q&&Q.lifts[Q.cur],run=S.on&&!S.halt;
  $s('simaT').textContent=S.fin?_t('✔ SIMULAATIO VALMIS'):S.halt?_t('⛔ SIMULAATIO PYSÄHTYI'):S.want?_t('🏗 AUTOMAATTINEN SIMULAATIO – valmistelu'):_t('🏗 AUTOMAATTINEN SIMULAATIO')+(S.paused?_t(' (tauko)'):'');
  $s('simaS').textContent=S.want?_t('Siirto työmaalle ja tukijalkojen asetus…'):(Q&&it&&!S.fin?_t('Nosto ')+(Q.cur+1)+'/'+Q.lifts.length+': '+it.lf.n+' · '+(JOB.phase==='fix'&&S.st!=='fix'?SIMA_ST.fix:(SIMA_ST[S.st]||'')):'');
@@ -9057,8 +9601,17 @@ function simaUIUpd(dt,force){const S=SIMA;if(!S.el&&!(S.want||S.on||S.fin||S.hal
  simaHb($s);const show=(id,on)=>{$s(id).style.display=on?'':'none';};
  show('simaPause',run);show('simaX1',run);show('simaX2',run);show('simaX4',run);show('simaSkip',run);show('simaCam',run);show('simaRec',run||!!S.rec);show('simaCamP',run&&S.cine&&!!S.camSaved);show('simaCamS',(run||S.fin||!!S.halt)&&!!S.camSaved);show('simaCamL',run||S.fin||!!S.halt);show('simaRt',run);show('simaDt',run);show('simaStop',S.on||S.want||!!S.halt);show('simaPlan',true);show('simaClose',S.fin||!!S.halt);
  $s('simaPause').textContent=S.paused?_t('▶ Jatka'):_t('⏸ Tauko');for(const v of [1,2,4]){const b=$s('simaX'+v);b.textContent='×'+v;b.style.background=S.speed===v?'#3b6ea5':'#24384f';}
- $s('simaSkip').textContent=_t('⏭ Ohita vaihe');$s('simaCam').textContent=S.cine?_t('🎥 Kamera: elokuva'):_t('🎥 Kamera: oma');$s('simaStop').textContent=_t('⏹ Lopeta · aja itse');$s('simaPlan').textContent=S.ref?_t('📐 Suunnitteluun (näytä tarkistusrivi)'):_t('📐 Suunnitteluun');$s('simaRec').textContent=S.rec?_t('⏹ Lopeta video'):_t('⏺ Tallenna video');$s('simaCamP').textContent=S.camPlay?_t('🎞 Kamerapolku: toistetaan tallennettu')+(S.camPlayOn?'':_t(' (päättyi)')):_t('🎞 Kamerapolku: uusi (tallentuu)');$s('simaCamS').textContent=_t('💾 Tallenna kamerapolku');$s('simaCamL').textContent=_t('📂 Lataa kamerapolku');$s('simaRt').textContent=_t('🧭 Reitti: ')+SIMA_RT[S.rtI||0].n;$s('simaDt').textContent=_t('↔ Esteet: ')+SIMA_DTN[S.detour||'auto'];$s('simaClose').textContent=_t('✖ Sulje');}
-setTimeout(()=>{if(window.TA){window.TA.sima=SIMA;window.TA.simaFn={rt:simaRtSet,cam:simaCam,camera:()=>cam,stop:simaStop,path:simaPath,radial:simaRadial,geo:simaGeo,cpAt:simaCpAt,cpSave:simaCpSave,cpLoad:simaCpLoad,cpAdd:simaCpAdd};window.TA.simaSkip=simaSkip;window.TA.simaHalt=simaHalt;window.TA.simaRef=simaRef;window.TA.licSlew=licSlew;}},0);
+ $s('simaSkip').textContent=_t('⏭ Ohita vaihe');$s('simaCam').textContent=S.cine?_t('🎥 Kamera: elokuva'):_t('🎥 Kamera: oma');$s('simaStop').textContent=_t('⏹ Lopeta · aja itse');$s('simaPlan').textContent=S.ref?_t('📐 Suunnitteluun (näytä tarkistusrivi)'):_t('📐 Suunnitteluun');$s('simaRec').textContent=S.rec?_t('⏹ Lopeta video'):_t('⏺ Tallenna video');$s('simaCamP').textContent=S.camPlay?_t('🎞 Kamerapolku: toistetaan tallennettu')+(S.camPlayOn?'':_t(' (päättyi)')):_t('🎞 Kamerapolku: uusi (tallentuu)');$s('simaCamS').textContent=_t('💾 Tallenna kamerapolku');$s('simaCamL').textContent=_t('📂 Lataa kamerapolku');$s('simaRt').textContent=_t('🧭 Reitti: ')+SIMA_RT[S.rtI||0].n;$s('simaDt').textContent=_t('↔ Esteet: ')+SIMA_DTN[S.detour||'auto'];$s('simaClose').textContent=_t('✖ Sulje');
+  // piilotus + tiivis näkymä
+  const cmp=simaCompact(),extra=!cmp||S.more;
+  S.btn.style.display=S.hide?'block':'none';{const tb=document.getElementById('top'),tr=tb&&tb.getBoundingClientRect();S.btn.style.top=(tr&&tr.height>0?Math.round(tr.bottom+6):6)+'px';}S.btn.textContent=_t('⚙ Simulaatio')+(S.halt?' ⛔':S.fin?' ✔':S.paused?' ⏸':'');S.btn.title=_t('Näytä simulaatiopaneeli');
+  $s('simaHide').title=_t('Piilota simulaatiopaneeli');$s('simaHd').title=_t('Piilota simulaatiopaneeli');
+  for(const id of ['simaCam','simaRec','simaCamP','simaCamS','simaCamL','simaRt','simaDt']){if(!extra)$s(id).style.display='none';}
+  show('simaMore',cmp&&run);$s('simaMore').textContent=S.more?_t('⋯ Vähemmän'):_t('⋯ Lisää…');
+  SIMA_PRIM.forEach((id,i)=>{$s(id).style.order=cmp?String(i):'';});$s('simaMore').style.order=cmp?'20':'';
+  for(const id of ['simaCam','simaRec','simaCamP','simaCamS','simaCamL','simaRt','simaDt'])$s(id).style.order=cmp?'30':'';
+  for(const b of el.querySelectorAll('#simaB>span'))b.style.padding=cmp?'3px 6px':'3px 8px';}
+setTimeout(()=>{if(window.TA){window.TA.sima=SIMA;window.TA.simaFn={rt:simaRtSet,cam:simaCam,camera:()=>cam,stop:simaStop,path:simaPath,radial:simaRadial,geo:simaGeo,cpAt:simaCpAt,cpSave:simaCpSave,cpLoad:simaCpLoad,cpAdd:simaCpAdd};window.TA.simaSkip=simaSkip;window.TA.simaUI=simaUIUpd;window.TA.simaHalt=simaHalt;window.TA.simaRef=simaRef;window.TA.licSlew=licSlew;}},0);
 
 // ==== 69-zsuoritus.js ====
 // ==== NOSTOSUUNNITTELU osa (c): suunnitelman SUORITUS pelimaailmassa (LTM 1750) ====
@@ -10188,7 +10741,7 @@ const HB=(()=>{
   const r0=S.hidden?btn.getBoundingClientRect():hud.getBoundingClientRect();let w=r0.width||90,h=Math.max(30,Math.min(S.hidden?30:hud.scrollHeight+6,200));
   let top=base;
   // viestirivi / varoitus / radio / simulaatiopaneeli: jos osuu vaakasuunnassa laatikon alueelle ja pystysuunnassa sen kohdalle -> laatikko siirtyy alle
-  const obs=[];for(const id of ['msg','warn','radio','simaP']){const el=document.getElementById(id);if(!el)continue;if(id==='msg'&&!el.textContent.trim())continue;const r=vis(el);if(r)obs.push(r);}
+  const obs=[];for(const id of ['msg','warn','radio','simaP','simaBtn']){const el=document.getElementById(id);if(!el)continue;if(id==='msg'&&!el.textContent.trim())continue;const r=vis(el);if(r)obs.push(r);}
   obs.sort((a,b)=>a.top-b.top);
   for(let pass=0;pass<2;pass++)for(const r of obs){if(r.left<L+w+4&&r.right>L&&r.top<top+h&&r.bottom>top-2)top=Math.max(top,Math.round(r.bottom+6));}
   if(top>innerHeight-90)top=Math.max(base,innerHeight-90);
