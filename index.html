@@ -115,7 +115,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt" data-t="joyL">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt" data-t="joyR">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading" data-t="loading">Ladataan karttaa…</div><div id="osmattr" data-t="osm">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-23 08:08 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
+<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-23 11:29 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
 <div id="stAreaLine"></div>
 <p data-t="intro">Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten sekä Limingan Tupos. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <h3 data-t="nameH">Pelaajan nimi</h3><input id="pName" maxlength="20" placeholder="Kirjoita nimesi" data-ta="placeholder:nameP" autocomplete="nickname" style="font-size:18px;padding:8px 12px;border-radius:7px;border:2px solid #ffd400;background:#122012;color:#fff;text-align:center;width:min(280px,80vw)"><div id="pNameW" data-t="nameW" style="display:none;color:#ff7a6a;font-size:13px;margin-top:4px">Kirjoita ensin nimesi, niin pisteet tallentuvat pistetauluun.</div>
@@ -2494,6 +2494,23 @@ Object.assign(I18N_EN,{
 "⋯ Vähemmän":"⋯ Less"
 });
 
+// ==== 07-i18n-en-telematik.js ====
+// ---------- EN-käännökset: Telematik-teleskooppaus (59-telematik.js, 85-cabcam.js) ----------
+// Täydentää src/06-i18n-en.js:n sanakirjaa (avain = suomenkielinen alkuteksti).
+Object.assign(I18N_EN,{
+"Telematik: osa {0} ajetaan lähimpään pulttausasemaan ({1} %) ja pultataan":"Telematik: section {0} runs to the nearest pinning position ({1} %) and is pinned",
+"sylinteri hakee osaa {0}":"cylinder moving to section {0}",
+"sylinteri lukittuu osaan {0}":"cylinder locking to section {0}",
+"osan {0} pultitus aukeaa":"unpinning section {0}",
+"osa {0} liikkuu – EI PULTATTU":"section {0} moving – NOT PINNED",
+"osa {0} pultataan":"pinning section {0}",
+"sylinteri irtoaa osasta {0}":"cylinder releasing section {0}",
+"sylinteri vapaa · pultattu":"cylinder free · pinned",
+"⚠ TELESKOOPPI EI PULTATTU – kuorma ilmassa!":"⚠ TELESCOPE NOT PINNED – load in the air!",
+"PULT.":"PIN",
+"AUKI":"OPEN"
+});
+
 // ==== 07-i18n-en-tupos.js ====
 // ---------- EN-käännökset: Tupos-alue (build.mjs AREAS.tupos, 70-game.js AREADESC, 66-jobs3/69-zk1750/69-reaktori Tupos-haarat) ----------
 // Täydentää src/06-i18n-en.js:n sanakirjaa (avain = suomenkielinen alkuteksti).
@@ -2552,7 +2569,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue","tupos":"Tupos (Liminka) – kylä, Sale ja Ouluntien varsi"};for(const k in AREAS)AREAS[k]=_t(AREAS[k]);
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent=_t('Ladataan karttaa: ')+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-23 08:08')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-23 11:29')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -4171,6 +4188,109 @@ function updateTraffic(dt){TR.cool=Math.max(0,TR.cool-dt);const agents=TR.agents
      say((a.type==='ped'?_t('Törmäsit jalankulkijaan!'):a.type==='bike'?_t('Törmäsit pyöräilijään!'):_t('Kolari toisen auton kanssa!'))+' −'+pen,2);
      car.v=0;car.slip=0;car.x-=ch*0.5*Math.sign(lx||1);car.y-=sh*0.5*Math.sign(lx||1);a.stop=3;a.sp=0;TR.cool=1.5;break;}}}}}
 
+// ==== 59-telematik.js ====
+// ---------- Liebherr TELEMATIK -teleskooppaus (23.12.2026) ----------
+// Yksi teleskooppisylinteri + pultitus (sama periaate kuin LSB-dashboardin 3D-nosturissa, telematik_core.js):
+//   jokainen liikkuva puomiosa on pultattu seuraavaan ulompaan osaan pulttausasemassa 0 / 46 / 92 / 100 % osan iskusta.
+//   Yhden osan ajo: sylinteri ajaa tyhjänä osan tyvelle (travel) -> lukittuu osaan (lock) -> osan pultitus aukeaa (unpin) -> sylinteri työntää osan (push)
+//   -> osa pultataan asemaan (pin) -> sylinteri irtoaa (unlock) -> hakee seuraavan. Ulos: SISIN osa (kärkiosa) ensin; sisään: uloin ulkona oleva osa ensin.
+// Malli: n = CS().Lt / CS().secX liikkuvaa osaa, kaikilla sama isku secX (32-cranes.js SPECS: L0 + n * secX = maksimipuomi). TM.e[i] = osan i ulostulo 0..1,
+//   i = 0 on paksuin liikkuva osa (ud.secs[0]), i = n-1 kärkiosa. CR.tele (0..1) on JOHDETTU suure = summa(e) / n, joten boomLen() ja kaikki vanha koodi toimii.
+// Rajapinta:
+//   tmStep(dt,cmd,pw)   sekvensseri: cmd = ohjain -1..1 (ulos +). Pidä ohjainta -> osa kerrallaan; vapautus kesken -> osa ajetaan lähimpään pulttausasemaan ja pultataan.
+//   tmGoto(tele[,k])    animoitu ajo tavoitepituuteen (lähin pulttausasemien yhdistelmä); tmGotoLen(m) sama metreinä. Ohjain keskeyttää.
+//   tmSet(tele[,exact]) ASETA HETI (skriptit, testit, simulaatiohypyt): lähin pulttausasemiin kelpaava tila. exact = true (nostosuunnitelman suoritus, PLR.on):
+//                       taulukon oma teleskooppaustila - nimellinen asemayhdistelmä, mutta puomin pituus täsmälleen pyydetty (osien ulostulo skaalataan, ero < 4 %-yks.).
+//   tmSetLen(m)         sama metreinä (puomin pituus ilman taittoa).
+//   Suora kirjoitus CR.tele = x toimii edelleen: tmCheck() huomaa muutoksen ja tekee tmSet(x):n (kutsutaan crPose / boomLen / tmStep -funktioista).
+const TM_PINS=[0,0.46,0.92,1],TM_K={tP:0.12,vE:8,ramp:0.2};
+const TM={key:null,n:0,e:[],nom:null,exact:false,cyl:-1,cx:0,ph:'idle',t:0,sec:-1,dir:0,v:0,pinned:true,last:0,blk:0,blkT:0,auto:false,tgt:0,go:null,goK:1,hints:0,hintT:0,cache:{},steps:0};
+function tmKey(){return LR.ctl?(LR.crs||'lr1200'):vk;}
+function tmN(cs){return cs.lr||!(cs.Lt>0)||!(cs.secX>0)?0:Math.round(cs.Lt/cs.secX);}
+function tmSum(){let s=0;for(let i=0;i<TM.n;i++)s+=TM.e[i];return s;}
+function tmApply(){const s=tmSum()/TM.n;CR.tele=TM.last=s<1e-12?0:s>1-1e-12?1:s;}
+// lähin pulttausasemien yhdistelmä summalle S (osan iskuina): tasatilanteessa vähiten ulkona olevia osia, sitten vähiten 46 %:n asemia. Järjestys: kärkiosa pisimmällä.
+function tmCombo(n,S){const k=n+':'+S.toFixed(5);let c=TM.cache[k];if(c)return c.slice();let best=1e9,bA=-1,bB=0,bC=0,bD=0;
+ for(let d=0;d<=n;d++)for(let q=0;q<=n-d;q++)for(let b=0;b<=n-d-q;b++){const a=n-d-q-b,er=Math.abs(0.46*b+0.92*q+d-S);
+  if(er<best-1e-9||(er<best+1e-9&&(a>bA||(a===bA&&b<bB)))){best=er;bA=a;bB=b;bC=q;bD=d;}}
+ c=[];for(let i=0;i<bA;i++)c.push(0);for(let i=0;i<bB;i++)c.push(0.46);for(let i=0;i<bC;i++)c.push(0.92);for(let i=0;i<bD;i++)c.push(1);TM.cache[k]=c;return c.slice();}
+function tmIdle(){TM.ph='idle';TM.sec=-1;TM.cyl=-1;TM.v=0;TM.t=0;TM.pinned=true;TM.auto=false;TM.blk=0;TM.blkT=0;TM.go=null;}
+// ASETA HETI
+function tmSet(tele,exact){const cs=CS(),n=tmN(cs),key=tmKey();if(TM.key!==key||TM.n!==n){TM.key=key;TM.n=n;TM.e=new Array(n).fill(0);}
+ if(exact===undefined){exact=false;try{exact=!!PLR.on;}catch(_){}}tele=Math.max(0,Math.min(1,+tele||0));tmIdle();TM.cx=0;TM.nom=null;TM.exact=false;
+ if(!n){TM.last=CR.tele;return TM;}
+ const T=tele*n,c=tmCombo(n,T);let S=0;for(let i=0;i<n;i++)S+=c[i];
+ if(exact&&Math.abs(S-T)>1e-9){TM.nom=c.slice();TM.exact=true;const k=S>1e-9?T/S:0;let r=T;for(let i=0;i<n;i++){c[i]=Math.min(1,c[i]*k);r-=c[i];}
+  for(let i=n-1;i>=0&&r>1e-12;i--){const a=Math.min(1-c[i],r);c[i]+=a;r-=a;}TM.e=c;CR.tele=TM.last=tele;return TM;}
+ TM.e=c;tmApply();return TM;}
+function tmSetLen(m){const cs=CS();return tmSet(cs.Lt>0?(m-cs.L0)/cs.Lt:0);}
+function tmSnapTele(tele){const cs=CS(),n=tmN(cs);if(!n)return tele;const c=tmCombo(n,Math.max(0,Math.min(1,tele))*n);let S=0;for(const v of c)S+=v;return S/n;}
+// pelaajan ohjaimella saavutettavat puomin pituudet (m): L0 + (k + asema) * isku
+function tmLens(cs){const n=tmN(cs),o=[];if(!n)return [cs.L0];for(let k=0;k<n;k++)for(const p of [0,0.46,0.92])o.push(cs.L0+(k+p)*cs.secX);o.push(cs.L0+cs.Lt);return o;}
+function tmCheck(){if(TM.key!==tmKey()||TM.n!==tmN(CS())||CR.tele!==TM.last)tmSet(CR.tele);}
+// animoitu ajo tavoitteeseen
+function tmGoto(tele,k){tmCheck();const n=TM.n;if(!n)return false;TM.go=tmCombo(n,Math.max(0,Math.min(1,+tele||0))*n);TM.goK=k||1;return true;}
+function tmGotoLen(m,k){const cs=CS();return tmGoto(cs.Lt>0?(m-cs.L0)/cs.Lt:0,k);}
+function tmBusy(){return TM.ph!=='idle'||!!TM.go;}
+function tmPick(d){const n=TM.n,e=TM.e;if(d>0){for(let i=n-1;i>=0;i--)if(e[i]<1-1e-9)return i;}else if(d<0){for(let i=0;i<n;i++)if(e[i]>1e-9)return i;}return -1;}
+// tavoiteajon seuraava osa: ensin sisään (uloin ensin) ne, jotka ovat liian ulkona, sitten ulos (sisin ensin) ne, jotka ovat liian sisällä
+function tmGoPick(){const g=TM.go,e=TM.e,n=TM.n;if(!g)return null;for(let i=0;i<n;i++)if(e[i]>g[i]+1e-6)return {s:i,d:-1};for(let i=n-1;i>=0;i--)if(e[i]<g[i]-1e-6)return {s:i,d:1};return null;}
+function tmNearest(e,dir,lim){let b=e,bd=1e9;for(const p of TM_PINS){if(lim>0&&p>e+1e-9)continue;if(lim<0&&p<e-1e-9)continue;const d=Math.abs(p-e);if(d<bd-1e-9||(Math.abs(d-bd)<=1e-9&&(p-e)*dir>0)){bd=d;b=p;}}return b;}
+function tmClick(up){if(CR.state==='ready'&&typeof sfxTone==='function')sfxTone(up?700:1300,up?1100:850,0.04,0.02,'square');}
+function tmBlock(sg){if(!sg)return;TM.blk=sg>0?1:-1;TM.blkT=1.5;}   // 62-boomcol: taakka osuisi puomiin tähän suuntaan -> automaattinen pulttausajo valitsee toisen suunnan
+// sekvensseri; palauttaa false kun ohjain on päätyasentoa vasten (ei enää liikutettavaa osaa)
+function tmStep(dt,cmd,pw,raw){tmCheck();const n=TM.n;if(!n)return false;const K=TM_K,e=TM.e;pw=pw||1;
+ // raw = ohjaimen raaka-asento (craneUpdate). Ilman sitä kutsu on automaatin (pakettiinajo, kuljetusasento, skripti): saman ruudun ohjainkutsu ohitetaan, ettei se keskeytä automaattia
+ if(raw===undefined)TM.ext=true;else if(TM.ext){TM.ext=false;return true;}
+ let d=cmd>0.05?1:cmd<-0.05?-1:0;const mag=Math.min(1,Math.abs(cmd)),a2b=CR.a2b&&CR.state==='ready';
+ // A2B (koukku ylärajalla): ulosajo pysähtyy, osa ajetaan sisempään asemaan ja pultataan; uusi ulosajo vasta kun ohjain on käynyt keskellä (ei edestakaista sahausta)
+ if(a2b)TM.a2bL=true;else if(!((raw===undefined?cmd:raw)>0.05))TM.a2bL=false;if(d>0&&TM.a2bL)d=0;
+ if(TM.blkT>0){TM.blkT-=dt;if(TM.blkT<=0)TM.blk=0;}
+ if(d)TM.go=null;let gp=null,g=d,rate=0.08*n*pw;if(!d&&TM.go){gp=tmGoPick();if(!gp)TM.go=null;else{g=gp.d;rate*=TM.goK;}}
+ let left=dt,end=false;
+ for(let it=0;it<10&&left>1e-7;it++){
+  if(TM.ph==='idle'){if(!g){left=0;break;}const s=gp?gp.s:tmPick(g);if(s<0){end=true;left=0;break;}TM.sec=s;TM.dir=g;TM.exact=false;TM.nom=null;TM.ph='travel';}
+  else if(TM.ph==='travel'){if(!g||g!==TM.dir||(gp&&gp.s!==TM.sec)){TM.ph='idle';TM.sec=-1;if(!g){left=0;break;}continue;}
+   const to=e[TM.sec],dist=Math.abs(to-TM.cx),sp=K.vE*Math.max(rate,0.08*n);if(dist<=sp*left){left-=dist/sp;TM.cx=to;TM.ph='lock';TM.t=K.tP;}else{TM.cx+=Math.sign(to-TM.cx)*sp*left;left=0;}}
+  else if(TM.ph==='lock'||TM.ph==='unpin'||TM.ph==='pin'||TM.ph==='unlock'){if(TM.t>left){TM.t-=left;left=0;break;}left-=TM.t;TM.t=0;const s=TM.sec;
+   if(TM.ph==='lock'){TM.cyl=s;if(g&&g===TM.dir){TM.ph='unpin';TM.t=K.tP;}else{TM.ph='unlock';TM.t=K.tP;}}
+   else if(TM.ph==='unpin'){TM.pinned=false;TM.v=0;TM.auto=false;TM.ph='push';TM.steps++;tmClick(true);}
+   else if(TM.ph==='pin'){TM.pinned=true;tmClick(false);if(!d&&TM.go){gp=tmGoPick();if(gp)g=gp.d;else{TM.go=null;g=0;}}const more=d&&!gp&&(d>0?e[s]<1-1e-9:e[s]>1e-9)||(gp&&gp.s===s);if(more){TM.dir=g;TM.ph='unpin';TM.t=K.tP;}else{TM.ph='unlock';TM.t=K.tP;}}
+   else{TM.cyl=-1;TM.sec=-1;TM.ph='idle';}}
+  else if(TM.ph==='push'){const s=TM.sec;let x=e[s],tgt,vmax=1;
+   if(d){tgt=d>0?1:0;vmax=mag;TM.auto=false;TM.dir=d;}
+   else if(gp&&gp.s===s){tgt=TM.go[s];TM.auto=false;TM.dir=gp.d;}
+   else{const lim=a2b?1:TM.blk;if(!TM.auto){TM.auto=true;TM.tgt=tmNearest(x,TM.dir,lim);tmHint(s,x);}
+    else if((lim>0&&TM.tgt>x+1e-9)||(lim<0&&TM.tgt<x-1e-9))TM.tgt=tmNearest(x,TM.dir,lim);tgt=TM.tgt;}
+   const dist=Math.abs(tgt-x),acc=Math.max(rate,0.08*n)/K.ramp;
+   if(dist<1e-6){e[s]=tgt;TM.cx=tgt;TM.v=0;tmApply();TM.ph='pin';TM.t=K.tP;continue;}
+   const sg=Math.sign(tgt-x),vT=sg*Math.min(rate*vmax,Math.sqrt(2*acc*dist)+0.04*rate);
+   TM.v+=Math.max(-acc*left,Math.min(acc*left,vT-TM.v));const dx=TM.v*left;
+   if(dx*sg>=dist){x=tgt;left-=Math.min(left,dist/Math.max(1e-6,Math.abs(TM.v)));TM.v=0;e[s]=x;TM.cx=x;tmApply();TM.ph='pin';TM.t=K.tP;continue;}
+   x=Math.max(0,Math.min(1,x+dx));e[s]=x;TM.cx=x;tmApply();left=0;}
+  else TM.ph='idle';}
+ return !end;}
+function tmHint(s,x){if(CR.state!=='ready'||TM.hints>=3||(typeof PK!=='undefined'&&PK.run))return;const now=performance.now();if(now-TM.hintT<6000)return;TM.hintT=now;TM.hints++;
+ say(_t('Telematik: osa {0} ajetaan lähimpään pulttausasemaan ({1} %) ja pultataan',s+1,Math.round(TM.tgt*100)),1.8);}
+// tila talteen / takaisin (62-boomcol.js peruu ruudun liikkeen)
+function tmSave(b){tmCheck();b=b||{e:[]};for(let i=0;i<TM.n;i++)b.e[i]=TM.e[i];b.e.length=TM.n;b.key=TM.key;b.nom=TM.nom;b.exact=TM.exact;b.cyl=TM.cyl;b.cx=TM.cx;b.ph=TM.ph;b.t=TM.t;b.sec=TM.sec;b.dir=TM.dir;b.v=TM.v;b.pinned=TM.pinned;b.auto=TM.auto;b.tgt=TM.tgt;b.go=TM.go;b.last=TM.last;return b;}
+function tmLoad(b){if(!b||b.key!==TM.key||b.e.length!==TM.n)return;for(let i=0;i<TM.n;i++)TM.e[i]=b.e[i];TM.nom=b.nom;TM.exact=b.exact;TM.cyl=b.cyl;TM.cx=b.cx;TM.ph=b.ph;TM.t=b.t;TM.sec=b.sec;TM.dir=b.dir;TM.v=b.v;TM.pinned=b.pinned;TM.auto=b.auto;TM.tgt=b.tgt;TM.go=b.go;CR.tele=TM.last=b.last;}
+// skriptillä asetellut nosturit (apunosturit, 69-kolonni.js): sama kärjen paikka kuin tasaisella venytyksellä, mutta osat tulevat ulos yksi kerrallaan kärkiosa ensin
+function tmSpread(secs,tele,secX){const n=secs.length;for(let i=0;i<n;i++)secs[i].position.x=Math.max(0,Math.min(1,tele*n-(n-1-i)))*secX;}
+// ---- näytöt ----
+function tmPct(i){return Math.round((TM.exact&&TM.nom?TM.nom[i]:TM.e[i])*100);}
+function tmTxt(){tmCheck();const o=[];for(let i=0;i<TM.n;i++)o.push(!TM.pinned&&i===TM.sec?'['+tmPct(i)+']':''+tmPct(i));return o.join('/');}
+function tmStat(){const s=TM.sec+1;switch(TM.ph){case 'travel':return _t('sylinteri hakee osaa {0}',s);case 'lock':return _t('sylinteri lukittuu osaan {0}',s);case 'unpin':return _t('osan {0} pultitus aukeaa',s);
+  case 'push':return _t('osa {0} liikkuu – EI PULTATTU',s);case 'pin':return _t('osa {0} pultataan',s);case 'unlock':return _t('sylinteri irtoaa osasta {0}',s);}
+ return _t('sylinteri vapaa · pultattu');}
+function tmLiccon(){tmCheck();if(!TM.n)return '';const ok=TM.pinned,air=CR.load&&!CR.landed;
+ return '<div class="r"><span>Tele</span><span class="v" id="tmSec"'+(ok?'':' style="color:#ffcc00"')+'>'+tmTxt()+' % '+(ok?'✔':'⚠')+'</span></div>'+
+  '<div class="r" style="font-size:.82em;justify-content:flex-end;white-space:nowrap"><span class="v" id="tmSt" style="font-weight:normal;color:'+(ok?'#9fd4ff':'#ffcc00')+'">'+(ok?'':'⚠ ')+tmStat()+'</span></div>'+
+  (!ok&&air?'<div class="st" id="tmWarn" style="color:#ff3b30">'+_t('⚠ TELESKOOPPI EI PULTATTU – kuorma ilmassa!')+'</div>':'');}   // varoitusrivi vain kun kuorma on ilmassa (muuten paneelin korkeus hyppisi jokaisella teleskooppauksella)
+function tmInfo(){tmCheck();const cs=CS();return {key:TM.key,n:TM.n,e:TM.e.slice(),pct:TM.e.map((v,i)=>tmPct(i)),txt:tmTxt(),stat:tmStat(),ph:TM.ph,sec:TM.sec,cyl:TM.cyl,cx:+TM.cx.toFixed(4),pinned:TM.pinned,auto:TM.auto,exact:TM.exact,go:!!TM.go,
+  tele:CR.tele,L0:cs.L0,stroke:cs.secX,Lt:cs.Lt,len:cs.L0+CR.tele*cs.Lt,sumLen:cs.L0+tmSum()*(cs.secX||0),steps:TM.steps,blk:TM.blk};}
+setTimeout(()=>{if(window.TA)Object.assign(window.TA,{TM,tmInfo,tmLiccon,tmSet,tmSetLen,tmGoto,tmGotoLen,tmStep,tmSnapTele,tmLens,tmBusy,tmTxt});},0);
+
 // ==== 60-crane.js ====
 // ---------- crane operation (LTM only): load chart, boom deflection, rope pendulum, rollover ----------
 // Loads live in LOADS (see 65-jobs.js). The hook + load is simulated as a pendulum (position based dynamics):
@@ -4267,7 +4387,7 @@ Object.assign(CRS.ltm,LCR.crsOf('ltm1060'));Object.assign(CRS.ltm1095,LCR.crsOf(
 function CS(){if(LR.ctl)return CRS[LR.crs||'lr1200'];return CRS[vk]||CRS.ltm;}
 // the crane being operated: the LTM itself, or the LR 1200 during the megakeikka (69-reaktori.js)
 function rigUd(){return LR.ctl&&LR.ud?LR.ud:model.userData;}
-function boomLen(){const c=CS();return c.L0+CR.tele*c.Lt+JIBL;}
+function boomLen(){tmCheck();const c=CS();return c.L0+CR.tele*c.Lt+JIBL;}   // CR.tele = Telematik-osien summa (59-telematik.js)
 // load chart (t) by radius r and boom length L; without the counterweight (ballast) only a tiny fraction is allowed
 function capAt(r,L){return CS().cap(r,L)*(CR.balOn?1:0.05);}
 function craneActive(){return isCrane(vk)&&CR.state!=='drive';}
@@ -4296,7 +4416,8 @@ const _v1=new THREE.Vector3(),_v2=new THREE.Vector3(),_v3=new THREE.Vector3(),_v
 const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
 // yaw error modulo the load's symmetry period (0 = round, any yaw ok)
 const yawErr=(a,b,sym)=>{if(!sym)return 0;let d=((a-b)%sym+sym)%sym;return Math.min(d,sym-d);};
-function crPose(ud){if(ud.lr){lrCrPose(ud);return;}ud.slew.rotation.y=CR.slew;ud.luff.rotation.z=CR.luff;const n=ud.secs.length,sx=CS().secX;ud.secs.forEach(s=>{s.position.x=CR.tele*sx;s.rotation.z=-CR.defl/n;});
+function crPose(ud){if(ud.lr){lrCrPose(ud);return;}ud.slew.rotation.y=CR.slew;ud.luff.rotation.z=CR.luff;const n=ud.secs.length,sx=CS().secX;tmCheck();const te=TM.n===n?TM.e:null;   // Telematik: jokainen osa omalla ulostulollaan (kärki = L0 + summa)
+ ud.secs.forEach((s,i)=>{s.position.x=(te?te[i]:CR.tele)*sx;s.rotation.z=-CR.defl/n;});
  if(ud.afterPose){ud.afterPose();return;} // new models: luffing cylinder + 2-stage outrigger beams
  const ax=0.9,ay=0.25,c=Math.cos(CR.luff),s=Math.sin(CR.luff);const bx=-1.1+3.4*c+0.45*s,by=1.45+3.4*s-0.45*c;const dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy);ud.lcyl.position.set((ax+bx)/2,(ay+by)/2,0);ud.lcyl.scale.set(1,l,1);ud.lcyl.rotation.z=Math.atan2(dy,dx)-Math.PI/2;}
 function beepA2B(){sfxTone(1150,1150,0.35,0.07,'square');}
@@ -4337,7 +4458,7 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
    else{CR.state='ballast';CR.balDir=1;CR.balP=0;CR.grabbed=false;say(_t('Tukijalat alhaalla – vastapainot nostetaan paikalleen…')+(CR.balFast?'':_t(' (H = nopeuta)')),2.5);}}}
  else if(CR.state==='sunk'){CR.sink=Math.min(1,CR.sink+dt/1.6);}
  else if(CR.state==='ballast'){ballastUpdate(dt);if(CR.balDir===0){CR.state='ready';readyMsg();model.updateMatrixWorld(true);crPose(ud);ud.tip.getWorldPosition(_v1);CR.P.set(_v1.x,_v1.y-CR.rope-0.5,_v1.z);CR.V.set(0,0,0);}}
- else if(CR.state==='stowing'){if(CR.balDir<0){ballastUpdate(dt);}else{let s=wrapA(CR.slew%(Math.PI*2));CR.slew=mv(s,0,0.45);CR.luff=mv(CR.luff,0.02,0.2);CR.tele=mv(CR.tele,0,0.15);CR.rope=mv(CR.rope,3,3);}
+ else if(CR.state==='stowing'){if(CR.balDir<0){ballastUpdate(dt);}else{let s=wrapA(CR.slew%(Math.PI*2));CR.slew=mv(s,0,0.45);CR.luff=mv(CR.luff,0.02,0.2);tmStep(dt,-1,1.875);CR.rope=mv(CR.rope,3,3);}
   if(CR.balDir===0&&CR.balOn&&vk!=='ltm1750'&&Math.abs(CR.slew)<0.001&&Math.abs(CR.luff-0.02)<0.001&&CR.tele<0.001){CR.balDir=-1;CR.balP=0;CR.grabbed=false;say(_t('Vastapainot takaisin täkille…')+(CR.balFast?'':_t(' (H = nopeuta)')),2.5);}
   if(CR.sink>0)CR.sink=Math.max(0,Math.min(CR.sink-dt/1.2,CR.jack));
   if(CR.balDir===0&&(!CR.balOn||vk==='ltm1750')&&Math.abs(wrapA(CR.slew))<0.001&&Math.abs(CR.luff-0.02)<0.001&&CR.tele<0.001){CR.slew=0;if(CR.jack>0)CR.jack=Math.max(0,CR.jack-dt/1.5);else CR.out=Math.max(0,CR.out-dt/2.2);if(CR.out<=0){CR.state='drive';CR.sink=0;say(_t('Valmis ajoon'),1.2);if(JOB.active&&JOB.phase==='done'){endJob();JOB.nextT=setTimeout(newJob,800);say(_t('Valmis ajoon – seuraava keikka tulossa (J = ⏭ suoraan keikalle)'),2);}}}}
@@ -4347,7 +4468,7 @@ if(!isCrane(vk)||!model||!model.userData.slew)return;const ud=rigUd();const pw=s
   const A2B=1.6,A2BWARN=2.6;
   if(CR.a2b){if(a.hoist>0)a.hoist=0;if(a.tele>0)a.tele=0;if(a.luff<0)a.luff=0;}
   const tele0=CR.tele,cs=CS();if(cs.lr)a.tele=0;if(PLR.on)plrAxes(dt,a,pw); // LR 1200: lattice boom, no telescope
-  CR.slew+=a.slew*0.28*dt*pw*(cs.ss||1);CR.luff+=a.luff*0.13*dt*pw*(cs.ls||1);CR.tele+=a.tele*0.08*dt*pw;CR.rope-=a.hoist*2.2*dt*pw*(cs.hs||1);
+  CR.slew+=a.slew*0.28*dt*pw*(cs.ss||1);CR.luff+=a.luff*0.13*dt*pw*(cs.ls||1);if(!tmStep(dt,a.tele,pw,inp.tele))a.tele=0;CR.rope-=a.hoist*2.2*dt*pw*(cs.hs||1);
   // end stops: clamp and kill the commanded speed into the stop
   const lmin=cs.lmin||0.02,lmax=cs.lmax||1.36;if(CR.luff>lmax||CR.luff<lmin){CR.luff=Math.max(lmin,Math.min(lmax,CR.luff));a.luff=0;}
   if(CR.tele>1||CR.tele<0){CR.tele=Math.max(0,Math.min(1,CR.tele));a.tele=0;}
@@ -4461,7 +4582,7 @@ function drawLiccon(dt){const el=document.getElementById('liccon');const show=cr
  _t('<div class="r"><span>Säde nim.</span><span class="v">')+f1(CR.rnom)+' m</span></div>'+
  _t('<div class="r"><span>Säde tod.</span><span class="v">')+f1(CR.radius)+' m (+'+(CR.rnom>0.5?Math.max(0,(CR.radius/CR.rnom-1)*100).toFixed(1).replace('.',DEC):'0,0')+' %)</span></div>'+
  _t('<div class="r"><span>Taipuma</span><span class="v">')+Math.round(CR.droop*100)+' cm</span></div>'+
- _t('<div class="r"><span>Puomi</span><span class="v">')+f1(boomLen()-JIBL)+(JIBL>0?' m + '+f1(JIBL)+_t(' m taitto / '):' m / ')+(CR.luff*180/Math.PI).toFixed(0)+'°</span></div>'+
+ _t('<div class="r"><span>Puomi</span><span class="v">')+f1(boomLen()-JIBL)+(JIBL>0?' m + '+f1(JIBL)+_t(' m taitto / '):' m / ')+(CR.luff*180/Math.PI).toFixed(0)+'°</span></div>'+tmLiccon()+
  _t('<div class="r"><span>Kääntö</span><span class="v">')+licSlew()+'°</span></div>'+(PLR.on?plrLiccon():'')+_t('<div class="r"><span>Kuorma</span><span class="v">')+load.toFixed(2).replace('.',DEC)+' t</span></div>'+
  licRig(CR.landed?null:ld)+_t('<div class="r"><span>Sallittu</span><span class="v">')+f1(CR.cap)+' t</span></div>'+
  _t('<div class="r"><span>Tuuli</span><span class="v">')+f1(windMs())+' m/s</span></div>'+(ld&&CR.free<30?_t('<div class="r"><span>Vapaa tila puomiin</span><span class="v" style="color:')+(CR.free<BM.hit?'#ff3b30':CR.free<BM.warn?'#ffcc00':'#38d36b')+'">'+f1(Math.max(0,CR.free))+' m'+(BM.stop?' – STOP':'')+'</span></div>':'')+
@@ -4512,7 +4633,7 @@ function bmClear(ud,ld,noPred){if(!ud||!ud.luff||!ud.tip||ud.lr||!ld||!ld.mesh||
  else{Object.assign(_bmB,bx);_bmB.x+=ox;_bmB.y+=oy;_bmB.z+=oz;b2=_bmB;}
  BM.dq=bmPieces(s2,b2,rr,jib);return Math.min(d0,BM.dq);}
 // liikkeen tallennus ennen ohjausta (craneUpdate, 'ready'-tila)
-function bmSave(){BM.pre={slew:CR.slew,luff:CR.luff,tele:CR.tele,rope:CR.rope};}
+function bmSave(){BM.pre={slew:CR.slew,luff:CR.luff,tele:CR.tele,rope:CR.rope,tm:tmSave(BM.tm0||(BM.tm0={e:[]}))};}   // tm: Telematik-tila (59-telematik.js)
 function bmWarn(d){BM.stop=true;BM.n++;score=Math.max(0,score-BM.pen);sfxTone(180,120,0.5,0.08,'sawtooth');
  say(_t('⚠ Taakka osuu puomiin – STOP! −')+BM.pen+_t(' p\nVapaa tila ')+Math.max(0,d).toFixed(1).replace('.',DEC)+_t(' m · nosta puomia / pidennä teleskooppia tai vie taakka kauemmas puomista'),3.4);}
 // tarkistus kun asento + taakka on päivitetty: pysäytä liike, joka pienentää väliä alle BM.hit. Pysäytyksen peruste on KVASISTAATTINEN väli BM.dq (taakka roikkuu suoraan kärjen alla köyden pituudella):
@@ -4529,11 +4650,11 @@ function bmUpdate(dt,ud,ld){let d=99;if(CR.state==='ready'&&!CR.tip&&ld&&CR.load
  let q=BM.dq;
  const moved=pre&&(CR.slew!==pre.slew||CR.luff!==pre.luff||CR.tele!==pre.tele||CR.rope!==pre.rope);
  if(q<BM.hit&&moved){
-  const nw={slew:CR.slew,luff:CR.luff,tele:CR.tele,rope:CR.rope};
-  CR.slew=pre.slew;CR.luff=pre.luff;CR.tele=pre.tele;CR.rope=pre.rope;crPose(ud);bmClear(ud,ld);const qp=BM.dq;   // väli ilman tämän ruudun ohjausta
+  const nw={slew:CR.slew,luff:CR.luff,tele:CR.tele,rope:CR.rope,tm:tmSave(BM.tm1||(BM.tm1={e:[]}))};
+  CR.slew=pre.slew;CR.luff=pre.luff;CR.tele=pre.tele;CR.rope=pre.rope;tmLoad(pre.tm);crPose(ud);bmClear(ud,ld);const qp=BM.dq;   // väli ilman tämän ruudun ohjausta
   if(q<qp-1e-5){   // ohjaus pienentää väliä -> pysyy peruttuna
-   if(!BM.stop)bmWarn(q);a.slew=a.luff=a.tele=a.hoist=0;BM.d=CR.free=Math.min(BM.d0,BM.dq);BM.last=qp;return;}
-  CR.slew=nw.slew;CR.luff=nw.luff;CR.tele=nw.tele;CR.rope=nw.rope;crPose(ud);bmClear(ud,ld);q=BM.dq;BM.d=CR.free=Math.min(BM.d0,BM.dq);}   // väliä kasvattava tai neutraali liike sallitaan
+   if(!BM.stop)bmWarn(q);tmBlock(nw.tele-pre.tele);a.slew=a.luff=a.tele=a.hoist=0;BM.d=CR.free=Math.min(BM.d0,BM.dq);BM.last=qp;return;}
+  CR.slew=nw.slew;CR.luff=nw.luff;CR.tele=nw.tele;CR.rope=nw.rope;tmLoad(nw.tm);crPose(ud);bmClear(ud,ld);q=BM.dq;BM.d=CR.free=Math.min(BM.d0,BM.dq);}   // väliä kasvattava tai neutraali liike sallitaan
  if(BM.stop&&q>BM.hit+0.25&&BM.d0>BM.hit)BM.stop=false;
  BM.last=q;}
 // kontakti: jos taakka on heilahtanut puomiin (väli < 0,05 m), työnnä se säteen suunnassa ulos puomista ja poista sisäänpäin menevä nopeus (taakka ei mene puomin läpi)
@@ -5280,7 +5401,8 @@ function radioCalc0(){const ld=CR.load,ph=JOB.phase;
   if(bot<need-0.3)return {t:_t('Vinssiä ylös ')+m(need-bot)+(need>G.top+1.6?_t(' – kuorman pitää mennä esteen yli'):''),g:'up'};}
  const tol=mode==='tilt'?1.5:0.5;
  if(Math.abs(lat)>tol){const sgn=e>0?1:-1;return {t:_t('Kääntöä ')+(e>0?_t('oikealle'):_t('vasemmalle'))+(Math.abs(lat)<3?_t('… hitaasti'):Math.abs(e)>0.6?_t(' (noin ')+Math.round(Math.abs(e)*180/Math.PI/5)*5+'°)':' '+m(lat)),g:'slew',dv:[-Math.sin(aX)*sgn,Math.cos(aX)*sgn]};}
- if(Math.abs(dr)>tol){const out=dr>0;const w=out?(CR.luff>0.35||CR.tele>=0.99?_t('Puomia alas'):_t('Teleskooppia ulos')):(CR.tele>0.03&&CR.luff>0.5?_t('Teleskooppia sisään'):_t('Puomia ylös'));return {t:w+(Math.abs(dr)<2.5?_t('… hitaasti'):' '+m(dr)),g:out?'out':'in'};}
+ if(Math.abs(dr)>tol){const out=dr>0,cs=CS(),big=Math.abs(dr)>=2.5,lLo=CR.luff<(cs.lmin||0.02)+0.1,lHi=CR.luff>(cs.lmax||1.36)-0.04;   // Telematik: teleskooppi liikkuu pulttausasemien välein -> pienet säteen korjaukset puomin kulmalla
+  const w=out?((CR.luff>0.35||CR.tele>=0.99||!big)&&!(lLo&&CR.tele<0.99)?_t('Puomia alas'):_t('Teleskooppia ulos')):((CR.tele>0.03&&CR.luff>0.5&&big)||(lHi&&CR.tele>0.03)?_t('Teleskooppia sisään'):_t('Puomia ylös'));return {t:w+(Math.abs(dr)<2.5?_t('… hitaasti'):' '+m(dr)),g:out?'out':'in'};}
  if(mode==='drop'&&ld.sym){const ye=yawErr(ld.yaw,G.yaw,ld.sym);if(ye>0.1)return {t:_t('Käännä kuormaa (K/L) – vielä ')+Math.round(ye*180/Math.PI)+'°',g:'turn'};}
  if(mode==='hook'){const dh=CR.hook.y-(G.top+1.0);if(dh>0.7)return {t:_t('Koukkua alas ')+m(dh),g:'down'};if(CR.hook.y<G.top-0.2)return {t:_t('Koukkua ylös ')+m(G.top+0.8-CR.hook.y),g:'up'};return {t:_t('Stop – koukku kohdallaan. Kiinnitä (G).'),g:'stop'};}
  if(mode==='tilt'){if(CR.rope<2.4)return {t:_t('Puomia ylös – kärki on liian matalalla kääntöön'),g:'up'};if(ld.piv.stall)return {t:_t('Vie puomin kärki kääntöreunan päälle – köysi vetää vinoon'),g:'in'};return {t:_t('Vinssiä ylös hitaasti – ')+(JOB.kind==='kuusi'?_t('kuusi nousee'):JOB.kind==='siilopysty'?_t('siilo nousee pystyyn'):_t('rekka kääntyy'))+' ('+Math.round(ld.piv.t*90)+'°)',g:'up'};}
@@ -5750,7 +5872,8 @@ function klClear(Lb,J,phi,u,d){const df=klDefl(u,Lb),B=klBoom(Lb,J,phi,df),T=B.t
  return {c:best,tipY:T.y,rNom:klBoom(Lb,J,phi,0).tip.x};}
 // the shortest configuration (no jib first, then 8 m, 12 m) whose loaded tip is high enough (column lug + slings + block + 3.2 m rope) and keeps KOL.CLR free space to the column
 function klSolve(d,rM,u){const c=CRS.ltm1750,Lmax=c.L0+c.Lt,tipMin=KOL.Hc+d.a+d.slg+BLOCK+3.2;
- for(const J of [0,8,12])for(let Lb=c.L0;Lb<=Lmax+1e-6;Lb+=0.25){const phi=klPhi(Lb,J,rM,u);if(!phi)continue;const q=klClear(Lb,J,phi,u,d);if(q.c>=KOL.CLR&&q.tipY>=tipMin)return {J,Lb,phi,tipY:q.tipY,clr:q.c,rNom:q.rNom,tipMin};}
+ for(const J of [0,8,12])for(const Lb of tmLens(c)){   // Telematik: vain pulttausasemilla saavutettavat puomin pituudet (ennen 0,25 m välein)
+  const phi=klPhi(Lb,J,rM,u);if(!phi)continue;const q=klClear(Lb,J,phi,u,d);if(q.c>=KOL.CLR&&q.tipY>=tipMin)return {J,Lb,phi,tipY:q.tipY,clr:q.c,rNom:q.rNom,tipMin};}
  return null;}
 const klCap=(r,Lb,J)=>CRS.ltm1750.cap(r,Lb)*(1-0.022*J);   // fly jib: -2.2 % per metre (JIBL must be 0 here)
 // the mass comes from the chart at the planned configuration and the LOADED radius rM: 74-88 % utilisation (the boom is the shortest one that clears the column)
@@ -5826,7 +5949,7 @@ const _klv=new THREE.Vector3(),_kld=new THREE.Vector3(),_klu=new THREE.Vector3(0
 function klHelperAim(H,tx,tz,ht){const ud=H.ud,dx=tx-H.ws.x,dz=tz-H.ws.z,r=Math.max(H.px+1.7,Math.hypot(dx,dz)),ang=Math.atan2(dz,dx),s=wrapA(H.yaw-ang);
  const dr=r-H.px,Lmin=Math.hypot(H.tx0,H.ty0),dh=Math.max(ht-H.pyAbs,Math.sqrt(Math.max(0,Lmin*Lmin-dr*dr))+0.2),D=Math.hypot(dr,dh),bx=Math.sqrt(Math.max(0,D*D-H.ty0*H.ty0));let tele=(bx-H.tx0)/(H.tx1-H.tx0);tele=Math.max(0,Math.min(1,tele));
  const bx2=H.tx0+tele*(H.tx1-H.tx0);let lf=Math.atan2(dh,dr)-Math.atan2(H.ty0,bx2);lf=Math.max(0.02,Math.min(1.45,lf));
- ud.slew.rotation.y=s;ud.luff.rotation.z=lf;ud.secs.forEach(q=>{q.position.x=tele*H.secX;q.rotation.z=0;});if(ud.afterPose)ud.afterPose();ud.slew.updateMatrixWorld(true);ud.tip.getWorldPosition(_klv);
+ ud.slew.rotation.y=s;ud.luff.rotation.z=lf;tmSpread(ud.secs,tele,H.secX);ud.secs.forEach(q=>{q.rotation.z=0;});if(ud.afterPose)ud.afterPose();ud.slew.updateMatrixWorld(true);ud.tip.getWorldPosition(_klv);
  H.tip={x:_klv.x,y:_klv.y,z:_klv.z};H.r=r;H.Lb=Math.hypot(bx2,H.ty0);H.tele=tele;H.lf=lf;return H;}
 // ---------- job setup ----------
 function setupKolonni(){if(vk!=='ltm1750')return false;kolJibOff();bmReset();const sites=k17Sites();if(!sites.length)return false;const S=sites[Math.floor(Math.random()*sites.length)];
@@ -6634,7 +6757,7 @@ const LRP_TASKS=[
 const LRP={d:null,loading:null,task:LRP_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',zTxt:'',el:null,cv:null,q:null};
 const LRP_COL=['#3fbf4f','#ffd400','#e5453a'];
 function lrpLoad(){if(LRP.d)return Promise.resolve(LRP.d);if(LRP.loading)return LRP.loading;
- LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-23 08:08').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
+ LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-23 11:29').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
 function lrpBest(){CFG.planLr=CFG.planLr||{};return CFG.planLr;}
 function lrpCurEval(){const c=LRP.cfg,hb=LRP.d.hb.find(h=>h.capacity_t===c.hbc);return {hb:hb,ev:lrpEvalAll(LRP.d,LRP.task,c,hb,c.falls)};}
 function lrpOptFor(task){if(!LRP.opts[task.id])LRP.opts[task.id]=lrpOptimize(LRP.d,task);return LRP.opts[task.id];}
@@ -6924,7 +7047,7 @@ function npPlaceEl(sel,id,t){let e=document.getElementById(id);if(!e){e=document
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=[_t('vihreä'),_t('keltainen'),_t('punainen')];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-23 08:08').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-23 11:29').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -10497,6 +10620,14 @@ NPD_TDL.d3={
 function NPD_TDL_X(){const x=npdX(NPD_TDL,false);return {x,sh:tdlShare(x,0)};}
 setTimeout(()=>{if(window.TA)window.TA.tdl={info(){const Q=JOB&&JOB.plr,it=Q&&Q.lifts&&Q.lifts[Q.cur],T=it&&it.d3&&it.d3.T;if(!T)return null;return {r:+(T.r||0).toFixed(2),phi:+((T.phi||0)*180/Math.PI).toFixed(1),yR:+(T.yR||0).toFixed(2),psi:+((T.psi||0)*180/Math.PI).toFixed(2),maxTilt:+(T.maxTilt||0).toFixed(2),lag:+(T.lag||0).toFixed(2),util:+(T.util||0).toFixed(3),cap:T.cap,mass:+(T.mass||0).toFixed(1),FL:+T.FL.toFixed(1),FR:+T.FR.toFixed(1),over:!!T.over,clamped:!!T.clamped,rel:+(T.rel||0).toFixed(2),mb:T.cfg.mb,cw:T.cfg.cw,hx:T.hx,hz:T.hz,C:T.C,beamA:[+it.load.mesh.position.x.toFixed(2),+it.load.mesh.position.y.toFixed(2),+it.load.mesh.position.z.toFixed(2)],yaw:+it.load.yaw.toFixed(3),fixed:!!it.load.fixed,bonus:Q_TDL_DONE,camL:!!T.root,tipY:T.tip&&(T.tip.getWorldPosition(_tdw),+_tdw.y.toFixed(1))};},T:()=>{const Q=JOB&&JOB.plr,it=Q&&Q.lifts&&Q.lifts[Q.cur];return it&&it.d3&&it.d3.T;},share:tdlShare,bend:tdlBend,lr:tdlLR,bestX:tdlBestX};},0);
 
+// ==== 69-zz-telematik-aika.js ====
+// ---------- Telematik-teleskooppaus: aikatavoitteiden tasapaino (23.12.2026) ----------
+// Täysi ulosajo kestää Telematik-sekvenssillä (pultitukset + sylinterin tyhjäliikkeet) n. 4-6 s pidempään kuin vanha tasainen venytys (12,9 s -> 17-18,5 s).
+// Keikan aikatavoitteeseen (JOB.T = ajomatka + JOBBASE; kulta 0,8 T, hopea T, pronssi 1,3 T) lisätään siksi TM_JOBADD s niille keikoille, joissa pelaaja teleskooppaa itse.
+// Ei koske: suoritus (teleskooppi lukittu suunnitelman pituuteen), reaktori / tuuli (ristikkopuomi).
+const TM_JOBADD=8;
+for(const k of ['kontti','katos','siilo','laajennus','ristikot','kiuas','rekka','kuusi','kattojako','konttinosto','laattaasennus','siilopysty','kolonni','laiva','lampo','muuntaja','vene','k1750'])if(JOBBASE[k]!==undefined)JOBBASE[k]+=TM_JOBADD;
+
 // ==== 70-game.js ====
 // ---------- state ----------
 let V=VEH[CFG.vk],vk=CFG.vk,car={x:0,y:0,h:0,v:0,steer:0,slip:0,th:0},target=null,score=0,gold=0,silver=0,bronze=0,misses=0,crashes=0,zoom=5,running=false,msgT=0,lastCrash=0,penT=0,recent=[];
@@ -10765,7 +10896,7 @@ function pkToggle(){if(!PK.on||PK.fin||!pkApplies()||CR.tip)return false;
  return pkFinish();}
 function pkFinish(){PK.fin=true;PK.run=false;let msg;
  if(PK.skipped||pkIsAuto()||PK.auto0){PK.bonus=0;msg=PK.skipped?_t('Pakettiinajo ohitettu – ei bonusta'):'';}
- else{const t=PK.t;let b=40+(t<=75?30:t<=120?15:0)+(PK.wrong+PK.touches+PK.twoblock===0?20:0);PK.bonus=b;score+=b;
+ else{const t=PK.t;let b=40+(t<=80?30:t<=125?15:0)+(PK.wrong+PK.touches+PK.twoblock===0?20:0);PK.bonus=b;score+=b;
   msg=_t('🏁 Pakettiinajo valmis {0} s · virheitä {1} · +{2} p',Math.round(t),PK.wrong+PK.touches+PK.twoblock,b);}
  if(msg)say(msg,4);return false;}
 function pkInfo(){return {on:PK.on,fin:PK.fin,run:PK.run,skipped:PK.skipped,step:PK.on?pkStep():'',st:Object.assign({},PK.st),t:+PK.t.toFixed(1),wrong:PK.wrong,touches:PK.touches,twoblock:PK.twoblock,pen:PK.pen,bonus:PK.bonus,hookH:+pkHookH().toFixed(2),rope:+CR.rope.toFixed(2),tele:+CR.tele.toFixed(3),luff:+CR.luff.toFixed(3),slewDeg:+(wrapA(CR.slew)*180/Math.PI).toFixed(1),auto:pkIsAuto()};}
@@ -10784,6 +10915,7 @@ function pkFilter(dt,inp){const s=PK.st,cs=CS();
  else if(!s.b){
   if(LD){a.luff=0;pkWarn('o2',_t('⚠ Väärä järjestys: ensin teleskooppi sisään ja vinssi ylös (b), vasta sitten puomi alas (−{0} p)',PK_PEN.wrong),PK_PEN.wrong);}
   if(TO){a.tele=0;pkWarn('lt',_t('Pakettiinajossa teleskooppi liikkuu vain sisään'),0,3);}
+  if(HU&&CR.rope<2.3&&CR.tele>0&&tmBusy()&&TM.dir<0)a.hoist=0;   // Telematik: osien välisten pultitustaukojen ajan vinssi odottaa ylärajan alla (ei kaksoisnostoa eikä vähennystä, kun tele on tulossa sisään)
   if(TI&&!HU&&hh<0.6&&CR.rope>PK_ROPE){a.tele=0;pkWarn('hl',_t('Nosta koukku ensin: kelaa vinssi ylös ({0}) samalla kun ajat teleä sisään',hoistUpKey()),0,3);}}
  else if(!s.c){
   if(TO||TI){a.tele=0;}
@@ -10795,7 +10927,8 @@ function pkFilter(dt,inp){const s=PK.st,cs=CS();
 // automaatti (testit / ohitus): sama järjestys a -> b -> c -> d -> T, nopeutettuna
 function pkAutoMove(dt,cs){const s=PK.st,Lt=cs.Lt,mv=(c,to,r)=>c+Math.max(-r,Math.min(r,to-c));
  if(!s.a){const w=wrapA(CR.slew);CR.slew+=mv(0,-w,0.9*dt);if(Math.abs(wrapA(CR.slew))<1e-4)CR.slew-=wrapA(CR.slew);return;}
- if(!s.b){const dtl=Math.min(CR.tele,0.18*dt);CR.tele-=dtl;if(CR.tele<1e-4)CR.tele=0;CR.rope+=dtl*Lt/2;const win=(0.18*Lt/2*1.3+0.6)*dt;CR.rope=Math.max(2.3,CR.rope-win);return;}
+ if(!s.b){const t0=CR.tele;tmStep(dt,-1,2.25);const dtl=t0-CR.tele;CR.rope+=dtl*Lt/2;   // Telematik: osa kerrallaan, uloin ensin (59-telematik.js)
+  const win=(0.18*Lt/2*1.3+0.6)*dt;CR.rope=Math.max(2.3,CR.rope-win);return;}
  if(!s.c){const lmin=cs.lmin||0.02;CR.luff=mv(CR.luff,lmin,0.4*dt);CR.rope=Math.max(2.2,CR.rope-2*dt);return;}
  CR.rope=mv(CR.rope,PK_STOW_ROPE,3*dt);}
 // ---- vaiheiden tarkistus craneUpdaten jälkeen ----
@@ -10804,8 +10937,7 @@ function pkAfter(dt){if(CR.tip||CR.state!=='ready'||PK.fin)return;
  if(!s.a&&Math.abs(wrapA(CR.slew))<=PK_TOL&&Math.abs(CR.ax.slew)<0.35){s.a=true;PK.armed=false;
   say(_t('✔ a) Puomi eteenpäin – kääntö lukittu.\nSeuraavaksi b): teleskooppi sisään (S) ja samalla vinssi ylös ({0})',hoistUpKey()),3.4);sfxTone(700,900,0.12,0.06,'sine');}
  if(s.a&&!s.b){
-  if(CR.tele<0.004&&CR.tele>0)CR.tele=0;
-  if(CR.tele<=0&&CR.rope<=PK_ROPE){s.b=true;say(_t('✔ b) Teleskooppi sisässä ja koukku ylhäällä.\nSeuraavaksi c): laske puomi alas (→)'),3.4);sfxTone(700,900,0.12,0.06,'sine');}
+    if(CR.tele<=0&&CR.rope<=PK_ROPE){s.b=true;say(_t('✔ b) Teleskooppi sisässä ja koukku ylhäällä.\nSeuraavaksi c): laske puomi alas (→)'),3.4);sfxTone(700,900,0.12,0.06,'sine');}
   else if(CR.tele<=0&&!PK.hintB){PK.hintB=true;say(_t('Teleskooppi sisässä – kelaa vinssi ylös ({0}), köysi {1} m → alle {2} m',hoistUpKey(),f1(CR.rope),f1(PK_ROPE)),2.6);}
   if(CR.tele>0)PK.hintB=false;}
  // koukun maakosketus tele sisään -ajon aikana (vaiheet b, c): koukku pysähtyy maahan (köysi löystyy), varoitus + vähennys
@@ -11359,9 +11491,11 @@ function cabDrawLiccon(){const c=CAB.licC.c,x=c.getContext('2d'),W=c.width,H=c.h
  // small display above: hook / telescope / A2B status
  const s=CAB.smC.c,y=s.getContext('2d');y.fillStyle='#111214';y.fillRect(0,0,200,120);y.strokeStyle='#30343a';y.lineWidth=3;y.strokeRect(1,1,198,118);y.fillStyle='#04070d';y.fillRect(8,8,184,104);
  y.textAlign='left';y.font='bold 12px Courier New';y.fillStyle='#4fb4ff';y.fillText(_t('KOUKKU'),14,26);y.fillStyle='#e9f6ff';y.font='bold 22px Courier New';y.textAlign='right';y.fillText(f1(CR.rope||0)+' m',186,28);
- y.textAlign='left';y.font='bold 12px Courier New';y.fillStyle='#4fb4ff';y.fillText('TELE',14,54);y.fillStyle='#e9f6ff';y.textAlign='right';y.font='bold 14px Courier New';y.fillText(Math.round((CR.tele||0)*100)+' %',96,54);
- y.textAlign='left';y.font='bold 11px Courier New';y.fillStyle='#4fb4ff';y.fillText(_t('KÄÄNTÖ'),104,54);y.fillStyle='#e9f6ff';y.textAlign='right';y.font='bold 16px Courier New';y.fillText(licSlew()+'°',186,54);   // kääntökulma 0-359° (0° = puomi kuljetusasennossa), sama arvo kuin DOM-LICCONissa
- y.textAlign='left';y.font='bold 12px Courier New';y.fillStyle='#4fb4ff';y.fillText('A2B',14,80);y.textAlign='right';y.font='bold 16px Courier New';y.fillStyle=CR.a2b?'#ff3b30':'#38d36b';y.fillText(CR.a2b?_t('YLÄRAJA'):'OK',186,80);
+ y.textAlign='left';y.font='bold 12px Courier New';y.fillStyle='#4fb4ff';y.fillText('TELE',14,47);y.fillStyle='#e9f6ff';y.textAlign='right';y.font='bold 14px Courier New';y.fillText(Math.round((CR.tele||0)*100)+' %',96,47);
+ {tmCheck();if(TM.n){const ok=TM.pinned,tx=tmTxt();y.textAlign='left';y.font='bold '+(tx.length>17?10:11)+'px Courier New';y.fillStyle=ok?'#9fd4ff':'#ffcc00';y.fillText(tx,14,63);   // Telematik: osien ulostulo % + pultitus
+  y.textAlign='right';y.font='bold 11px Courier New';y.fillStyle=ok?'#38d36b':(CR.load&&!CR.landed?'#ff3b30':'#ffcc00');y.fillText(ok?_t('PULT.'):_t('AUKI'),186,63);}}
+ y.textAlign='left';y.font='bold 11px Courier New';y.fillStyle='#4fb4ff';y.fillText(_t('KÄÄNTÖ'),104,47);y.fillStyle='#e9f6ff';y.textAlign='right';y.font='bold 16px Courier New';y.fillText(licSlew()+'°',186,47);   // kääntökulma 0-359° (0° = puomi kuljetusasennossa), sama arvo kuin DOM-LICCONissa
+ y.textAlign='left';y.font='bold 12px Courier New';y.fillStyle='#4fb4ff';y.fillText('A2B',14,83);y.textAlign='right';y.font='bold 16px Courier New';y.fillStyle=CR.a2b?'#ff3b30':'#38d36b';y.fillText(CR.a2b?_t('YLÄRAJA'):'OK',186,83);
  y.textAlign='left';y.font='bold 11px Courier New';y.fillStyle='#ffd400';y.fillText(CR.balOn?_t('VASTAPAINO ')+(CS().cwT||''):_t('EI VASTAPAINOA'),14,102);
  CAB.smC.t.needsUpdate=true;}
 function cabRTT(rig){const bc=CAB.bcam;boomCamPose(rig,bc);const gv=CAB.grp.visible;CAB.grp.visible=false;const sa=renderer.shadowMap.autoUpdate,prev=renderer.getRenderTarget();renderer.shadowMap.autoUpdate=false;
