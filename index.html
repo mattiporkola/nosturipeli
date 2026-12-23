@@ -115,7 +115,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt" data-t="joyL">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt" data-t="joyR">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading" data-t="loading">Ladataan karttaa…</div><div id="osmattr" data-t="osm">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-22 17:58 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
+<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-23 08:08 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
 <div id="stAreaLine"></div>
 <p data-t="intro">Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten sekä Limingan Tupos. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <h3 data-t="nameH">Pelaajan nimi</h3><input id="pName" maxlength="20" placeholder="Kirjoita nimesi" data-ta="placeholder:nameP" autocomplete="nickname" style="font-size:18px;padding:8px 12px;border-radius:7px;border:2px solid #ffd400;background:#122012;color:#fff;text-align:center;width:min(280px,80vw)"><div id="pNameW" data-t="nameW" style="display:none;color:#ff7a6a;font-size:13px;margin-top:4px">Kirjoita ensin nimesi, niin pisteet tallentuvat pistetauluun.</div>
@@ -2552,7 +2552,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue","tupos":"Tupos (Liminka) – kylä, Sale ja Ouluntien varsi"};for(const k in AREAS)AREAS[k]=_t(AREAS[k]);
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent=_t('Ladataan karttaa: ')+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-22 17:58')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-23 08:08')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -2950,6 +2950,139 @@ function shdInfo(){let cast=0;scene.traverse(o=>{if(o.isMesh&&o.castShadow&&o.vi
   snap:SHD.snapErr<1e-3,snapErr:+SHD.snapErr.toFixed(5),every:SHD.every,upd:SHD.upd,tick:SHD.tick,bias:+sun.shadow.bias.toFixed(6),normalBias:+sun.shadow.normalBias.toFixed(3),casters:cast,
   focus:[+SHD.fx.toFixed(1),+SHD.fz.toFixed(1)],car:[+car.x.toFixed(1),+car.y.toFixed(1)],sunI:+sun.intensity.toFixed(2),hemiI:+hemi.intensity.toFixed(2),dir:[+SHD._z.x.toFixed(3),+SHD._z.y.toFixed(3),+SHD._z.z.toFixed(3)],
   blob:BLOB.hook.visible||BLOB.load.visible,blobOp:SHD.blobOp,blobY:BLOB.load.visible?+BLOB.load.position.y.toFixed(2):BLOB.hook.visible?+BLOB.hook.position.y.toFixed(2):null,blobSize:BLOB.load.visible?[+BLOB.load.scale.x.toFixed(2),+BLOB.load.scale.z.toFixed(2)]:BLOB.hook.visible?[+BLOB.hook.scale.x.toFixed(2)]:null};}
+
+// ==== 22-taivas.js ====
+// ---------- GFX2: taivas + ymparistovalo ----------
+// Taivaskupu: yksi laatikko (12 kolmiota) kameran ymparilla, piirretaan kaukotasolle (z = w) LAPINAKYMATTOMIEN JALKEEN (renderOrder 900) -> maaston/rakennusten
+// peittamat pikselit hylataan syvyystestissa (ei ylipiirtoa). Ohjaamon sisusta (85-cabcam.js, renderOrder >= 1000, lapinakyva jono) piirtyy aina taivaan paalle.
+//   - gradientti horisontista zeniittiin; HORISONTIN VARI = scene.fog.color (sama vari johon kaukainen maasto jo ennestaan haipyy) -> ei saumaa. Sumuun EI kosketa.
+//     Taivaalle EI tehda savykartoitusta (three.js lisaa sumun varin vasta savykartoituksen JALKEEN ja tausta tyhjennetaan savykartoittamatta) -> horisontti
+//     on ruudulla tasmalleen sumun vari; SKY_TOD-varit ovat siis suoraan ruudulla nakyvia sRGB-vareja.
+//   - aurinko (yolla kuu) = normalize(SUNDIR) = sama suunta, josta varjot heitetaan (21-varjot.js); kiekko + hehku, vari = sun.color
+//   - pilvet: yksi kerran laskettu 256x256 fbm-kohinatekstuuri (ei tiedostoja), 2 naytetta / pikseli, hidas tuuliajelehdinta. Vain normaali-tasolla.
+// Ymparistovalo:
+//   - HemisphereLight savytetaan taivaan varilla (luminanssi sailyy -> GFX1:n valotasapaino ennallaan), varjopuolet saavat taivaan savyn
+//   - normaali-taso: taivaasta (ilman aurinkokiekkoa, alapuoli = maan vari) generoidaan PMREM-ymparistokartta. Generoidaan VAIN kun vuorokaudenaika / saa /
+//     grafiikkataso muuttuu (applyEnv), ei koskaan ruutusilmukassa. Kartasta kaytetaan vain HEIJASTUS (specular): diffuusi IBL on poistettu shaderista,
+//     koska diffuusin ymparistovalon antaa jo HemisphereLight (myos Lambert-materiaaleille) - muuten valo tuplaantuisi.
+//   - SUORITUSKYKY: karttaa EI aseteta scene.environmentiin (mitattu: env-naytteenotto joka pikselille maksoi ~10 % FPS:sta Intel UHD:lla), vaan vain
+//     kiiltaville/metallisille materiaaleille (roughness <= 0.56 tai metalness >= 0.3: nosturin maali, lasi, teras, kromi, autot, sailiot...). Maasto, tiet,
+//     rakennukset, puut ja isot vesipinnat (userData.noEnv) jaavat ilman -> ruudun pikseleista vain pieni osa maksaa heijastuksen. Uudet mallit (keikan kuormat,
+//     liikenne) loytyvat kevyella scene.traverse-haulla 1,5 s valein (skyEnvScan); jokainen materiaali tutkitaan vain kerran (WeakSet).
+//   - kevyt-taso: ei env mapia, ei pilvia, ei tekstuureja. Gradientti + laaja hehku lasketaan KARKIPISTEISSA (SKY_VTX, pallo 32x20), pikselishaderiin jaa
+//     vain savykartoitus -> taivaan pikselit maksavat kaytannossa saman kuin tyhja tausta. Aurinkokiekko + tiukka hehku on oma pieni additiivinen nelio
+//     (sade 12 astetta) auringon suunnassa, joten pikselikohtainen lasku tehdaan vain sen alalla.
+// Laajennus: uusi vuorokaudenaika/saa = rivi SKY_TOD-tauluun / haara skyApply()ssa. Testi-/debug-tiedot: TA.gfx2().
+const SKY={on:true,clouds:false,env:false,envKey:'',envGen:0,envMs:0,rt:null,pm:null,tex:null,wind:0,iblPatched:false,renderOrder:900,seen:new WeakSet(),list:[],scanT:0,scanMs:0,scans:0,glassK:1.5,
+ _c:new THREE.Color(),_c2:new THREE.Color(),_v:new THREE.Vector3()};
+{const k='lights_fragment_maps',a='iblIrradiance += getIBLIrradiance( geometryNormal );',s=THREE.ShaderChunk[k]||'';
+ if(s.indexOf(a)>=0){THREE.ShaderChunk[k]=s.replace(a,'/* GFX2: diffuusi ymparistovalo = HemisphereLight */');SKY.iblPatched=true;}}
+// taivaan perusarvot vuorokaudenajan mukaan: zen = zeniitin vari, disc = kiekon kirkkaus (> 1 -> leikkautuu valkoiseksi), glow = hehku auringon ymparilla,
+// pow = gradientin jyrkkyys (iso = vaalea vyohyke vain aivan horisontissa), cc/cs = pilven valo-/varjovari, cl = pilvien peittavyys
+const SKY_TOD={
+ aamu:{zen:0x6a9bd6,disc:6,glow:0.4,pow:2.7,cc:0xf7e3d3,cs:0xb7a6b8,cl:0.9},
+ paiva:{zen:0x3b7acb,disc:8,glow:0.26,pow:2.8,cc:0xf3f6f9,cs:0xb9c5d3,cl:0.92},
+ ilta:{zen:0x4a63a6,disc:6,glow:0.5,pow:2.5,cc:0xf6c3a0,cs:0x8f7f9a,cl:0.9},
+ yo:{zen:0x02040c,disc:1.6,glow:0.05,pow:2.4,cc:0x161c2b,cs:0x0a0e18,cl:0.3}};
+function skyNoiseTex(){const N=256,d=new Uint8Array(N*N*4),f=new Float32Array(N*N);let s=97531;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};   // oma siemennetty LCG: ei kuluta Math.randomia
+ let amp=0.5,tot=0;for(let per=4;per<=64;per*=2){const g=new Float32Array(per*per);for(let i=0;i<g.length;i++)g[i]=rnd();const k=per/N;
+  for(let y=0;y<N;y++){const fy=y*k,y0=Math.floor(fy),ty=fy-y0,sy=ty*ty*(3-2*ty),ya=(y0%per)*per,yb=((y0+1)%per)*per;
+   for(let x=0;x<N;x++){const fx=x*k,x0=Math.floor(fx),tx=fx-x0,sx=tx*tx*(3-2*tx),xa=x0%per,xb=(x0+1)%per;const a=g[ya+xa],b=g[ya+xb],c=g[yb+xa],e=g[yb+xb];f[y*N+x]+=amp*(a+(b-a)*sx+(c-a)*sy+(a-b-c+e)*sx*sy);}}
+  tot+=amp;amp*=0.5;}
+ for(let i=0;i<N*N;i++){const v=Math.round(255*f[i]/tot);d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255;}
+ const t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;}
+const SKY_VS=['varying vec3 vDir;',
+ '#ifdef SKY_VTX',
+ 'uniform vec3 uZen;uniform vec3 uHor;uniform vec3 uSunDir;uniform vec3 uSunCol;uniform float uGlow;uniform float uPow;varying vec3 vCol;',
+ '#endif',
+ 'void main(){vDir=position;',
+ '#ifdef SKY_VTX',
+ ' vec3 d=normalize(position);float h=clamp(d.y,0.0,1.0);vCol=mix(uZen,uHor,pow(1.0-h+0.00001,uPow))+uSunCol*uGlow*0.22*pow(max(dot(d,uSunDir),0.0)+0.00001,6.0);',
+ '#endif',
+ ' vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.0);gl_Position=p.xyww;}'].join('\n');
+// kevyt-tason aurinko: nelio auringon suunnassa (kulmasade uR = tan 12 astetta), additiivinen; z = w -> nakyy vain taivasta vasten
+const SKY_SUN_VS='uniform vec3 uSunDir;uniform float uR;varying vec2 vP;void main(){vP=position.xy;vec3 ax=normalize(cross(vec3(0.0,1.0,0.0),uSunDir)+vec3(0.00001,0.0,0.0));vec3 ay=cross(uSunDir,ax);vec3 d=uSunDir+(ax*position.x+ay*position.y)*uR;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*d,1.0);gl_Position=p.xyww;}';
+const SKY_SUN_FS=['uniform vec3 uSunCol;uniform float uDisc;uniform float uGlow;varying vec2 vP;',
+ 'void main(){float r=length(vP);float g=max(1.0-r,0.0);vec3 col=uSunCol*(uDisc*(1.0-smoothstep(0.096,0.132,r))+uGlow*0.42*g*g*g*g);gl_FragColor=vec4(col,1.0);',
+ ' #include <colorspace_fragment>',
+ '}'].join('\n');
+const SKY_FS=[
+ '#ifdef SKY_VTX',
+ 'varying vec3 vCol;void main(){gl_FragColor=vec4(vCol,1.0);',
+ ' #include <colorspace_fragment>',
+ '}',
+ '#else',
+ 'uniform vec3 uZen;uniform vec3 uHor;uniform vec3 uGnd;uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uCloudCol;uniform vec3 uCloudShade;',
+ 'uniform float uDisc;uniform float uGlow;uniform float uCloud;uniform float uEnv;uniform float uPow;uniform vec2 uCov;uniform vec2 uWind;uniform sampler2D uTex;varying vec3 vDir;',
+ 'void main(){vec3 d=normalize(vDir);float h=clamp(d.y,0.0,1.0);vec3 col=mix(uZen,uHor,pow(1.0-h,uPow));',
+ ' float cs=max(dot(d,uSunDir),0.0);float c2=cs*cs;float c4=c2*c2;float c8=c4*c4;float c16=c8*c8;float c64=c16*c16*c16*c16;',   // potenssit kertolaskuilla (ei pow): cs^6, cs^10, cs^90
+ ' col+=uSunCol*uGlow*(0.22*c4*c2+0.6*c64*c16*c8*c2);float cover=0.0;',
+ '#ifdef SKY_CLOUDS',
+ ' if(d.y>0.0){vec2 uv=d.xz/(d.y+0.15)*0.2+uWind;float n=texture2D(uTex,uv).r*0.64+texture2D(uTex,uv*4.3+vec2(0.37,0.11)-uWind*0.6).r*0.36;',
+ '  cover=smoothstep(uCov.x,uCov.y,n)*smoothstep(0.0,0.16,d.y)*uCloud;vec3 cc=mix(uCloudCol,uCloudShade,smoothstep(uCov.y,uCov.y+0.2,n));cc+=uSunCol*uGlow*0.45*c8*c2;col=mix(col,cc,cover);}',
+ '#endif',
+ ' col+=uSunCol*uDisc*smoothstep(0.99962,0.99980,cs)*(1.0-cover);',
+ ' if(uEnv>0.5)col=mix(uGnd,col,smoothstep(-0.10,0.02,d.y));',
+ ' gl_FragColor=vec4(col,1.0);',
+ ' #include <colorspace_fragment>',
+ '}',
+ '#endif'].join('\n');
+function skyMat(env){const C=h=>({value:new THREE.Color(h)});
+ return new THREE.ShaderMaterial({name:env?'skyEnv':'sky',vertexShader:SKY_VS,fragmentShader:SKY_FS,side:THREE.BackSide,depthWrite:false,depthTest:!env,fog:false,defines:{},
+  uniforms:{uZen:C(0x2f6dc0),uHor:C(0x9cc7e8),uGnd:C(0x263318),uSunDir:{value:new THREE.Vector3(0,1,0)},uSunCol:C(0xfff4e0),uCloudCol:C(0xffffff),uCloudShade:C(0xb4c0cf),
+   uDisc:{value:env?0:14},uGlow:{value:0.3},uCloud:{value:0},uEnv:{value:env?1:0},uPow:{value:2.8},uCov:{value:new THREE.Vector2(0.5,0.66)},uWind:{value:new THREE.Vector2()},uTex:{value:null}}});}
+{const geo=new THREE.SphereGeometry(1,32,20),quad=new THREE.PlaneGeometry(2,2);const mk=(m,g)=>{const o=new THREE.Mesh(g||geo,m);o.frustumCulled=false;o.matrixAutoUpdate=false;o.renderOrder=SKY.renderOrder;o.userData.noCollide=true;o.userData.sky=true;o.raycast=()=>{};return o;};
+ SKY.mat=skyMat(false);SKY.matEnv=skyMat(true);SKY.mesh=mk(SKY.mat);scene.add(SKY.mesh);
+ SKY.envScene=new THREE.Scene();SKY.envScene.add(mk(SKY.matEnv));SKY.pScene=new THREE.Scene();SKY.pScene.add(mk(SKY.mat));
+ SKY.sunMat=new THREE.ShaderMaterial({name:'skySun',vertexShader:SKY_SUN_VS,fragmentShader:SKY_SUN_FS,side:THREE.DoubleSide,depthWrite:false,fog:false,transparent:true,blending:THREE.AdditiveBlending,
+  uniforms:{uSunDir:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Color(0xfff4e0)},uDisc:{value:14},uGlow:{value:0.3},uR:{value:Math.tan(12*Math.PI/180)}}});
+ SKY.sun=mk(SKY.sunMat,quad);SKY.sun.renderOrder=-10;SKY.sun.visible=false;scene.add(SKY.sun);SKY.sunP=mk(SKY.sunMat,quad);SKY.sunP.visible=false;SKY.pScene.add(SKY.sunP);}
+// applyEnv() kutsuu: hor = taivaan/sumun vari (saa huomioitu), T = vuorokaudenajan rivi (40-env.js). SUNDIR, sun.color/intensity ja hemi on jo asetettu.
+function skyApply(hor,T){const tod=CFG.tod,wx=CFG.wx,lt=LIGHTGFX(),night=tod==='yo',K=SKY_TOD[tod]||SKY_TOD.paiva,c=SKY._c,c2=SKY._c2;
+ const zen=new THREE.Color(K.zen),cc=new THREE.Color(K.cc),cs=new THREE.Color(K.cs);let disc=K.disc,glow=K.glow,cloud=K.cl,cov0=0.52,cov1=0.65,pw=K.pow;
+ if(wx==='sade'){zen.lerp(c.set(night?0x04060a:0x56606a),0.9);disc=0;glow*=0.12;cloud=0.6;cov0=0.3;cov1=0.72;cc.copy(hor).multiplyScalar(1.08);cs.copy(zen).multiplyScalar(0.72);pw=1.4;}
+ else if(wx==='sumu'){zen.lerp(hor,0.9);disc=0;glow*=0.25;cloud=0;pw=1.2;}
+ else if(wx==='talvi'){zen.lerp(c.set(night?0x0a1020:0xa3b8cc),0.55);disc*=0.45;glow*=1.35;cloud=night?0.25:0.65;cov0=0.44;cov1=0.7;cc.lerp(hor,0.35);cs.lerp(hor,0.5);pw=1.8;}
+ SKY.clouds=!lt&&cloud>0;if(SKY.clouds&&!SKY.tex)SKY.tex=skyNoiseTex();
+ const sd=SKY._v.copy(SUNDIR).normalize(),gnd=c2.copy(hemi.groundColor).multiplyScalar(0.5);
+ for(const m of [SKY.mat,SKY.matEnv]){const u=m.uniforms,env=m===SKY.matEnv;u.uZen.value.copy(zen);u.uHor.value.copy(hor);u.uGnd.value.copy(gnd);u.uSunDir.value.copy(sd);u.uSunCol.value.copy(sun.color);u.uCloudCol.value.copy(cc);u.uCloudShade.value.copy(cs);
+  u.uDisc.value=env?0:disc;u.uGlow.value=glow;u.uCloud.value=SKY.clouds?cloud:0;u.uPow.value=pw;u.uCov.value.set(cov0,cov1);u.uTex.value=SKY.clouds?SKY.tex:null;
+  if((m.defines.SKY_CLOUDS!==undefined)!==SKY.clouds){if(SKY.clouds)m.defines.SKY_CLOUDS=1;else delete m.defines.SKY_CLOUDS;m.needsUpdate=true;}
+  const vtx=lt&&!env;if((m.defines.SKY_VTX!==undefined)!==vtx){if(vtx)m.defines.SKY_VTX=1;else delete m.defines.SKY_VTX;m.needsUpdate=true;}}
+ {const u=SKY.sunMat.uniforms;u.uSunDir.value.copy(sd);u.uSunCol.value.copy(sun.color);u.uDisc.value=disc;u.uGlow.value=glow;SKY.sun.visible=SKY.sunP.visible=lt&&(disc>0||glow>0.02);}
+ SKY.vtx=lt;SKY.disc=disc;
+ // hemisfaarivalo: taivaan savy (zeniitti + horisontti), luminanssi sailytetaan -> kokonaisvalotus ei muutu
+ {const lum=k=>0.2126*k.r+0.7152*k.g+0.0722*k.b,l0=lum(hemi.color);c.copy(zen).lerp(hor,0.5);const ls=lum(c);if(ls>1e-4){c.multiplyScalar(l0/ls);hemi.color.lerp(c,night?0.25:0.38);const l1=lum(hemi.color);if(l1>1e-4)hemi.color.multiplyScalar(l0/l1);}}
+ // ymparistokartta (vain normaali-taso), generoidaan vain kun avain muuttuu
+ const key=tod+'|'+wx;
+ if(lt){SKY.env=false;SKY.envKey='';skyEnvScan(true);if(SKY.rt){SKY.rt.dispose();SKY.rt=null;}return;}
+ else if(key!==SKY.envKey||!SKY.rt){const t0=performance.now();let old=SKY.rt;try{SKY.pm=SKY.pm||new THREE.PMREMGenerator(renderer);SKY.rt=SKY.pm.fromScene(SKY.envScene,0,0.1,50);SKY.env=true;SKY.envKey=key;SKY.envGen++;}
+  catch(e){console.warn('GFX2: ymparistokartan generointi epaonnistui',e);SKY.rt=null;SKY.env=false;SKY.envKey='';}skyEnvScan(true);if(old&&old!==SKY.rt)old.dispose();old=null;SKY.envMs=Math.round(performance.now()-t0);return;}
+ skyEnvScan(false);}
+// env map vain kiiltaville materiaaleille (ks. otsikko). full = nollaa ja kay kaikki lapi (applyEnv), muuten vain uudet materiaalit.
+function skyEnvOk(m){return m.isMeshStandardMaterial&&!m.userData.noEnv&&(m.roughness<=0.56||m.metalness>=0.3);}
+function skyEnvScan(full){const t0=performance.now(),tex=SKY.env&&SKY.rt?SKY.rt.texture:null;
+ if(full){for(const q of SKY.list)if(q.userData.skyEnv){q.envMap=null;q.userData.skyEnv=false;}SKY.list.length=0;SKY.seen=new WeakSet();
+  if(terrain.sea)terrain.sea.material.userData.noEnv=true;for(const k in roadM)if(roadM[k]&&roadM[k].material)roadM[k].material.userData.noEnv=true;}
+ if(tex){const one=q=>{if(SKY.seen.has(q))return;SKY.seen.add(q);if(!skyEnvOk(q)||(q.envMap&&!q.userData.skyEnv))return;q.envMap=tex;q.userData.skyEnv=true;if(q.metalness>=0.5&&q.roughness<=0.15)q.envMapIntensity=SKY.glassK;SKY.list.push(q);};
+  scene.traverse(o=>{const m=o.material;if(!m)return;if(Array.isArray(m))m.forEach(one);else one(m);});}
+ SKY.scanMs=+(performance.now()-t0).toFixed(2);SKY.scans++;}
+// ruutusilmukka (90-frame.js): vain pilvien ajelehdinta (yksi uniform)
+function skyTick(dt){if(SKY.env){SKY.scanT-=dt;if(SKY.scanT<=0){SKY.scanT=1.5;skyEnvScan(false);}}
+ if(!SKY.clouds)return;SKY.wind=(SKY.wind+dt*0.0011)%64;SKY.mat.uniforms.uWind.value.set(SKY.wind,SKY.wind*0.37);}
+// testi: taivaan vari (lineaarinen 0-255, ei savykartoitusta) annetussa suunnassa, renderoidaan 4x4-kohteeseen pelkka kupu
+function skyProbe(dir){if(!SKY.prt){SKY.prt=new THREE.WebGLRenderTarget(4,4);SKY.pcam=new THREE.PerspectiveCamera(1.2,1,0.1,10);SKY.pbuf=new Uint8Array(4);}
+ const cm=SKY.pcam;cm.position.set(0,0,0);cm.up.set(0,Math.abs(dir.y)>0.99?0:1,Math.abs(dir.y)>0.99?1:0);cm.lookAt(dir.x,dir.y,dir.z);cm.updateMatrixWorld(true);
+ const prev=renderer.getRenderTarget();renderer.setRenderTarget(SKY.prt);renderer.clear();renderer.render(SKY.pScene,cm);renderer.readRenderTargetPixels(SKY.prt,2,2,1,1,SKY.pbuf);renderer.setRenderTarget(prev);
+ return [SKY.pbuf[0],SKY.pbuf[1],SKY.pbuf[2]];}
+function skyInfo(){const u=SKY.mat.uniforms,sd=u.uSunDir.value,ld=new THREE.Vector3().subVectors(sun.position,sun.target.position).normalize(),hx=k=>k.getHexString(),lum=p=>Math.round(0.2126*p[0]+0.7152*p[1]+0.0722*p[2]);
+ const pz=skyProbe(new THREE.Vector3(0,1,0)),ph=skyProbe(new THREE.Vector3(-sd.z,0.015,sd.x).normalize()),ps=skyProbe(sd);let mats=0,std=0;const seen=new Set();
+ scene.traverse(o=>{const m=o.material;if(!m)return;for(const q of (Array.isArray(m)?m:[m]))if(q.isMeshStandardMaterial&&!seen.has(q)){seen.add(q);std++;if(q.envMap&&q.userData.skyEnv)mats++;}});
+ return {on:SKY.on,visible:!!(SKY.mesh.visible&&SKY.mesh.parent===scene),renderOrder:SKY.mesh.renderOrder,clouds:SKY.clouds,vtx:!!SKY.vtx,sunQuad:SKY.sun.visible,tris:SKY.mesh.geometry.index.count/3,cloud:+u.uCloud.value.toFixed(2),disc:+(SKY.disc||0).toFixed(2),glow:+u.uGlow.value.toFixed(3),
+  env:!!(SKY.env&&SKY.rt),sceneEnv:!!scene.environment,envKey:SKY.envKey,envGen:SKY.envGen,envMs:SKY.envMs,envMats:mats,stdMats:std,scanMs:SKY.scanMs,scans:SKY.scans,terrainEnv:!!terrain.mesh.material.envMap,iblPatched:SKY.iblPatched,skyFog:SKY.mat.fog===true,horEqFog:!!scene.fog&&u.uHor.value.getHex()===scene.fog.color.getHex(),
+  sunDir:[+sd.x.toFixed(4),+sd.y.toFixed(4),+sd.z.toFixed(4)],lightDir:[+ld.x.toFixed(4),+ld.y.toFixed(4),+ld.z.toFixed(4)],sunDot:+sd.dot(ld).toFixed(6),shdDot:+sd.dot(SHD._z).toFixed(6),elevDeg:+(Math.asin(sd.y)*180/Math.PI).toFixed(1),
+  zen:hx(u.uZen.value),hor:hx(u.uHor.value),sunCol:hx(u.uSunCol.value),hemi:hx(hemi.color),hemiGnd:hx(hemi.groundColor),hemiI:+hemi.intensity.toFixed(2),sunI:+sun.intensity.toFixed(2),stars:typeof stars!=='undefined'&&stars.visible,
+  probe:{zen:pz,hor:ph,sun:ps,zenLum:lum(pz),horLum:lum(ph),sunLum:lum(ps),grad:Math.abs(pz[0]-ph[0])+Math.abs(pz[1]-ph[1])+Math.abs(pz[2]-ph[2])}};}
 
 // ==== 30-models.js ====
 // ---------- vehicle models ----------
@@ -3949,6 +4082,7 @@ function applyEnv(){const tod=CFG.tod,wx=CFG.wx;
  if(ENV.winter){sky.lerp(new THREE.Color(ENV.night?0x0d1320:0xd3dbe3),0.6);near=ENV.night?40:60;far=ENV.night?450:650;sunI*=0.7;hemiI*=1.05;}
  scene.background=sky;scene.fog.color.copy(sky);scene.fog.near=near;scene.fog.far=far;hemi.intensity=hemiI;hemi.color.set(ENV.night?0x8090c0:0xffffff);hemi.groundColor.set(ENV.winter?0xc8d0d8:ENV.night?0x202830:0x4d6b3a);
  sun.intensity=sunI;sun.color.set(T.col);const el=T.el;SUNDIR.set(-300*(1.2-el*0.6),60+260*el,-200*(1.2-el*0.6));renderer.toneMappingExposure=T.exp;
+ skyApply(sky,T);   // GFX2: taivaskupu, hemin savy ja ymparistokartta seuraavat aikaa/saata (22-taivas.js); sumuun ei kosketa
  stars.visible=ENV.night&&wx==='selkea';
  // surfaces
  const setM=(k,c,r,mt)=>{const m=roadM[k];if(!m||!ORIG[k])return;m.material.color.set(c!=null?c:ORIG[k].c);m.material.roughness=r!=null?r:ORIG[k].r;m.material.metalness=mt!=null?mt:ORIG[k].mt;};
@@ -6500,7 +6634,7 @@ const LRP_TASKS=[
 const LRP={d:null,loading:null,task:LRP_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',zTxt:'',el:null,cv:null,q:null};
 const LRP_COL=['#3fbf4f','#ffd400','#e5453a'];
 function lrpLoad(){if(LRP.d)return Promise.resolve(LRP.d);if(LRP.loading)return LRP.loading;
- LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-22 17:58').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
+ LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-23 08:08').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
 function lrpBest(){CFG.planLr=CFG.planLr||{};return CFG.planLr;}
 function lrpCurEval(){const c=LRP.cfg,hb=LRP.d.hb.find(h=>h.capacity_t===c.hbc);return {hb:hb,ev:lrpEvalAll(LRP.d,LRP.task,c,hb,c.falls)};}
 function lrpOptFor(task){if(!LRP.opts[task.id])LRP.opts[task.id]=lrpOptimize(LRP.d,task);return LRP.opts[task.id];}
@@ -6790,7 +6924,7 @@ function npPlaceEl(sel,id,t){let e=document.getElementById(id);if(!e){e=document
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=[_t('vihreä'),_t('keltainen'),_t('punainen')];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-22 17:58').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-23 08:08').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -11319,6 +11453,7 @@ function frame(now){const rdt=(now-last)/1000;const dt=Math.min(0.05,rdt);last=n
  h+=_t('Pisteet <b>')+score+'</b> · 🥇'+gold+' 🥈'+silver+' 🥉'+bronze+(crashes?_t(' · kolarit ')+crashes:'')+(vk==='lumiaura'&&PLOW.m?_t(' · aurattu ')+PLOW.m+' m':'');HB.setHud(h);
  if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent='';}HB.tick(dt);
  shdUpdate(dt,gy);   // GFX1: varjokamera seuraa tyoaluetta (21-varjot.js)
+ skyTick(dt);   // GFX2: pilvien ajelehdinta (22-taivas.js)
  craneFx(dt);if(CR.shake>0){const k=CR.shake;cam.position.x+=(Math.random()-0.5)*k;cam.position.y+=(Math.random()-0.5)*k*0.6;cam.position.z+=(Math.random()-0.5)*k;}
  cabFinish(dt);renderer.render(scene,cam);requestAnimationFrame(frame);}
 // crane UI layout: LICCON sits in the minimap's spot (top right, under the top buttons) and the minimap is hidden.
@@ -11382,6 +11517,7 @@ Object.assign(window.TA,{roads,MAP,svRoute,svPlan,svBox,get running(){return run
 Object.defineProperty(window.TA,'running',{get:()=>running,configurable:true});Object.defineProperty(window.TA,'V',{get:()=>V,configurable:true});Object.defineProperty(window.TA,'vk',{get:()=>vk,set:v=>{vk=v;V=VEH[v];CFG.vk=v;},configurable:true});
 Object.assign(window.TA,{svMovePlan,svRoadPts,svPosesRoad,svMvEval,svMvObs,svPoseOk,svPudSep,svPoseFree});
 Object.assign(window.TA,{gfx1:shdInfo,SHD,renderer,scene,sun,hemi});
+Object.assign(window.TA,{gfx2:skyInfo,SKY,skyProbe});
 applyEnv();applyTreeDensity();
 if(QS.get('auto')==='1')startGame();
 if(QS.get('cam'))camMode=+QS.get('cam');
