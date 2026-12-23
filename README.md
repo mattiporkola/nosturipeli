@@ -474,3 +474,33 @@ Teleskooppinosturien (LTM 1060 / 1095 / 1160 / 1750 ja apunosturit) puomi ei en�
 - **Tasapaino**: täysi ulosajo ennen 12,9 s (kaikki nosturit) -> LTM 1060 15,9 s (1,24 x), 1095 16,6 s (1,29 x), 1160 ja 1750 17,3 s (1,34 x). `src/69-zz-telematik-aika.js`: keikkojen JOBBASE + 8 s niille keikoille, joissa pelaaja teleskooppaa itse (mitalirajat 0,8 T / T / 1,3 T skaalautuvat mukana). `69-kolonni.js`: `klSolve` valitsee puomin pituuden vain saavutettavista pituuksista (`tmLens`).
 - **Testi**: `node test/telematik_check.mjs [--shots] [--cranes=ltm,ltm1160,ltm1750] [--langs=fi,en]` -> stdout + `test/_res_telematik.json|txt`; kuvat `game3_assets/kuvat/telematik_peli_*.png`.
 - **Rajaukset**: osien iskut tasan jaettu (ei osakohtaista esitedataa); sylinteriä ei piirretä 3D:hen (puomin sisällä), tila näkyy näytöissä; pelaajan ohjaimella saavutettavat tilat ovat muotoa 0…0 / yksi osa asemassa / 100…100 (taulukkojen 92/92/…-tilat vain suunnitelman suorituksessa); LTM 1750:n peruspituus on mallissa 16,1 m (esite 16,3 m) - ei muutettu, ettei mallin geometria muutu.
+
+
+## Teleskooppiosien korjaus (23.12.2026, julkaisematta)
+
+Telematik-mallin (src/59-telematik.js) osamäärät, peruspituudet ja iskut ovat nyt oikeiden nosturien mukaiset (src/32-cranes.js SPECS: L0, Lt, n; isku = Lt / n):
+
+| Nosturi | Ennen | Nyt | Lähde |
+|---|---|---|---|
+| LTM 1060-3.1 | 10,4 m + 4 x 9,40 = 48,0 m | 10,3 m + 5 x 7,54 = 48,0 m | Liebherrin datalehti (tools/pdftext/outmuut/ltm1060_*.txt): "10,3 m - 48 m", taulukkopituudet 3,47 m:n välein = 46 % x 7,54 |
+| LTM 1095-5.1 | 11,6 m + 5 x 7,80 = 50,6 m | 12,5 m + 5 x 9,10 = 58,0 m | esite (ltm1095_cranepedia_pa.txt, ltm1095_southern.txt): "base section and 5 telescopic sections", "12.5 m - 58 m" |
+| LTM 1160-5.1 | 13,0 m + 6 x 8,17 = 62,0 m | 13,1 m + 5 x 9,78 = 62,0 m | Liebherrin datalehti (ltm1160_liebherr.txt): "13,1 m - 62 m", taulukkopituudet 4,5 m:n välein = 46 % x 9,78 |
+| LTM 1750-9.1 | 16,1 m + 6 x 5,98 = 52,0 m | 16,3 m + 3 x 11,90 = 52,0 m | CAD-malli + esite (data/ltm1750_charts.json: T 16,3 ... 52) |
+
+- Esitteen taulukkopituudet syntyvät pulttausasemista 0 / 46 / 92 / 100 % (perus + isku x asemien summa, ero <= 0,1 m). LTM 1750: 16,3 = 0/0/0 · 21,8 = 0/0/46 · 27,2 = 0/0/92 · 32,7 = 0/46/92 · 38,2 = 0/92/92 · 43,7 = 46/92/92 · 49,1 = 92/92/92 · 50,1 = 92/92/100 · 51 = 92/100/100 · 52 = 100/100/100. Jokainen syntyy; nostosuunnitelman suoritus (exact-tila) asettaa pituuden täsmälleen taulukon arvoon ja näyttää nimellisasemat. LTM 1060: 12 pituutta 10,3 ... 48 (0/0/0/0/46, ../92, ../46/92 jne.), LTM 1160: 12 pituutta 13,1 ... 62 samalla kaavalla. Testi: telematik_check "taulukon oma tila".
+- 3D-malli: osien määrä tulee SPECS.n:stä (1750: 3 paksua osaa, muut 5), kapeneminen (dw/dh) sovitettu; kääntökehä ja ohjaamo pysyvät paikallaan (tipOver kasvaa L0:n muutoksen verran). LICCON- ja ohjaamonäytön osarivi, pakettiinajo, törmäys ja kolonnin puomitaipuma (69-kolonni.js klBoom: osamäärä CRS:stä, oli kiinteä 6) seuraavat automaattisesti.
+- LTM 1095: täysi puomi 50,6 -> 58 m; kuormakäyrän pituusvähennys skaalattu samalla kulmakertoimella (60-crane.js). Kuvausteksti "58 metrin kuusiosainen" (FI + EN).
+- Aika: täysi ulosajo 5-osaisilla 16,9 s (1,31 x alkuperäinen 12,9 s), LTM 1750 15,4 s (1,20 x) - ennen 15,9-17,3 s, joten aikatavoitteita (JOBBASE + 8 s, pakettiinajon bonusrajat) EI muutettu.
+- Kuvat: game3_assets/kuvat/telematik_osat_*.png (test/_g3_shots_a.mjs).
+
+## Grafiikka 3/5: materiaalit (GFX3, 23.12.2026, julkaisematta)
+
+Uusi tiedosto src/23-materiaalit.js (MAT3). Vain normaali-tasolla; kevyt-tasolla ei mitään (ei tekstuuria, ei shader-muutoksia, ei heijastuksia). Sumuun, valoihin, varjoihin ja taivaaseen ei kosketa.
+
+- Nosturin maali: karheus 0,5 -> 0,3, heijastuksen voimakkuus 1,2 (taivas näkyy puomissa ja ohjaamossa). Väri ei muutu. Clearcoat (MeshPhysicalMaterial) jätettiin pois: toinen heijastuskerros jokaiselle maalipikselille ei mahdu FPS-varaan.
+- Lasi: vaalea sinertävä peili (0x7f9db0, metalness 0,9, karheus 0,04, heijastus 1,7 > SKY.glassK 1,5). Ei läpinäkyvyyttä: ohjaamot ovat umpinaisia laatikoita. Ohjaamonäkymä sisältä ei muutu (85-cabcam.js piirtää oman sisustan).
+- Märkä asfaltti: VAIN sateella (ei talvella) pää- ja sivuteiden noEnv poistetaan -> taivas heijastuu, lätäköt kohinan mukaan (karheus 0,05). Sora/kevyt väylä ja maasto eivät heijasta koskaan.
+- Betoni, asfaltti/sora, ruoste ja kulunut teräs: YKSI jaettu 256x256-kohinatekstuuri (generoidaan kerran käynnistyksessä, ~20-380 ms kuormasta riippuen) + onBeforeCompile-koukku (2 tekstuurinäytettä: värin ja karheuden vaihtelu, kuhmutus ruutuderivaatasta, ruostelaikut). Tiet projisoidaan maailman xz-tasossa, muut kappaleen omassa koordinaatistossa (kuvio ei ui). Luokittelu: userData.m3 = 'paint' | 'glass' | 'conc' | 'rust' | 'gear' tai automaattisesti värin/karheuden/metallisuuden perusteella (harmaa karhea ei-metalli = betoni; harmaa teräs metalness 0,25-0,75 = ruoste/kulunut teräs); userData.noM3 estää.
+- Materiaalit löytyvät 22-taivas.js:n skyEnvScan-haussa (mat3One); haku ajetaan nyt myös seinäkellon mukaan 1,5 s:n välein (hitaalla ruutunopeudella uusi nosturi odotti aiemmin useita sekunteja). Lista siivotaan, kun se kasvaa yli 400:n (mat3Prune).
+- Testirajapinta: TA.MAT3.set(false/true) (pois = täsmälleen vaiheen 2 materiaalit), TA.gfx3() (tila), TA.gfx3cov() (pikselipeitto), TA.gfx3bench(n) (piirtoaika). test/gfx3_check.mjs [--shots] [--ab=7] [--driveab] [--rainab] [--views=...]: A/B mitataan GPU-ajalla (EXT_disjoint_timer_query_webgl2) erinä vuorotellen; testi tunnistaa kuormitetun koneen (hajonta) ja uusii mittauksen.
+- Suorituskyky ja testitulokset: game3_assets/JONO_TILA.md, kappale "Grafiikka 3/5: materiaalit".
