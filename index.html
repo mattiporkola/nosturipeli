@@ -115,7 +115,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <div class="joy" id="joyL"><div class="jtt" data-t="joyL">VASEN OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div class="joy" id="joyR"><div class="jtt" data-t="joyR">OIKEA OHJAIN</div><div class="jlab ju"></div><div class="jlab jdn"></div><div class="jlab jlf"></div><div class="jlab jrt"></div><div class="knob"></div></div>
 <div id="loading" data-t="loading">Ladataan karttaa…</div><div id="osmattr" data-t="osm">© OpenStreetMap-tekijät</div>
-<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-23 14:47 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
+<div id="menu"><h1 data-t="title">Nosturisimulaattori</h1><div style="font-size:11px;opacity:.6;margin:-6px 0 6px"><span data-t="ver">versio</span> 2026-12-25 00:53 <span data-t="verB">· nosturi: oikea ohjain ↓ (taakse) = koukku ylös, ↑ (eteen) = koukku alas</span></div>
 <div id="stAreaLine"></div>
 <p data-t="intro">Aja Liebherrin ajoneuvonostureita oikeilla teollisuusalueilla: Raahen Lapaluodon satama ja terästehdas Porvoon Kilpilahden jalostamo ja Kulloo–Ölsten sekä Limingan Tupos. Rakennukset, säiliöt, piiput, laiturit, raiteet, tiet ja vesialueet tulevat OpenStreetMapista. Mukana tuuli, sää, liikenne, huoltoviat, merkinantaja ja yhteinen pistetaulu.</p>
 <h3 data-t="nameH">Pelaajan nimi</h3><input id="pName" maxlength="20" placeholder="Kirjoita nimesi" data-ta="placeholder:nameP" autocomplete="nickname" style="font-size:18px;padding:8px 12px;border-radius:7px;border:2px solid #ffd400;background:#122012;color:#fff;text-align:center;width:min(280px,80vw)"><div id="pNameW" data-t="nameW" style="display:none;color:#ff7a6a;font-size:13px;margin-top:4px">Kirjoita ensin nimesi, niin pisteet tallentuvat pistetauluun.</div>
@@ -124,7 +124,7 @@ body.touch #radio{bottom:auto;top:54px;font-size:14px}body.touch #radio.big{font
 <h4 data-t="hTod">Vuorokaudenaika</h4><div class="chips" id="todC"></div>
 <h4 data-t="hWx">Sää</h4><div class="chips" id="wxC"></div>
 <h4 data-t="hTraf">Muu liikenne (autot, pyöräilijät, jalankulkijat)</h4><div class="chips" id="trafC"></div>
-<h4 data-t="hGfx">Grafiikka</h4><div class="chips" id="gfxC"></div>
+<h4 data-t="hGfx">Grafiikka</h4><div class="chips" id="gfxC"></div><div id="gfxH" style="font-size:12px;opacity:.75;margin-top:5px;text-align:center"></div>
 <h4 id="fltH" data-t="hFlt">Huoltoviat (letkurikot ja AdBlue-viat)</h4><div class="chips" id="fltC"></div>
 <h3><span data-t="h4">3. Ulkoasu ja ääni:</span> <span id="custN"></span></h3>
 <h4 data-t="hCol">Väri</h4><div class="chips" id="colC"></div>
@@ -1825,6 +1825,27 @@ const I18N_EN={
 const I18N_UI={"jbD":"📞 Dispatcher: I'm not taking this job <span style=\"opacity:.65\">(O)</span>","pzN":"🍕 Next","jbF":"⏩ Speed up","jbS":"⏭ Skip part (B)","jbT":"⏭ To the job","jbU":"🟧 Outrigger pads (U)","mapB":"Map","cam":"Camera","snd":"Sound","menuB":"Menu","bs":"SPECIAL","bt":"OUTR.","cg":"Hook<br>on/off","ch":"Speed up ⏩","ck":"Load ⟲","cl":"Load ⟳","joyL":"LEFT JOYSTICK","joyR":"RIGHT JOYSTICK","osm":"© OpenStreetMap contributors","ver":"version","verB":"· crane: right joystick ↓ (back) = hook up, ↑ (forward) = hook down","intro":"Drive Liebherr mobile cranes in real industrial areas: the Lapaluoto port and steelworks in Raahe, the Kilpilahti refinery and Kulloo–Ölsten in Porvoo, and Tupos in Liminka. Buildings, tanks, chimneys, quays, rails, roads and water areas come from OpenStreetMap. Includes wind, weather, traffic, service faults, a signaller and a shared leaderboard.","ctl":"<b>Controls like Liebherr joysticks:</b> drive with the arrow keys or WASD, Space = brake, Shift = all-wheel steering. Stop and press <b>T</b> (outriggers). <b>Left joystick = WASD</b>: A/D slew left/right, W telescope out, S in. <b>Right joystick = arrow keys</b>: ↓ (back) winch up = hoist, ↑ (forward) winch down = lower, ← boom up, → boom down. G hook on/off, K/L rotate the load, H speed up, B skip part (LTM 1750 assembly: the next part moves into place by itself, points are reduced), N signaller, J ⏭ straight to the job, O decline the job, C camera (in cab view the camera follows the hook; mouse drag = look around, V = centre on hook), M map. On a touch screen: two virtual joysticks.","k1750":"<b>LTM 1750-9.1:</b> the assembly job starts with assembly. An assist crane (LTM 1095 Syömähammas or LTM 1160) waits at the site: you operate it and lift the 1750's four outrigger beams (2 × 4.9 t and 2 × 4.6 t) onto its sides, the base plate (11 t), the power pack (23.6 t), the counterweight slabs (10 t, stacked on the power pack) and the hook block (5.35 t) into place from the trucks. T swings the outrigger beams out into a star (12 × 12 m). Fitters bolt and connect every part. Then you move into the 1750's cab and do the heavy lift of the job. Overload 100 %, tipping over above 115 %! Another 1750 job is the <b>column tandem lift</b>: the 1750 is already assembled (counterweight 204 t), a 70–110 t column lying on the ground is lifted from its lifting axles (about 60 %) and an automatic assist crane (LTM 1160 or Syömähammas) holds the bottom end – as you hoist, the column swings upright. The tailing line is released, the column is carried to the foundation and the fitters tighten the anchor bolts. The third 1750 job is a <b>transformer replacement</b>: the 1750 is already assembled, the fitters disconnect the old power transformer, you lift it (60–90 t, four slings from the lifting lugs) onto the unloading pad and then lift the new one from its trailer onto the foundation (tolerance 0.3 m / 5°, lowering under 0.3 m/s). Transformer replacement is also a job for the other cranes: LTM 1060 ≈ 8–10 t, Syömähammas ≈ 14–18 t, LTM 1160 ≈ 25–35 t.","plan":"<b>Lift planning (LTM 1750-9.1 and LR 1200.1):</b> after the language, choose <b>📐 Lift planning</b> on the mode screen (back: <b>← Back</b>). You get a heavy-lift task (wind turbine erection 55 m / 80 m, column + pipe-bridge beam, reactor) and choose a configuration from the load charts in the Liebherr brochure: boom system (T, TY, TNZF, TYNZF, TN, TYVEN, TYV2EN, TYV23EN), telescopic boom and lattice boom length, tip angle, Y angle, hook block and number of falls. The game checks the lifting capacity (load + hook + rigging), the clearance between the lifted part and the boom (at least 1 m), the hook height and the rope capacity, and gives a green / yellow / red result and points for the efficiency of the configuration. The <b>Try the lift</b> button animates the lift in a side view. <b>Execution in 3D:</b> when the plan is not red, the <b>🏗 Run selected lift / whole job in 3D</b> buttons start an AUTOMATIC example simulation: the browser performs the lift itself with the planned configuration (pause, speed ×1/×2/×4, skip step, cinematic camera, stop and drive it yourself). The <b>🕹 Drive it yourself: selected lift / whole job</b> buttons start the job with the 1750 already set up in the planned configuration, so you operate it yourself (telescope locked, jib in place). LICCON reads the capacity from the same charts and locks any movement outside the radius limits of the chart. The jib is operated with the telescoping control (left joystick ↑↓ / W,S): NZF = tip angle, N = angle of the luffing lattice boom.","nameH":"Player name","nameP":"Enter your name","nameW":"Enter your name first so that your points are saved to the leaderboard.","h1":"1. Choose the city and area","h2":"1. Choose a crane","h3":"2. Time, weather, traffic and graphics","hTod":"Time of day","hWx":"Weather","hTraf":"Other traffic (cars, cyclists, pedestrians)","hGfx":"Graphics","hFlt":"Service faults (hose and AdBlue faults)","h4":"3. Appearance and sound:","hCol":"Colour","hRim":"Rims","hSnd":"Sound","go":"Drive to the job!","goPlan":"📐 Lift planning","goPlanT":"LTM 1750: choose the boom system and hook block from the brochure load charts","hBoard":"🏆 Leaderboard","foot":"Map data © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). 3D: three.js (MIT). Vehicle and crane models are made in code; load charts are simplified game models.","langB":"🌐 Language / Kieli","title":"Crane Simulator","loading":"Loading map…","hHelp":"Instructions and info"};
 i18nApply();
 
+// ==== 07-i18n-en-laatu.js ====
+// ---------- EN-käännökset: GFX9 laatutasot (src/11-laatu.js, 10-core.js GFXS) ----------
+// Täydentää src/06-i18n-en.js:n sanakirjaa (avain = suomenkielinen alkuteksti).
+Object.assign(I18N_EN,{
+"Automaattinen":"Automatic",
+"Matala":"Low",
+"Normaali":"Normal",
+"Korkea":"High",
+"Grafiikka (automaattinen): ruudunpäivitys {0} FPS → tarkkuus {1} %":"Graphics (automatic): frame rate {0} FPS → resolution {1} %",
+"Grafiikka (automaattinen): ruudunpäivitys {0} FPS → taso Matala":"Graphics (automatic): frame rate {0} FPS → level Low",
+"mobiililaite":"mobile device",
+"ohjelmistorenderöinti":"software rendering",
+"kevyt näytönohjain":"low-end graphics chip",
+"vähän muistia tai suoritinytimiä":"little memory or few CPU cores",
+"työpöytä":"desktop",
+"ruudunpäivitys putosi":"frame rate dropped",
+"Automaattinen valitsi: {0} ({1})":"Automatic chose: {0} ({1})",
+", tarkkuus {0} %":", resolution {0} %",
+"reunanpehmennys vaihtuu, kun sivu ladataan uudelleen":"anti-aliasing changes when the page is reloaded"
+});
+
 // ==== 07-i18n-en-lr1200.js ====
 // LR 1200.1 -nostosuunnittelun englanninkieliset käännökset (täydentää src/06-i18n-en.js:n sanakirjaa; ladataan sen jälkeen). Avain = suomenkielinen alkuteksti.
 // Luotu: tools/_lrp_keys.mjs + käsin käännetty; tarkistus: node tools/i18n_check.mjs ja ajonaikainen I18N_MISS.
@@ -2569,7 +2590,7 @@ const QS=new URLSearchParams(location.search);
 const AREAS={"raahe":"Raahe – Lapaluodon satama- ja teollisuusalue","porvoo":"Porvoo – Kulloo–Ölsten ja Kilpilahden jalostamoalue","tupos":"Tupos (Liminka) – kylä, Sale ja Ouluntien varsi"};for(const k in AREAS)AREAS[k]=_t(AREAS[k]);
 let AREA=QS.get('area');if(!AREAS[AREA]){try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s&&AREAS[s.area])AREA=s.area;}catch(e){}}if(!AREAS[AREA])AREA='raahe';
 {const ld=document.getElementById('loading');if(ld)ld.textContent=_t('Ladataan karttaa: ')+AREAS[AREA]+'…';}
-const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-23 14:47')).json();
+const MAP=await (await fetch('data/'+AREA+'.json?v=2026-12-25 00:53')).json();
 {const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
 // ---------- terrain: flat coastal/industrial ground (no open elevation model without an API key) + landuse grid (OSM) ----------
 const DEM=MAP.dem,DH=DEM.half,DN=DEM.n,DC=2*DH/(DN-1),VEX=1;
@@ -2667,20 +2688,102 @@ const RNG={ltm:[500,2200],ltm1095:[500,2200],ltm1160:[500,2200],ltm1750:[500,220
 const PALETTE=[null,'#c62828','#1565c0','#2e7d32','#f9a825','#212121','#eeeeee','#6a1b9a','#ef6c00','#00838f','#f48fb1'];
 const RIMS=['#e8e8e8','#222222','#d4af37','#c62828','#1565c0','#ffffff'];
 const SOUNDS={ltm:[_t('Vakio'),_t('Avoin pakoputki')],ltm1095:[_t('Vakio'),_t('Avoin pakoputki')],ltm1160:[_t('Vakio'),_t('Avoin pakoputki')],ltm1750:[_t('Vakio'),_t('Avoin pakoputki')],mopo:[_t('Vakio'),_t('Viritysosat')],atv:[_t('Vakio'),_t('Urheiluputki')],bike:[_t('Hiljainen')],hevonen:[_t('Hiljainen')],anglia:[_t('Vakio'),_t('Urheilupakoputki')],traktori:[_t('Vakio'),_t('Turbopilli')],lumiaura:[_t('Vakio'),_t('Avoin pakoputki')],potkukelkka:[_t('Hiljainen'),_t('Kulkuset')]};
-const TODS={aamu:_t('Aamu'),paiva:_t('Päivä'),ilta:_t('Ilta'),yo:_t('Yö')},WXS={selkea:_t('Selkeä'),sade:_t('Sade'),sumu:_t('Sumu'),talvi:_t('Talvi')},GFXS={kevyt:_t('Kevyt'),normaali:_t('Normaali')},TRAFS={normaali:_t('Päällä (normaali)'),vahan:_t('Päällä (vähän)'),pois:_t('Pois')};
-let CFG={vk:'ltm',mode:'nosturi',area:AREA,faults:true,tod:'paiva',wx:'selkea',traffic:'normaali',gfx:(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?'kevyt':'normaali'),cust:{}};
+const TODS={aamu:_t('Aamu'),paiva:_t('Päivä'),ilta:_t('Ilta'),yo:_t('Yö')},WXS={selkea:_t('Selkeä'),sade:_t('Sade'),sumu:_t('Sumu'),talvi:_t('Talvi')},GFXS={auto:_t('Automaattinen'),kevyt:_t('Matala'),normaali:_t('Normaali'),korkea:_t('Korkea')},TRAFS={normaali:_t('Päällä (normaali)'),vahan:_t('Päällä (vähän)'),pois:_t('Pois')};
+let CFG={vk:'ltm',mode:'nosturi',area:AREA,faults:true,tod:'paiva',wx:'selkea',traffic:'normaali',gfx:'auto',cust:{}};   // GFX9: gfx = 'auto' | 'kevyt' (UI: Matala) | 'normaali' | 'korkea' -> 11-laatu.js
 try{const s=JSON.parse(localStorage.getItem('nosturiSim1')||'null');if(s)CFG=Object.assign(CFG,s);}catch(e){}
 delete CFG.rlay;delete CFG.rjoy; // old right-stick layout settings removed: only one layout exists now
 for(const k of ['veh','mode','tod','wx','gfx','traffic']){const v=QS.get(k);if(v)CFG[k==='veh'?'vk':k]=v;}
 if(!VEH[CFG.vk]||!VEH[CFG.vk].crane)CFG.vk='ltm';CFG.mode='nosturi';CFG.area=AREA;if(!TRAFS[CFG.traffic])CFG.traffic='normaali';
 function saveCFG(){try{localStorage.setItem('nosturiSim1',JSON.stringify(CFG));}catch(e){}}
 function cust(k){const c=CFG.cust[k]||(CFG.cust[k]={col:0,rim:0,snd:0});return c;}
-const LIGHTGFX=()=>CFG.gfx==='kevyt';
+const LIGHTGFX=()=>GFXL()==='kevyt';   // GFX9: toteutunut taso (automaattinen valinta ratkaistu) -> 11-laatu.js
+
+// ==== 11-laatu.js ====
+// ---------- GFX9: laatutasot Matala / Normaali / Korkea + Automaattinen (25.12.2026) ----------
+// CFG.gfx = valinta: 'auto' (oletus) | 'kevyt' (UI: Matala; vanha avain sailytetty -> ?gfx=kevyt ja vanhat tallennukset toimivat) | 'normaali' | 'korkea'.
+// GFXL() = toteutunut taso ('kevyt' | 'normaali' | 'korkea'); LIGHTGFX() (10-core.js) = GFXL()==='kevyt'.
+// Tasot (EI SUMUA millaan tasolla: scene.fog / applyEnv ennallaan, piirtoetaisyys ei muutu):
+//   Matala   = entinen kevyt-taso: pikselisuhde <= 1,25, ei antialiasia, ei varjokarttaa (vain lappavarjot), ei GFX2-ymparistokarttaa/pilvia, ei GFX3-materiaaleja,
+//              puut 50 %, sade/lumi 1100 hiukkasta, ohjaamon monitorikamera 256x192 joka 4. ruutu, liikennetta vahemman (initTraffic).
+//   Normaali = julkaistu ulkoasu sellaisenaan (gfx1-3): pikselisuhde min(2,5; dpr x 1,5), antialias, varjokartta 2048 (nostossa joka 2. ruutu), env-kartta + pilvet,
+//              materiaalit (kohinatekstuuri anisotropia 4), 2800 hiukkasta, monitorikamera 320x240 joka 2. ruutu.
+//   Korkea   = pikselisuhde min(3; dpr x 2), varjokartta 4096 joka ruutu (texeli puolet pienempi), tekstuurien anisotropia = GPU:n maksimi (<= 16),
+//              4200 hiukkasta, monitorikamera 480x360 joka ruutu.
+// Automaattinen: mobiili (UA / iPadOS) -> Matala; tyopoyta, jossa ohjelmistorenderointi (SwiftShader/llvmpipe/Basic Render) tai heikko vanha iGPU,
+//   tai <= 2 ydinta / <= 2 Gt muistia -> Matala; muuten Normaali (ei koskaan Korkea -> tyopoydan oletusulkoasu = julkaistu).
+//   Pelin aikana FPS-vahti: 5 s ikkunan keskiarvo < 30 FPS Normaalilla -> Matala; Matalalla < 25 FPS -> pikselisuhde 80 % (DPR >= 1,25 -laitteilla 1 CSS-pikseli;
+//   alemmas ei mennä: mitattu mobiiliemulaatiossa 65 % ei nostanut FPS:ää, kuva vain pehmeni). Vain alaspain (ei edestakaista vaihtelua);
+//   tulos muistetaan (localStorage nosturiGfxAuto, 3 vrk, sama GPU) -> seuraava lataus alkaa suoraan alemmalta tasolta.
+//   Testiautomaatiossa (navigator.webdriver tai HeadlessChrome-UA) GPU-heuristiikka ja FPS-vahti ovat pois, jotta vanhat testit nakevat saman tason kuin ennen; pakotus ?gfxauto=gpu,fps.
+// Antialias valitaan rendererin luonnissa (WebGL ei salli vaihtoa) -> valikossa vaihdettu taso vaihtaa reunanpehmennyksen vasta uudelleenlatauksessa (vihje valikossa).
+// Testi-/debug: TA.gfxq(), TA.gfxSet('kevyt'|'normaali'|'korkea'|'auto'), test/gfx9_check.mjs.
+const GFX_RANK={kevyt:0,normaali:1,korkea:2};
+const GFXQ={lvl:'normaali',why:'',pick:'',gpu:'',prs:1,ready:false,fpsOn:false,warm:8,ft:0,fn:0,last:null,downs:[],aaWant:null,
+ wd:!!navigator.webdriver||/HeadlessChrome/.test(navigator.userAgent),force:String(QS.get('gfxauto')||'')};
+{const a={matala:'kevyt',low:'kevyt',light:'kevyt',normal:'normaali',medium:'normaali',korkea:'korkea',high:'korkea',automaattinen:'auto'},q=QS.get('gfx');
+ if(q&&a[q.toLowerCase()])CFG.gfx=a[q.toLowerCase()];
+ // siirtyma: ennen GFX9:aa oletusarvo tallentui aina (mobiili 'kevyt', tyopoyta 'normaali') -> jos tallennettu arvo = vanha oletus, siirrytaan automaattiseen;
+ // itse valittu poikkeava arvo sailyy
+ if(!CFG.gfxV){const oldDef=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?'kevyt':'normaali';if(!q&&(!CFG.gfx||CFG.gfx===oldDef))CFG.gfx='auto';CFG.gfxV=9;}
+ if(!GFXS[CFG.gfx])CFG.gfx='auto';}
+function GFXL(){return GFXQ.lvl;}
+function gfxGpu(){try{const c=document.createElement('canvas'),gl=c.getContext('webgl')||c.getContext('experimental-webgl');if(!gl)return 'no-webgl';
+  const e=gl.getExtension('WEBGL_debug_renderer_info'),s=String(e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));
+  const l=gl.getExtension('WEBGL_lose_context');if(l)l.loseContext();return s;}catch(e){return 'err';}}
+function gfxPick(){const ua=navigator.userAgent;
+ if(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua)))return {lvl:'kevyt',why:'mob'};
+ if(GFXQ.wd&&GFXQ.force.indexOf('gpu')<0)return {lvl:'normaali',why:'desk'};
+ if(!GFXQ.gpu)GFXQ.gpu=gfxGpu();const g=GFXQ.gpu;
+ if(/SwiftShader|llvmpipe|softpipe|Software|Basic Render|no-webgl/i.test(g))return {lvl:'kevyt',why:'sw'};
+ if(/Intel.*\b(GMA\b|HD Graphics(?: [2-5]\d{3})?(?! ?\d))|Mali|Adreno|PowerVR/i.test(g))return {lvl:'kevyt',why:'gpu'};   // vanhat Intel HD (2000-5x00 / nimeton), mobiili-GPU:t tyopoytaselaimessa
+ if((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2))return {lvl:'kevyt',why:'cpu'};
+ return {lvl:'normaali',why:'desk'};}
+function gfxAutoLoad(){try{const s=JSON.parse(localStorage.getItem('nosturiGfxAuto')||'null');if(s&&s.gpu===GFXQ.gpu&&Date.now()-s.t<3*864e5&&GFX_RANK[s.lvl]!==undefined)return s;}catch(e){}return null;}
+function gfxAutoSave(){try{localStorage.setItem('nosturiGfxAuto',JSON.stringify({lvl:GFXQ.lvl,prs:GFXQ.prs,gpu:GFXQ.gpu,t:Date.now()}));}catch(e){}}
+// ratkaise toteutunut taso valinnasta (kutsutaan latauksessa ja valikon valinnasta; peliin se siirtyy startGame -> applyGfx)
+function gfxResolve(){const Q=GFXQ;
+ if(CFG.gfx==='auto'){const p=gfxPick();Q.pick=p.lvl;Q.why=p.why;Q.lvl=p.lvl;Q.prs=1;
+  if(!Q.wd){if(!Q.gpu)Q.gpu=gfxGpu();const s=gfxAutoLoad();if(s&&GFX_RANK[s.lvl]<=GFX_RANK[p.lvl]){Q.lvl=s.lvl;Q.prs=s.lvl==='kevyt'?Math.max(0.8,Math.min(1,+s.prs||1)):1;if(GFX_RANK[s.lvl]<GFX_RANK[p.lvl]||Q.prs<1)Q.why='fps';}}
+  Q.fpsOn=(!Q.wd||Q.force.indexOf('fps')>=0)&&(Q.lvl!=='kevyt'||Q.prs>0.9);}
+ else{Q.lvl=CFG.gfx;Q.pick=CFG.gfx;Q.why='user';Q.prs=1;Q.fpsOn=false;}
+ Q.warm=8;Q.ft=0;Q.fn=0;if(Q.aaWant===null)Q.aaWant=Q.lvl!=='kevyt';return Q.lvl;}
+gfxResolve();
+function gfxPixelRatio(){const L=GFXL(),d=window.devicePixelRatio||1;const pr=L==='kevyt'?Math.min(1.25,d):L==='korkea'?Math.min(3,d*2):Math.min(2.5,d*1.5);return Math.max(0.5,pr*GFXQ.prs);}
+function gfxAniso(){const L=GFXL();if(L!=='korkea')return 4;try{return Math.max(4,Math.min(16,renderer.capabilities.getMaxAnisotropy()));}catch(e){return 4;}}
+function gfxCabRT(){const L=GFXL();return L==='kevyt'?[256,192,4]:L==='korkea'?[480,360,1]:[320,240,2];}
+// tason muutos olemassa oleviin resursseihin (varjokartan koko, anisotropia, ohjaamon monitorikamera); kutsutaan applyGfx():sta kun kaikki moduulit ovat ladattu
+function gfxqApply(){const L=GFXL();
+ try{const m=L==='korkea'?4096:2048;if(SHD.map!==m||sun.shadow.mapSize.x!==m){SHD.map=m;sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}if(SHD.half)shdSetHalf(SHD.half);SHD.force=true;}}catch(e){}
+ try{if(MAT3.tex){const a=gfxAniso();if(MAT3.tex.anisotropy!==a){MAT3.tex.anisotropy=a;MAT3.tex.needsUpdate=true;}}}catch(e){}
+ try{if(CAB.rt){const c=gfxCabRT();if(CAB.rt.width!==c[0])CAB.rt.setSize(c[0],c[1]);}}catch(e){}}
+// koko tason vaihto kesken pelin (automaattinen FPS-pudotus, testit): sama kuin startGame tekee valikon jalkeen
+function gfxqReapply(){applyGfx();applyTreeDensity();buildPrecip();try{lastGfx=GFXL();}catch(e){}applyEnv();}
+function gfxSet(sel){if(!GFXS[sel])return null;CFG.gfx=sel;gfxResolve();gfxqReapply();return gfxqInfo();}
+function gfxqDown(fps){const Q=GFXQ,from=Q.lvl+(Q.prs<1?'@'+Q.prs:'');
+ if(Q.lvl!=='kevyt')Q.lvl='kevyt';else if(Q.prs>0.9)Q.prs=0.8;else{Q.fpsOn=false;return;}
+ if(Q.lvl==='kevyt'&&Q.prs<=0.9)Q.fpsOn=false;Q.why='fps';Q.downs.push({from,to:Q.lvl+(Q.prs<1?'@'+Q.prs:''),fps:+fps.toFixed(1),t:Math.round(performance.now()/1000)});
+ gfxqReapply();gfxAutoSave();Q.warm=5;
+ try{say(Q.prs<1?_t('Grafiikka (automaattinen): ruudunpäivitys {0} FPS → tarkkuus {1} %',Math.round(fps),Math.round(Q.prs*100)):_t('Grafiikka (automaattinen): ruudunpäivitys {0} FPS → taso Matala',Math.round(fps)),3);}catch(e){}}
+// FPS-vahti (90-frame.js frame(), vain pelin aikana): 5 s ikkunat, 8 s lammittely latauksen/tason vaihdon jalkeen, yli 1 s:n tauot (valilehti taustalla) ohitetaan
+function gfxqTick(rdt){const Q=GFXQ;if(!Q.fpsOn||CFG.gfx!=='auto'||document.hidden)return;if(Q.warm>0){Q.warm-=Math.min(rdt,0.25);return;}if(rdt>1)return;
+ Q.ft+=rdt;Q.fn++;if(Q.ft<5)return;const fps=Q.fn/Q.ft;Q.last=+fps.toFixed(1);Q.ft=0;Q.fn=0;
+ if(fps<(Q.lvl==='kevyt'?25:30))gfxqDown(fps);}
+function gfxMenuHint(){const el=document.getElementById('gfxH');if(!el)return;const Q=GFXQ,N={kevyt:_t('Matala'),normaali:_t('Normaali'),korkea:_t('Korkea')};
+ const W={mob:_t('mobiililaite'),sw:_t('ohjelmistorenderöinti'),gpu:_t('kevyt näytönohjain'),cpu:_t('vähän muistia tai suoritinytimiä'),desk:_t('työpöytä'),fps:_t('ruudunpäivitys putosi')};
+ let s=CFG.gfx==='auto'?_t('Automaattinen valitsi: {0} ({1})',N[Q.lvl],W[Q.why]||Q.why)+(Q.prs<1?_t(', tarkkuus {0} %',Math.round(Q.prs*100)):''):'';
+ let aa=null;try{aa=renderer.getContextAttributes().antialias;}catch(e){}
+ if(aa!==null&&aa!==(Q.lvl!=='kevyt'))s+=(s?' - ':'')+_t('reunanpehmennys vaihtuu, kun sivu ladataan uudelleen');
+ el.textContent=s?s.charAt(0).toUpperCase()+s.slice(1):'';}
+function gfxqInfo(){const Q=GFXQ;let aa=null,sh=null,far=null,trees=null,cab=null;try{aa=renderer.getContextAttributes().antialias;}catch(e){}try{sh={on:SHD.on&&renderer.shadowMap.enabled,map:SHD.map,real:sun.shadow.map?sun.shadow.map.width:0,every:SHD.every};}catch(e){}
+ try{far=cam.far;}catch(e){}try{trees=treeM.meshes.reduce((a,m)=>a+m.count,0);}catch(e){}try{cab=CAB.rt?[CAB.rt.width,CAB.rt.height,gfxCabRT()[2]]:null;}catch(e){}
+ let env=null,mat=null,pn=null;try{env=!!(SKY.env&&SKY.rt);mat=MAT3.on&&!LIGHTGFX()?MAT3.list.length:0;}catch(e){}try{pn=PREC.n;}catch(e){}
+ return {sel:CFG.gfx,lvl:Q.lvl,why:Q.why,pick:Q.pick,gpu:Q.gpu,wd:Q.wd,prs:Q.prs,pr:+renderer.getPixelRatio().toFixed(3),dpr:window.devicePixelRatio||1,aa,shadow:sh,env,mat,aniso:gfxAniso(),matAniso:(typeof MAT3!=='undefined'&&MAT3.tex)?MAT3.tex.anisotropy:null,
+  precip:pn,trees,cab,far,fog:scene.fog?[scene.fog.near,scene.fog.far]:null,fpsOn:Q.fpsOn,fps:Q.last,downs:Q.downs.slice(),fpsE:null};}
 
 // ==== 20-world.js ====
 // ---------- 3D world ----------
 const renderer=new THREE.WebGLRenderer({antialias:!LIGHTGFX(),powerPreference:'high-performance'});
-function applyGfx(){const lt=LIGHTGFX();renderer.setPixelRatio(lt?Math.min(1.25,window.devicePixelRatio||1):Math.min(2.5,(window.devicePixelRatio||1)*1.5));renderer.shadowMap.enabled=!lt;renderer.setSize(innerWidth,innerHeight);}
+function applyGfx(){const lt=LIGHTGFX();renderer.setPixelRatio(gfxPixelRatio());renderer.shadowMap.enabled=!lt;renderer.setSize(innerWidth,innerHeight);if(GFXQ.ready)gfxqApply();}   // GFX9: pikselisuhde tason mukaan (11-laatu.js)
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;applyGfx();
 renderer.domElement.style.position='absolute';renderer.domElement.style.left='0';renderer.domElement.style.top='0';renderer.domElement.style.zIndex='1';document.body.insertBefore(renderer.domElement,document.body.firstChild);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9cc7e8);scene.fog=new THREE.Fog(0x9cc7e8,400,2200);
@@ -2917,7 +3020,7 @@ function shdFit(n){const P=SHD.pts;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0
 // pisteen P varjopiste maassa (tasolla gy), siirtyma rajattu 140 m:iin (matala ilta-aurinko)
 function shdGround(P,gy,out){const z=SHD._z,h=Math.max(0,P.y-gy);let t=h/Math.max(0.15,z.y);const hor=t*Math.hypot(z.x,z.z);if(hor>140)t*=140/hor;out[0]=P.x-z.x*t;out[1]=P.z-z.z*t;return out;}
 function shdUpdate(dt,gy){
- if(SHD.gfx!==CFG.gfx){SHD.gfx=CFG.gfx;SHD.on=!LIGHTGFX();renderer.shadowMap.autoUpdate=false;SHD.force=true;}
+ if(SHD.gfx!==GFXL()){SHD.gfx=GFXL();SHD.on=!LIGHTGFX();renderer.shadowMap.autoUpdate=false;SHD.force=true;}
  const z=SHD._z.copy(SUNDIR).normalize(),x=SHD._x.crossVectors(SHD._up,z).normalize(),y=SHD._y.crossVectors(z,x);   // valon kanta = three.js:n lookAt (up = +Y)
  if(Math.abs(z.y-SHD.el)>1e-4){SHD.el=z.y;if(SHD.half)shdSetHalf(SHD.half);}
  const crane=craneActive(),P=SHD.pts;while(P.length<4)P.push([0,0]);
@@ -2942,7 +3045,7 @@ function shdUpdate(dt,gy){
  const px=cx+x.x*dx+y.x*dy,py=gy+x.y*dx+y.y*dy,pz=cz+x.z*dx+y.z*dy;
  sun.target.position.set(px,py,pz);sun.position.set(px+z.x*SHD.D,py+z.y*SHD.D,pz+z.z*SHD.D);sun.target.updateMatrixWorld();
  {const qx=(px*x.x+py*x.y+pz*x.z)/tx,qy=(px*y.x+py*y.y+pz*y.z)/tx;SHD.snapErr=Math.max(Math.abs(qx-Math.round(qx)),Math.abs(qy-Math.round(qy)));}
- SHD.tick++;SHD.every=(crane&&Math.abs(car.v)<0.5)?2:1;
+ SHD.tick++;SHD.every=(crane&&Math.abs(car.v)<0.5&&GFXL()!=='korkea')?2:1;   // GFX9: korkea-tasolla varjo paivitetaan joka ruutu
  if(SHD.on&&(SHD.force||SHD.tick%SHD.every===0)){renderer.shadowMap.needsUpdate=true;SHD.upd++;SHD.force=false;}
  shdBlob(gy);}
 // --- lappavarjot suoraan koukun/kuorman alla (laskukohdan ja korkeuden hahmotus): kevyt-tasolla ainoa varjo, normaalitasolla himmea kontaktivarjo aurinkovarjon lisana ---
@@ -3136,7 +3239,7 @@ function mat3Tex(){if(MAT3.tex)return MAT3.tex;const t0=performance.now(),N=256,
   let mn=1e9,mx=-1e9;for(let i=0;i<N*N;i++){f[i]/=tot;if(f[i]<mn)mn=f[i];if(f[i]>mx)mx=f[i];}for(let i=0;i<N*N;i++)f[i]=(f[i]-mn)/(mx-mn);return f;};   // venytetaan 0..1 (kynnykset toimivat samoin siemenesta riippumatta)
  const fine=fbm(8,128),blot=fbm(2,16),pore=fbm(32,128);
  for(let i=0;i<N*N;i++){d[i*4]=Math.round(255*fine[i]);d[i*4+1]=Math.round(255*blot[i]);d[i*4+2]=Math.round(255*pore[i]);d[i*4+3]=255;}
- const t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;
+ const t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=gfxAniso();t.needsUpdate=true;
  MAT3.tex=t;MAT3.uT.value=t;MAT3.texMs=+(performance.now()-t0).toFixed(1);return t;}
 function mat3Glsl(k){const P=MAT3.T[k],f=v=>(+v).toFixed(4);
  const uv=P.top?'vec2 m3uv=vM3P.xz;':'vec3 m3n=abs(cross(dFdx(vM3P),dFdy(vM3P)));vec2 m3uv=m3n.y>=max(m3n.x,m3n.z)?vM3P.xz:(m3n.x>m3n.z?vM3P.zy:vM3P.xy);';
@@ -4190,7 +4293,7 @@ snapOrig();
 const stars=(()=>{const n=900,p=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,e=Math.random()*1.3+0.12;p.set([Math.cos(a)*Math.cos(e)*1400,Math.sin(e)*1400,Math.sin(a)*Math.cos(e)*1400],i*3);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,fog:false,transparent:true,opacity:0.85}));m.visible=false;scene.add(m);return m;})();
 // precipitation
 const PREC={n:0};
-function buildPrecip(){if(PREC.rain){scene.remove(PREC.rain,PREC.snow);}const n=LIGHTGFX()?1100:2800;PREC.n=n;PREC.p=new Float32Array(n*3);for(let i=0;i<n;i++)PREC.p.set([(Math.random()-0.5)*70,Math.random()*35,(Math.random()-0.5)*70],i*3);
+function buildPrecip(){if(PREC.rain){scene.remove(PREC.rain,PREC.snow);}const n=LIGHTGFX()?1100:GFXL()==='korkea'?4200:2800;PREC.n=n;PREC.p=new Float32Array(n*3);for(let i=0;i<n;i++)PREC.p.set([(Math.random()-0.5)*70,Math.random()*35,(Math.random()-0.5)*70],i*3);
  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*6),3));PREC.rain=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0xaabbd0,transparent:true,opacity:0.55}));PREC.rain.frustumCulled=false;
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const fl=document.createElement('canvas');fl.width=fl.height=32;{const c=fl.getContext('2d');const gr=c.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.5,'rgba(255,255,255,0.8)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,32,32);}
  PREC.snow=new THREE.Points(sg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(fl),color:0xffffff,size:0.13,transparent:true,opacity:0.95,depthWrite:false}));PREC.snow.frustumCulled=false;
@@ -6872,7 +6975,7 @@ const LRP_TASKS=[
 const LRP={d:null,loading:null,task:LRP_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',zTxt:'',el:null,cv:null,q:null};
 const LRP_COL=['#3fbf4f','#ffd400','#e5453a'];
 function lrpLoad(){if(LRP.d)return Promise.resolve(LRP.d);if(LRP.loading)return LRP.loading;
- LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-23 14:47').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
+ LRP.loading=fetch('data/lr1200_charts.json?v=2026-12-25 00:53').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{LRP.d=d;LRP.loading=null;return d;}).catch(e=>{LRP.loading=null;throw e;});return LRP.loading;}
 function lrpBest(){CFG.planLr=CFG.planLr||{};return CFG.planLr;}
 function lrpCurEval(){const c=LRP.cfg,hb=LRP.d.hb.find(h=>h.capacity_t===c.hbc);return {hb:hb,ev:lrpEvalAll(LRP.d,LRP.task,c,hb,c.falls)};}
 function lrpOptFor(task){if(!LRP.opts[task.id])LRP.opts[task.id]=lrpOptimize(LRP.d,task);return LRP.opts[task.id];}
@@ -7162,7 +7265,7 @@ function npPlaceEl(sel,id,t){let e=document.getElementById(id);if(!e){e=document
 const PLN={d:null,fam:null,loading:null,task:PLN_TASKS[0],cfg:null,sel:0,cur:null,opts:{},anim:null,z:null,msg:'',scoreTxt:'',el:null};
 const PLN_COL=['#3fbf4f','#ffd400','#e5453a'],PLN_TXT=[_t('vihreä'),_t('keltainen'),_t('punainen')];
 function plnLoad(){if(PLN.d)return Promise.resolve(PLN.d);if(PLN.loading)return PLN.loading;
- PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-23 14:47').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
+ PLN.loading=fetch('data/ltm1750_plan.json?v=2026-12-25 00:53').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{PLN.d=d;PLN.fam=plnIndex(d);PLN.loading=null;return d;}).catch(e=>{PLN.loading=null;throw e;});return PLN.loading;}
 function plnFam(c){return PLN.fam[c.s+'|'+c.jl+'|'+c.y];}
 // Korjaa valinnat kelvollisiksi (kun järjestelmä/puomi vaihtuu, muut valinnat siirtyvät lähimpään sallittuun)
 function plnFix(c){const d=PLN.d;const sy=plnSystems(d);if(sy.indexOf(c.s)<0)c.s=sy[0];
@@ -10844,14 +10947,14 @@ function buildMenu(){vk=isCrane(vk)?vk:'ltm';mode='nosturi';CFG.mode='nosturi';
  const cards=document.getElementById('cards');cards.innerHTML='';
  for(const k in VEH){if(!isCrane(k))continue;const v=VEH[k];const d=document.createElement('div');d.className='card'+(k===vk?' sel':'');d.dataset.k=k;d.innerHTML='<h3>'+v.name+'</h3><div>'+v.txt+'</div><div class="sp">'+v.sp+_t('</div><div style="margin-top:5px;opacity:.8">Huippu ')+v.vmax+' km/h · '+(k==='ltm1750'?_t('9 akselia'):k==='ltm1095'?_t('5 akselia'):_t('3 akselia'))+'</div>';
   d.onclick=()=>{vk=k;CFG.vk=k;[...cards.children].forEach(c=>c.classList.remove('sel'));d.classList.add('sel');buildCust();planMenuUpd();saveCFG();};cards.appendChild(d);}
- chipRow('todC',TODS,CFG.tod,k=>{CFG.tod=k;saveCFG();});chipRow('wxC',WXS,CFG.wx,k=>{CFG.wx=k;saveCFG();});chipRow('gfxC',GFXS,CFG.gfx,k=>{CFG.gfx=k;saveCFG();});chipRow('trafC',TRAFS,CFG.traffic,k=>{CFG.traffic=k;saveCFG();});
+ chipRow('todC',TODS,CFG.tod,k=>{CFG.tod=k;saveCFG();});chipRow('wxC',WXS,CFG.wx,k=>{CFG.wx=k;saveCFG();});chipRow('gfxC',GFXS,CFG.gfx,k=>{CFG.gfx=k;saveCFG();gfxResolve();gfxMenuHint();});gfxMenuHint();chipRow('trafC',TRAFS,CFG.traffic,k=>{CFG.traffic=k;saveCFG();});
  chipRow('fltC',{on:_t('Päällä'),off:_t('Pois')},CFG.faults===false?'off':'on',k=>{CFG.faults=k==='on';saveCFG();});buildCust();planMenuUpd();}
 function buildModes(){const md=document.getElementById('modes');md.innerHTML='';const vc=vcatOf(vk);for(const k in MODES){if(!modeOk(k,vc))continue;const d=document.createElement('div');d.className='mode'+(k===mode?' sel':'');d.dataset.k=k;d.innerHTML='<b>'+MODES[k].n+'</b><br>'+MODES[k].d;
  d.onclick=()=>{mode=k;CFG.mode=k;[...md.children].forEach(c=>c.classList.remove('sel'));d.classList.add('sel');if(k==='nosturi'&&!isCrane(vk)){vk='ltm';CFG.vk='ltm';buildMenu();}if(k==='pizza'&&vk!=='mopo'){vk='mopo';CFG.vk='mopo';buildMenu();}saveCFG();};md.appendChild(d);}}
 buildMenu();
-const home=(MAP.start||[0,0]);let lastGfx=CFG.gfx;
+const home=(MAP.start||[0,0]);let lastGfx=GFXL();
 function startGame(){document.getElementById('menu').style.display='none';if(!isCrane(vk)){vk='ltm';}mode='nosturi';joyLabels();initSnd();V=VEH[vk];CFG.vk=vk;CFG.mode=mode;saveCFG();
- applyGfx();applyTreeDensity();if(lastGfx!==CFG.gfx){buildPrecip();lastGfx=CFG.gfx;}applyEnv();
+ applyGfx();applyTreeDensity();if(lastGfx!==GFXL()){buildPrecip();lastGfx=GFXL();}applyEnv();
  const DPT=MAP.depot;const nr=DPT?-1:nodeNear(home[0],home[1],allowedFor(vk));const q=DPT?[DPT.start[0],DPT.start[1]]:(nr>=0?nodes[nr]:home);let h=DPT?DPT.start[2]:0;if(nr>=0&&adj[nr].length){const o=nodes[adj[nr][0][0]];h=Math.atan2(o[1]-q[1],o[0]-q[0]);}
  car={x:q[0],y:q[1],h,v:0,steer:0,slip:0,th:h};spec={t:0,cd:0,stam:1,fly:0,plow:false,overT:0,prevS:0};score=0;gold=silver=bronze=misses=crashes=0;TR.hits=0;recent=[];target=null;visited=new Set();tourT0=performance.now();
  document.getElementById('splbl').textContent=SPNAME[vk];craneReset();endJob();svReset();k17Reset();JOB.n=0;JOB.ok=0;JOB.fails=0;JOB.last='';document.getElementById('end').style.display='none';PLOW.m=0;
@@ -11558,7 +11661,7 @@ function cabInit(){if(CAB.ready)return;CAB.ready=true;scene.add(cam);const g=new
  poly([[0.60,0.82],[0.615,0.82],[0.675,0.30],[0.66,0.3]],edge);
  CAB.mon=new THREE.Group();CAB.lic=new THREE.Group();CAB.sml=new THREE.Group();
  // --- boom-camera monitor (top right): thick black frame, tilted towards the driver; unit square = the screen
- {const rt=new THREE.WebGLRenderTarget(LIGHTGFX()?256:320,LIGHTGFX()?192:240,{depthBuffer:true});rt.texture.minFilter=THREE.LinearFilter;rt.texture.magFilter=THREE.LinearFilter;rt.texture.generateMipmaps=false;CAB.rt=rt;
+ {const rt=new THREE.WebGLRenderTarget(gfxCabRT()[0],gfxCabRT()[1],{depthBuffer:true});rt.texture.minFilter=THREE.LinearFilter;rt.texture.magFilter=THREE.LinearFilter;rt.texture.generateMipmaps=false;CAB.rt=rt;
   const fr=new THREE.Mesh(new THREE.PlaneGeometry(1,1),black);fr.scale.set(1.24,1.30,1);fr.position.set(0.04,0.03,0);
   const fr2=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bm(0x17181a));fr2.scale.set(1.08,1.11,1);
   CAB.monMat=bm(0xffffff,{map:rt.texture});const sc=new THREE.Mesh(new THREE.PlaneGeometry(1,1),CAB.monMat);
@@ -11624,7 +11727,7 @@ function cabFinish(dt){try{cabInit();CAB.frames++;const on=CAB.on,full=CAB.full;
   if(show){if(CAB.asp!==cam.aspect||CAB.layFov!==cam.fov)cabLayout();
    CAB.deckMat.color.setScalar(ENV.night?0.34:(ENV.rain||ENV.fog)?0.7:1);
    CAB.licT-=dt;if(CAB.licT<=0){CAB.licT=0.2;cabDrawLiccon();}
-   const every=LIGHTGFX()?4:2;CAB.rtN++;if(CAB.rtN%every===1||CAB.rtFrames===0)cabRTT(CAB.rig);}
+   const every=gfxCabRT()[2];CAB.rtN++;if(CAB.rtN%every===1||CAB.rtFrames===0)cabRTT(CAB.rig);}
  }catch(e){CAB.lastErr=String(e&&e.stack||e).slice(0,300);if(!CAB.errShown){CAB.errShown=true;console.warn('cabFinish',e);}}
  CAB.on=false;CAB.full=false;}
 
@@ -11637,7 +11740,7 @@ let last=performance.now(),gaitPh=0,trailer=null;
 const camPos=new THREE.Vector3(),camLook=new THREE.Vector3(),_w=new THREE.Vector3(),_w2=new THREE.Vector3();let camInit=false;
 const $=id=>document.getElementById(id);
 let fpsE=30;
-function frame(now){const rdt=(now-last)/1000;const dt=Math.min(0.05,rdt);last=now;if(rdt>0)fpsE=fpsE*0.95+0.05/rdt;
+function frame(now){const rdt=(now-last)/1000;const dt=Math.min(0.05,rdt);last=now;if(rdt>0)fpsE=fpsE*0.95+0.05/rdt;if(running)gfxqTick(rdt);
  let info={onRoad:true,street:'',lim:0,mu:1};if(running){if(!(SIMA.on&&SIMA.paused)){const nS=SIMA.on?SIMA.speed:1;for(let i=0;i<nS;i++)info=step(dt);}}if(running&&mode==='pizza')pizzaUpdate(dt,info);
  const mKey=vk+(mode==='pizza'?'|pz':'');if(modelKey!==mKey){if(model)scene.remove(model);if(trailer){scene.remove(trailer);trailer=null;}model=makeModel(vk);model.rotation.order='YZX';modelKey=mKey;scene.add(model);if(model.userData.trailer){trailer=model.userData.trailer;trailer.rotation.order='YZX';scene.add(trailer);}camInit=false;
   headSpot.position.set(0,0,0);}
@@ -11767,6 +11870,8 @@ Object.defineProperty(window.TA,'running',{get:()=>running,configurable:true});O
 Object.assign(window.TA,{svMovePlan,svRoadPts,svPosesRoad,svMvEval,svMvObs,svPoseOk,svPudSep,svPoseFree});
 Object.assign(window.TA,{gfx1:shdInfo,SHD,renderer,scene,sun,hemi});
 Object.assign(window.TA,{gfx2:skyInfo,SKY,skyProbe});
+Object.assign(window.TA,{gfxq:gfxqInfo,gfxSet,GFXQ,gfxPrs(v){GFXQ.prs=v;applyGfx();return renderer.getPixelRatio();},gfxFar(v){if(v){cam.far=v;cam.updateProjectionMatrix();}return cam.far;}});
+GFXQ.ready=true;gfxqApply();
 applyEnv();applyTreeDensity();
 if(QS.get('auto')==='1')startGame();
 if(QS.get('cam'))camMode=+QS.get('cam');
