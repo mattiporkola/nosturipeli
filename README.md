@@ -504,3 +504,23 @@ Uusi tiedosto src/23-materiaalit.js (MAT3). Vain normaali-tasolla; kevyt-tasolla
 - Materiaalit löytyvät 22-taivas.js:n skyEnvScan-haussa (mat3One); haku ajetaan nyt myös seinäkellon mukaan 1,5 s:n välein (hitaalla ruutunopeudella uusi nosturi odotti aiemmin useita sekunteja). Lista siivotaan, kun se kasvaa yli 400:n (mat3Prune).
 - Testirajapinta: TA.MAT3.set(false/true) (pois = täsmälleen vaiheen 2 materiaalit), TA.gfx3() (tila), TA.gfx3cov() (pikselipeitto), TA.gfx3bench(n) (piirtoaika). test/gfx3_check.mjs [--shots] [--ab=7] [--driveab] [--rainab] [--views=...]: A/B mitataan GPU-ajalla (EXT_disjoint_timer_query_webgl2) erinä vuorotellen; testi tunnistaa kuormitetun koneen (hajonta) ja uusii mittauksen.
 - Suorituskyky ja testitulokset: game3_assets/JONO_TILA.md, kappale "Grafiikka 3/5: materiaalit".
+
+
+## Teleskooppiosat ja materiaalit (23.12.2026, julkaistu a3de7771)
+- Teleskooppiosat esitteiden mukaan: LTM 1060 5 x 7,54 m (10,3-48 m), LTM 1095 5 x 9,1 m (12,5-58 m), LTM 1160 5 x 9,78 m (13,1-62 m), LTM 1750 3 x 11,9 m (16,3-52 m). Maarittely src/32-cranes.js SPECS, Telematik-sekvensseri src/59-telematik.js.
+- Materiaalit (grafiikka 3/5): src/23-materiaalit.js (MAT3). Normaali-tasolla maalin kiilto, lasi, marka tie sateella ja proseduraaliset pinnat; kevyt-tasolla ei muutoksia. Tarkistus: node test/gfx3_check.mjs [--ab=7 --driveab --rainab --shots].
+
+## Grafiikka: laatutasot Matala / Normaali / Korkea + Automaattinen (GFX9, 25.12.2026)
+
+Uusi tiedosto src/11-laatu.js (GFXQ) + EN-käännökset src/07-i18n-en-laatu.js. Valikon Grafiikka-rivillä 4 valintaa: **Automaattinen** (oletus), **Matala**, **Normaali**, **Korkea**; valinta tallentuu (localStorage nosturiSim1.gfx). Sisäiset avaimet: auto / kevyt (= Matala, vanha avain säilytetty: ?gfx=kevyt ja vanhat testit toimivat) / normaali / korkea; URL ?gfx=matala|low|normal|high käy myös. Sumuun ei kosketa millään tasolla.
+
+- **Matala** = entinen kevyt-taso: pikselisuhde enintään 1,25, ei reunanpehmennystä, ei varjokarttaa (lappavarjot koukun/kuorman alla), ei taivaan ympäristökarttaa/pilviä, ei GFX3-materiaaleja, puut 50 %, sade/lumi 1100 hiukkasta, ohjaamon monitorikamera 256x192 joka 4. ruutu, vähemmän liikennettä.
+- **Normaali** = julkaistu ulkoasu (GFX1-3) täsmälleen: pikselisuhde min(2,5; dpr x 1,5), reunanpehmennys, varjokartta 2048 (nostossa joka 2. ruutu), ympäristökartta + pilvet, materiaalit (anisotropia 4), 2800 hiukkasta, monitorikamera 320x240 joka 2. ruutu.
+- **Korkea**: pikselisuhde min(3; dpr x 2), varjokartta 4096 joka ruutu (texeli puolet pienempi), tekstuurien anisotropia = GPU:n maksimi (enint. 16), 4200 hiukkasta, monitorikamera 480x360 joka ruutu. Raskas: Intel UHD:lla n. 60 % Normaalin FPS:stä.
+- **Automaattinen**: mobiili (UA tai iPadOS) -> Matala; työpöytä, jossa ohjelmistorenderöinti (SwiftShader/llvmpipe/Basic Render), vanha Intel HD (2000-5x00) tai mobiili-GPU tai enint. 2 ydintä / 2 Gt -> Matala; muuten Normaali (ei koskaan Korkea). Pelin aikana FPS-vahti (5 s ikkuna, 8 s lämmittely): Normaali alle 30 FPS -> Matala; Matala alle 25 FPS -> tarkkuus 80 % (pr 1,0). Vain alaspäin; tulos muistetaan 3 vrk (localStorage nosturiGfxAuto, sama GPU). Valikon vihjerivi (#gfxH) kertoo mitä automaattinen valitsi ja miksi.
+- Testiautomaatiossa (navigator.webdriver tai HeadlessChrome-UA) GPU-heuristiikka ja FPS-vahti ovat pois (vanhat testit näkevät saman tason kuin ennen); pakotus ?gfxauto=gpu,fps.
+- Siirtymä: ennen GFX9:ää oletusarvo tallentui aina (mobiili kevyt, työpöytä normaali) -> jos tallennettu arvo = laitteen vanha oletus, siirrytään Automaattiseen; itse valittu poikkeava arvo säilyy (CFG.gfxV = 9).
+- Reunanpehmennys (antialias) valitaan WebGL-kontekstin luonnissa -> valikossa vaihdettu taso vaihtaa sen vasta uudelleenlatauksessa (vihjerivi kertoo). Muut asetukset vaihtuvat heti pelin alkaessa (startGame -> applyGfx -> gfxqApply: varjokartan koko, anisotropia, monitorikamera).
+- Piirtoetäisyys: kokeiltu cam.far 5000 / 2350 / 1200 m -> piirtokutsut ja kolmiot samat (maasto ja kaupunki ovat yhdistettyjä verkkoja) -> ei muutettu. LOD puuttuu (oma vaihe G5).
+- Testirajapinta: TA.gfxq() (tila: valinta, taso, syy, GPU, pikselisuhde, varjokartta, env, materiaalit, anisotropia, hiukkaset, puut, monitorikamera, FPS-vahdin pudotukset), TA.gfxSet('kevyt'|'normaali'|'korkea'|'auto'), TA.gfxPrs(k), TA.gfxFar(m).
+- Testi: node test/gfx9_check.mjs [--runs=desk-kevyt,mob-korkea,E:desk-normaali,desk-menufi,...] [--shots] [--fps=8] [--tag=X] [--exp] (E: = julkaistu versio portissa 8783). Kuvat, koosteet ja FPS-taulukko: game3_assets/gfx9/ (FPS.md, koosteet/).
